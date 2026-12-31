@@ -1,0 +1,20 @@
+{
+  "name": "单词乒乓 +",
+  "short_name": "单词乒乓+",
+  "description": "英语与粤语单词乒乓球对战小游戏（离线可玩，本地存档，无需登录）",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0265f",
+  "theme_color": "#f0265f",
+  "icons": [
+    {
+      "src": "./pp-icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

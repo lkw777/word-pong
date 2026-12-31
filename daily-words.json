@@ -1,0 +1,210 @@
+{
+  "latest": "2026-12-31",
+  "updated_at": "2026-12-31 13:05",
+  "days": [
+    {
+      "date": "2026-12-31",
+      "generated_at": "2026-12-31 13:05",
+      "sources": [
+        "BBC Education",
+        "BBC Health",
+        "BBC Science",
+        "NPR News"
+      ],
+      "words": [
+        {
+          "e": "postponed",
+          "z": "被推迟的",
+          "ph": "/poʊstˈpoʊnd/",
+          "x": "The outdoor concert was postponed because of heavy rain.",
+          "xz": "由于大雨，户外音乐会被推迟了。",
+          "lv": "mid",
+          "src": "BBC Science"
+        },
+        {
+          "e": "relentless",
+          "z": "不间断的",
+          "ph": "/rɪˈlentləs/",
+          "x": "The relentless rain lasted for three whole days.",
+          "xz": "不间断的雨水持续了整整三天。",
+          "lv": "high",
+          "src": "BBC Science"
+        },
+        {
+          "e": "popular",
+          "z": "受欢迎的",
+          "ph": "/ˈpɑːpjələr/",
+          "x": "This park is very popular among local families.",
+          "xz": "这个公园在当地家庭中非常受欢迎。",
+          "lv": "easy",
+          "src": "BBC Science"
+        },
+        {
+          "e": "halted",
+          "z": "被中止的",
+          "ph": "/ˈhɔːltɪd/",
+          "x": "All outdoor activities were halted by the storm.",
+          "xz": "所有户外活动都被暴风雨中止了。",
+          "lv": "mid",
+          "src": "BBC Science"
+        },
+        {
+          "e": "inland",
+          "z": "内陆",
+          "ph": "/ˈɪnlænd/",
+          "x": "The path was moved inland to avoid erosion.",
+          "xz": "这条小路被移到内陆以避免侵蚀。",
+          "lv": "mid",
+          "src": "BBC Science"
+        },
+        {
+          "e": "streets",
+          "z": "街道",
+          "ph": "/striːts/",
+          "x": "The streets were quiet on a cold winter morning.",
+          "xz": "寒冷的冬日早晨，街道非常安静。",
+          "lv": "easy",
+          "src": "BBC Science"
+        },
+        {
+          "e": "forecasters",
+          "z": "预报员",
+          "ph": "/ˈfɔːrkæstərz/",
+          "x": "Forecasters say the sunny weather will continue.",
+          "xz": "预报员说晴天将会持续。",
+          "lv": "high",
+          "src": "BBC Science"
+        },
+        {
+          "e": "vigilant",
+          "z": "警惕的",
+          "ph": "/ˈvɪdʒɪlənt/",
+          "x": "Be vigilant about your health during winter months.",
+          "xz": "在冬季要保持对健康的警惕。",
+          "lv": "high",
+          "src": "BBC Health"
+        },
+        {
+          "e": "remarkable",
+          "z": "非凡的",
+          "ph": "/rɪˈmɑːrkəbl/",
+          "x": "She showed remarkable courage during the difficult time.",
+          "xz": "她在困难时期展现了非凡的勇气。",
+          "lv": "mid",
+          "src": "BBC Health"
+        },
+        {
+          "e": "safety",
+          "z": "安全",
+          "ph": "/ˈseɪfti/",
+          "x": "Online safety is important for all teenagers.",
+          "xz": "网络安全对所有青少年都很重要。",
+          "lv": "easy",
+          "src": "BBC Education"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "generated_at": "2026-12-28 12:36",
+      "sources": [
+        "BBC Education",
+        "BBC Health",
+        "BBC Science",
+        "NPR News"
+      ],
+      "words": [
+        {
+          "e": "powerful",
+          "z": "强大的",
+          "ph": "/ˈpaʊərfl/",
+          "x": "The powerful storm caused major travel disruption.",
+          "xz": "强大的风暴造成了严重的交通中断。",
+          "lv": "easy",
+          "src": "BBC Science"
+        },
+        {
+          "e": "forecast",
+          "z": "预报",
+          "ph": "/ˈfɔːrkæst/",
+          "x": "The weather forecast says rain is coming tomorrow.",
+          "xz": "天气预报说明天有雨。",
+          "lv": "easy",
+          "src": "BBC Science"
+        },
+        {
+          "e": "digital",
+          "z": "数字的",
+          "ph": "/ˈdɪdʒɪtl/",
+          "x": "Digital screens are everywhere in modern life.",
+          "xz": "数字屏幕在现代生活中无处不在。",
+          "lv": "easy",
+          "src": "BBC Science"
+        },
+        {
+          "e": "happier",
+          "z": "更快乐的",
+          "ph": "/ˈhæpiər/",
+          "x": "Reading books can make you feel happier every day.",
+          "xz": "读书能让你每天感到更快乐。",
+          "lv": "easy",
+          "src": "BBC Science"
+        },
+        {
+          "e": "disrupt",
+          "z": "扰乱",
+          "ph": "/dɪsˈrʌpt/",
+          "x": "Heavy snow can disrupt train services in winter.",
+          "xz": "大雪可能会扰乱冬季的列车服务。",
+          "lv": "mid",
+          "src": "BBC Science"
+        },
+        {
+          "e": "migration",
+          "z": "迁徙",
+          "ph": "/maɪˈɡreɪʃn/",
+          "x": "Bird migration happens every autumn and spring.",
+          "xz": "鸟类迁徙每年春秋两季都会发生。",
+          "lv": "high",
+          "src": "BBC Science"
+        },
+        {
+          "e": "coastal",
+          "z": "沿海的",
+          "ph": "/ˈkoʊstl/",
+          "x": "Coastal areas are often affected by rising sea levels.",
+          "xz": "沿海地区经常受到海平面上升的影响。",
+          "lv": "high",
+          "src": "BBC Science"
+        },
+        {
+          "e": "triumph",
+          "z": "胜利",
+          "ph": "/ˈtraɪʌmf/",
+          "x": "Her triumph after the race brought tears of joy.",
+          "xz": "她比赛后的胜利带来了喜悦的泪水。",
+          "lv": "high",
+          "src": "BBC Health"
+        },
+        {
+          "e": "rescued",
+          "z": "被营救的",
+          "ph": "/ˈreskjuːd/",
+          "x": "The rescued children were taken safely to hospital.",
+          "xz": "获救的孩子们被安全送往医院。",
+          "lv": "mid",
+          "src": "BBC Health"
+        },
+        {
+          "e": "professionals",
+          "z": "专业人士",
+          "ph": "/prəˈfeʃənəlz/",
+          "x": "The professionals at the clinic work very hard.",
+          "xz": "诊所里的专业人士工作非常努力。",
+          "lv": "mid",
+          "src": "BBC Health"
+        }
+      ]
+    }
+  ]
+}
