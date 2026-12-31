@@ -1,7 +1,7 @@
 {
-  "name": "单词乒乓 +",
-  "short_name": "单词乒乓+",
-  "description": "英语与粤语单词乒乓球对战小游戏（离线可玩，本地存档，无需登录）",
+  "name": "Scrabble Fight",
+  "short_name": "ScrabbleFight",
+  "description": "Scrabble Fight：英语与粤语召唤兽拼字对战小游戏（离线可玩，本地存档，无需登录）",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",

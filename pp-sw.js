@@ -1,5 +1,5 @@
 // 單詞乒乓 + 親友分享版離線 Service Worker
-const CACHE_NAME = "wordpp-plus-share-v12";
+const CACHE_NAME = "wordpp-plus-share-v14";
 const ASSETS = [
   "./",
   "./index.html",

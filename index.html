@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="单词乒乓+">
+<meta name="apple-mobile-web-app-title" content="Scrabble Fight">
 <meta name="theme-color" content="#f0265f">
 <link rel="manifest" href="pp-plus.webmanifest">
 <link rel="icon" type="image/svg+xml" href="pp-icon.svg">
 <link rel="apple-touch-icon" href="pp-icon.svg">
-<title>单词乒乓 +</title>
-<!-- 单词乒乓 + 亲友分享版：本地独立存档，无需登录，不上传数据 -->
+<title>Scrabble Fight</title>
+<!-- Scrabble Fight 亲友分享版：本地独立存档，无需登录，不上传数据 -->
 <style>
 :root{
   color-scheme:light;
@@ -697,28 +697,113 @@ button.go.blu{
   0%,50%,100%{transform:translateY(66px) scale(1.12,.88)}
   25%,75%{transform:translateY(22px) scale(.96,1.04)}
 }
-.in-title{
+/* ---------- SCRABBLE FIGHT 積木拼字＋火焰對決特效 Logo ---------- */
+.logo-wrap{
+  position:relative;z-index:2;
+  display:inline-flex;flex-direction:column;align-items:center;gap:2px;
+  margin:2px 0 4px;
+}
+.sf-tiles{
+  display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,6px);
   position:relative;
-  margin:0;
-  font-size:clamp(42px,11vw,58px);
+}
+.sf-tiles i{
+  font-style:normal;position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:clamp(28px,7.8vw,40px);height:clamp(31px,8.6vw,44px);
+  border-radius:8px;
+  background:linear-gradient(160deg,#fff9d9 0%,#ffe58f 55%,#f5b83d 100%);
+  color:#210836;
+  font-family:"Trebuchet MS","Arial Black",Verdana,system-ui,sans-serif;
+  font-size:clamp(18px,4.9vw,26px);font-weight:900;line-height:1;
+  border:2.5px solid #1a0633;
+  box-shadow:0 4px 0 #8f4800,0 7px 0 #1a0633,0 10px 20px rgba(8,2,20,.55),inset 0 2px 0 rgba(255,255,255,.85);
+  animation:sfTileSlam .48s var(--ease-spring) both,sfTileWave 3.2s ease-in-out infinite;
+}
+.sf-tiles i sub{
+  position:absolute;right:2px;bottom:1px;font-size:7px;font-weight:900;line-height:1;color:#6e3a00;opacity:.88;
+}
+.sf-tiles i::after{
+  content:"";position:absolute;inset:-40% -60%;pointer-events:none;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);
+  transform:translateX(-100%);
+  animation:sfGloss 4s ease-in-out infinite;
+}
+.sf-tiles i:nth-child(odd){--rot:-4deg}
+.sf-tiles i:nth-child(even){--rot:3.5deg}
+.sf-tiles i:nth-child(1){animation-delay:.02s,0s}
+.sf-tiles i:nth-child(2){animation-delay:.07s,.12s}
+.sf-tiles i:nth-child(3){animation-delay:.12s,.24s}
+.sf-tiles i:nth-child(4){animation-delay:.17s,.36s}
+.sf-tiles i:nth-child(5){animation-delay:.22s,.48s}
+.sf-tiles i:nth-child(6){animation-delay:.27s,.60s}
+.sf-tiles i:nth-child(7){animation-delay:.32s,.72s}
+.sf-tiles i:nth-child(8){animation-delay:.37s,.84s}
+@keyframes sfTileSlam{
+  0%{opacity:0;transform:translateY(-36px) scale(.55) rotate(-18deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--rot,0deg))}
+}
+@keyframes sfTileWave{
+  0%,82%,100%{transform:translateY(0) rotate(var(--rot,0deg))}
+  90%{transform:translateY(-6px) rotate(calc(var(--rot,0deg)*-0.6)) scale(1.06)}
+}
+@keyframes sfGloss{0%,62%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}
+
+.sf-fight-row{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:-2px;
+  animation:sfFightSlam .58s .32s var(--ease-spring) both;
+}
+@keyframes sfFightSlam{
+  0%{opacity:0;transform:scale(2.1) rotate(-8deg)}
+  70%{opacity:1;transform:scale(.94) rotate(-2deg)}
+  100%{opacity:1;transform:scale(1) rotate(-2deg)}
+}
+.sf-spark{
+  font-size:clamp(20px,5.5vw,28px);
+  filter:drop-shadow(0 0 12px rgba(92,238,255,.95));
+  animation:sfSparkPop 1.4s ease-in-out infinite alternate;
+}
+.sf-spark.r{animation-delay:-.7s;filter:drop-shadow(0 0 12px rgba(255,120,28,.95))}
+@keyframes sfSparkPop{from{transform:scale(.88) rotate(-10deg)}to{transform:scale(1.18) rotate(12deg)}}
+.sf-fight{
+  position:relative;margin:0;
+  font-family:"Arial Black","Impact","Trebuchet MS",system-ui,sans-serif;
+  font-size:clamp(42px,12.2vw,62px);
   font-weight:900;
-  letter-spacing:2px;
-  color:#fff;
-  text-align:center;
-  text-shadow:0 5px 0 #1f0636,0 14px 36px rgba(255,233,59,.35);
-  animation:inDrop .7s .12s cubic-bezier(.18,1.3,.35,1) both;
+  font-style:italic;
+  line-height:.98;
+  letter-spacing:4px;
+  color:#ffea3a;
+  -webkit-text-stroke:9px #1a0633;
+  paint-order:stroke fill;
+  text-shadow:
+    0 4px 0 #ff4d1a,
+    0 8px 0 #7a1200,
+    0 12px 0 #1a0633,
+    0 0 28px rgba(255,140,20,.75),
+    0 0 46px rgba(25,195,230,.4);
+  animation:sfFightGlow 2s ease-in-out infinite alternate;
 }
-.in-title span{
-  background:linear-gradient(120deg,#ffffff 18%,#ffe93b 48%,#ffffff 78%);
-  background-size:220% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 5px 0 #1f0636);
-  animation:inShine 2.8s linear infinite;
+@keyframes sfFightGlow{
+  from{text-shadow:0 4px 0 #ff4d1a,0 8px 0 #7a1200,0 12px 0 #1a0633,0 0 22px rgba(255,140,20,.6),0 0 36px rgba(25,195,230,.35)}
+  to{text-shadow:0 4px 0 #ff4d1a,0 8px 0 #7a1200,0 12px 0 #1a0633,0 0 36px rgba(255,233,59,.95),0 0 60px rgba(92,238,255,.7)}
 }
-@keyframes inDrop{from{opacity:0;transform:translateY(-28px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes inShine{from{background-position:200% center}to{background-position:-20% center}}
+.logo-sub{
+  margin-top:4px;
+  padding:3px 14px;border-radius:999px;
+  background:rgba(26,6,51,.84);
+  border:2px solid #5ceeff;
+  color:#fff;font-size:11px;font-weight:900;letter-spacing:1.4px;
+  box-shadow:0 3px 0 rgba(26,6,51,.7),0 0 14px rgba(92,238,255,.35);
+}
+/* 主選單精簡版 Logo */
+.logo-wrap.sm .sf-tiles i{width:clamp(22px,6vw,29px);height:clamp(25px,6.6vw,32px);font-size:clamp(14px,3.8vw,19px);border-width:2px;box-shadow:0 2.5px 0 #8f4800,0 5px 0 #1a0633}
+.logo-wrap.sm .sf-tiles i sub{font-size:5.5px;right:1.5px;bottom:.5px}
+.logo-wrap.sm .sf-fight{font-size:clamp(30px,8.5vw,42px);-webkit-text-stroke:6px #1a0633;letter-spacing:3px}
+.logo-wrap.sm .sf-spark{font-size:17px}
+.min-title{display:none}
+@keyframes inDrop{from{opacity:0;transform:translateY(-28px) scale(.84)}to{opacity:1;transform:translateY(0) scale(1)}}
 .in-sub{
   padding:6px 16px;
   border-radius:999px;
@@ -853,16 +938,16 @@ button.go.blu{
 @keyframes uiCardIn{from{opacity:0;transform:translateY(24px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes uiPanelSwap{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-/* 玻璃卡片流光標題 */
-.min-title{
-  background:linear-gradient(120deg,#ffffff 20%,#ffe93b 48%,#fff 76%);
-  background-size:220% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 4px 0 rgba(25,6,42,.55));
-  animation:inShine 4.2s linear infinite;
+/* 舊 .min-title 漸層已由立體漫畫 Logo 取代 */
+.quest-list{display:grid;gap:6px;margin:4px 0}
+.q-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;border-radius:12px;background:rgba(33,8,54,.06);
+  border:1.5px solid rgba(33,8,54,.12);font-size:12.5px;font-weight:800;color:var(--ink);
 }
+.q-row.done{background:rgba(46,229,125,.16);border-color:#23c96b}
+.q-row small{font-size:11px;font-weight:800;color:var(--soft)}
+.q-row.done small{color:#0e7a3f}
 
 /* 選項按鈕彈簧微互動 */
 .seg-tabs button,.min-pills button,.min-bank button,.min-gr button,.min-foot button,.mid-btn.ico,.lang-toggle button{
@@ -987,7 +1072,7 @@ button.go.blu{
 </style>
 </head>
 <body>
-<div id="intro" role="dialog" aria-label="欢迎进入单词乒乓+">
+<div id="intro" role="dialog" aria-label="Scrabble Fight">
   <div class="in-bg-grid" aria-hidden="true"></div>
   <div class="in-orb o1" aria-hidden="true"></div>
   <div class="in-orb o2" aria-hidden="true"></div>
@@ -1001,7 +1086,17 @@ button.go.blu{
   <div class="in-emblem" aria-hidden="true">
     <img src="art/emblem.webp" alt="">
   </div>
-  <h1 class="in-title"><span>单词乒乓 +</span></h1>
+  <div class="logo-wrap" aria-label="Scrabble Fight">
+    <div class="sf-tiles" aria-hidden="true">
+      <i>S<sub>1</sub></i><i>C<sub>3</sub></i><i>R<sub>1</sub></i><i>A<sub>1</sub></i><i>B<sub>3</sub></i><i>B<sub>3</sub></i><i>L<sub>1</sub></i><i>E<sub>1</sub></i>
+    </div>
+    <div class="sf-fight-row">
+      <span class="sf-spark" aria-hidden="true">⚡</span>
+      <h1 class="sf-fight">FIGHT</h1>
+      <span class="sf-spark r" aria-hidden="true">🔥</span>
+    </div>
+    <div class="logo-sub">⚡ 召唤兽 · 英语 · 粤语</div>
+  </div>
   <div class="in-card">
     <div class="in-pass">
       <div class="in-avatar" id="inAvatar">🏓</div>
@@ -1542,10 +1637,10 @@ fetch('daily-words.json?t='+Date.now())
 
 const $=i=>document.getElementById(i);
 /* ---------- 简体 / 繁体即时切换（零外部依赖，离线可用） ---------- */
-const S2T_K="与专业两严个丰为丽乐习书乱于云仅从们会体侧关兴养内写农冲决冻准几击创别务动励区医单厂历压厨双发变号叹后吓听启员响哒啸团园围国图圆场壮声处备复头奋妈学宝实宽对将尽层屿岛师带干庄庆库开张弹强归当录态总悦惊惯戏战户扩扫扬扰护报担拥择换据数斗斩断无时晒暂术机杀条来松极柠标树样档桥欢残气汤泪测浏渐温满滩灭灯灵点烁烟热爱状独狮猪猫环现电画盐盖盘着础确礼离种积笔笼简类粤紧红级纪纸纹线练经络绝继绪续绵绿缘网聪胜脉脑脚脸节苹获莹营萨蓝虑虽蚀补衬袜装见览觉计让议记许设访识诊词话语说请读课调负责败质贵赛赢车转轮轻载较辅边达迁过运还这进连迟选邻释里针钟钦铁铅锁错键长门闪闭闯间阅阳陆险随隐难雾静预频题风飘飞饥饭饰饼饿馆馈马验骑鱼鸟鸡鸭黄稳飙游周软讯资卫凤优厅沟荣称樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳";
-const S2T_V="與專業兩嚴個豐為麗樂習書亂於雲僅從們會體側關興養內寫農衝決凍準幾擊創別務動勵區醫單廠歷壓廚雙發變號嘆後嚇聽啟員響噠嘯團園圍國圖圓場壯聲處備復頭奮媽學寶實寬對將盡層嶼島師帶乾莊慶庫開張彈強歸當錄態總悅驚慣戲戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無時曬暫術機殺條來鬆極檸標樹樣檔橋歡殘氣湯淚測瀏漸溫滿灘滅燈靈點爍煙熱愛狀獨獅豬貓環現電畫鹽蓋盤著礎確禮離種積筆籠簡類粵緊紅級紀紙紋線練經絡絕繼緒續綿綠緣網聰勝脈腦腳臉節蘋獲瑩營薩藍慮雖蝕補襯襪裝見覽覺計讓議記許設訪識診詞話語說請讀課調負責敗質貴賽贏車轉輪輕載較輔邊達遷過運還這進連遲選鄰釋裡針鐘欽鐵鉛鎖錯鍵長門閃閉闖間閱陽陸險隨隱難霧靜預頻題風飄飛飢飯飾餅餓館饋馬驗騎魚鳥雞鴨黃穩飆遊週軟訊資衛鳳優廳溝榮稱櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼";
-const T2S_K="個兒凍剛勞問園圖場姊媽學寫尋對帶幫幾戲時書會東棄極樣歲氣沒湯熱現發禮稱簡級細緊聰聽蘋裡見覺記試話該課請謝貴買車週遊過遲邊錢鐘鐵開閒間關陣陽電靜響題飯飲飽餓館馬駕鬆鬧麵麼點齊與專業兩嚴豐為麗樂習亂於雲僅從們體側興養內農衝決準擊創別務動勵區醫單廠歷壓廚雙變號嘆後嚇啟員噠嘯團圍國圓壯聲處備復頭奮寶實寬將盡層嶼島師乾莊慶庫張彈強歸當錄態總悅驚慣戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無曬暫術機殺條來檸標樹檔橋歡殘淚測瀏漸溫滿灘滅燈靈爍煙愛狀獨獅豬貓環畫鹽蓋盤礎確離種積筆籠類粵紅紀紙紋線練經絡絕繼緒續綿綠緣網勝脈腦腳臉節獲瑩營薩藍慮雖蝕補襯襪裝覽計讓議許設訪識診詞語說讀調負責敗質賽贏轉輪輕載較輔達遷運還這進連選鄰釋針欽鉛鎖錯鍵長門閃閉闖閱陸險隨隱難霧預頻風飄飛飢飾餅饋驗騎魚鳥雞鴨黃啓裏幹臺隻髮穩飆軟訊資衛鳳優廳溝榮櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼";
-const T2S_V="个儿冻刚劳问园图场姐妈学写寻对带帮几戏时书会东弃极样岁气没汤热现发礼称简级细紧聪听苹里见觉记试话该课请谢贵买车周游过迟边钱钟铁开闲间关阵阳电静响题饭饮饱饿馆马驾松闹面么点齐与专业两严丰为丽乐习乱于云仅从们体侧兴养内农冲决准击创别务动励区医单厂历压厨双变号叹后吓启员哒啸团围国圆壮声处备复头奋宝实宽将尽层屿岛师干庄庆库张弹强归当录态总悦惊惯战户扩扫扬扰护报担拥择换据数斗斩断无晒暂术机杀条来柠标树档桥欢残泪测浏渐温满滩灭灯灵烁烟爱状独狮猪猫环画盐盖盘础确离种积笔笼类粤红纪纸纹线练经络绝继绪续绵绿缘网胜脉脑脚脸节获莹营萨蓝虑虽蚀补衬袜装览计让议许设访识诊词语说读调负责败质赛赢转轮轻载较辅达迁运还这进连选邻释针钦铅锁错键长门闪闭闯阅陆险随隐难雾预频风飘飞饥饰饼馈验骑鱼鸟鸡鸭黄启里干台只发稳飙软讯资卫凤优厅沟荣樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳";
+const S2T_K="与专业两严个丰为丽乐习书乱于云仅从们会体侧关兴养内写农冲决冻准几击创别务动励区医单厂历压厨双发变号叹后吓听启员响哒啸团园围国图圆场壮声处备复头奋妈学宝实宽对将尽层屿岛师带干庄庆库开张弹强归当录态总悦惊惯戏战户扩扫扬扰护报担拥择换据数斗斩断无时晒暂术机杀条来松极柠标树样档桥欢残气汤泪测浏渐温满滩灭灯灵点烁烟热爱状独狮猪猫环现电画盐盖盘着础确礼离种积笔笼简类粤紧红级纪纸纹线练经络绝继绪续绵绿缘网聪胜脉脑脚脸节苹获莹营萨蓝虑虽蚀补衬袜装见览觉计让议记许设访识诊词话语说请读课调负责败质贵赛赢车转轮轻载较辅边达迁过运还这进连迟选邻释里针钟钦铁铅锁错键长门闪闭闯间阅阳陆险随隐难雾静预频题风飘飞饥饭饰饼饿馆馈马验骑鱼鸟鸡鸭黄稳飙游周软讯资卫凤优厅沟荣称樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳赠领";
+const S2T_V="與專業兩嚴個豐為麗樂習書亂於雲僅從們會體側關興養內寫農衝決凍準幾擊創別務動勵區醫單廠歷壓廚雙發變號嘆後嚇聽啟員響噠嘯團園圍國圖圓場壯聲處備復頭奮媽學寶實寬對將盡層嶼島師帶乾莊慶庫開張彈強歸當錄態總悅驚慣戲戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無時曬暫術機殺條來鬆極檸標樹樣檔橋歡殘氣湯淚測瀏漸溫滿灘滅燈靈點爍煙熱愛狀獨獅豬貓環現電畫鹽蓋盤著礎確禮離種積筆籠簡類粵緊紅級紀紙紋線練經絡絕繼緒續綿綠緣網聰勝脈腦腳臉節蘋獲瑩營薩藍慮雖蝕補襯襪裝見覽覺計讓議記許設訪識診詞話語說請讀課調負責敗質貴賽贏車轉輪輕載較輔邊達遷過運還這進連遲選鄰釋裡針鐘欽鐵鉛鎖錯鍵長門閃閉闖間閱陽陸險隨隱難霧靜預頻題風飄飛飢飯飾餅餓館饋馬驗騎魚鳥雞鴨黃穩飆遊週軟訊資衛鳳優廳溝榮稱櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼贈領";
+const T2S_K="個兒凍剛勞問園圖場姊媽學寫尋對帶幫幾戲時書會東棄極樣歲氣沒湯熱現發禮稱簡級細緊聰聽蘋裡見覺記試話該課請謝貴買車週遊過遲邊錢鐘鐵開閒間關陣陽電靜響題飯飲飽餓館馬駕鬆鬧麵麼點齊與專業兩嚴豐為麗樂習亂於雲僅從們體側興養內農衝決準擊創別務動勵區醫單廠歷壓廚雙變號嘆後嚇啟員噠嘯團圍國圓壯聲處備復頭奮寶實寬將盡層嶼島師乾莊慶庫張彈強歸當錄態總悅驚慣戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無曬暫術機殺條來檸標樹檔橋歡殘淚測瀏漸溫滿灘滅燈靈爍煙愛狀獨獅豬貓環畫鹽蓋盤礎確離種積筆籠類粵紅紀紙紋線練經絡絕繼緒續綿綠緣網勝脈腦腳臉節獲瑩營薩藍慮雖蝕補襯襪裝覽計讓議許設訪識診詞語說讀調負責敗質賽贏轉輪輕載較輔達遷運還這進連選鄰釋針欽鉛鎖錯鍵長門閃閉闖閱陸險隨隱難霧預頻風飄飛飢飾餅饋驗騎魚鳥雞鴨黃啓裏幹臺隻髮穩飆軟訊資衛鳳優廳溝榮櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼贈領";
+const T2S_V="个儿冻刚劳问园图场姐妈学写寻对带帮几戏时书会东弃极样岁气没汤热现发礼称简级细紧聪听苹里见觉记试话该课请谢贵买车周游过迟边钱钟铁开闲间关阵阳电静响题饭饮饱饿馆马驾松闹面么点齐与专业两严丰为丽乐习乱于云仅从们体侧兴养内农冲决准击创别务动励区医单厂历压厨双变号叹后吓启员哒啸团围国圆壮声处备复头奋宝实宽将尽层屿岛师干庄庆库张弹强归当录态总悦惊惯战户扩扫扬扰护报担拥择换据数斗斩断无晒暂术机杀条来柠标树档桥欢残泪测浏渐温满滩灭灯灵烁烟爱状独狮猪猫环画盐盖盘础确离种积笔笼类粤红纪纸纹线练经络绝继绪续绵绿缘网胜脉脑脚脸节获莹营萨蓝虑虽蚀补衬袜装览计让议许设访识诊词语说读调负责败质赛赢转轮轻载较辅达迁运还这进连选邻释针钦铅锁错键长门闪闭闯阅陆险随隐难雾预频风飘飞饥饰饼馈验骑鱼鸟鸡鸭黄启里干台只发稳飙软讯资卫凤优厅沟荣樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳赠领";
 const S2T_MAP={}, T2S_MAP={};
 for(let i=0;i<S2T_K.length;i++)S2T_MAP[S2T_K[i]]=S2T_V[i];
 for(let i=0;i<T2S_K.length;i++)T2S_MAP[T2S_K[i]]=T2S_V[i];
@@ -1586,7 +1681,7 @@ function applyLang(){
   const toTc=isTC();
   if(typeof document!=='undefined'){
     document.documentElement.lang=toTc?'zh-Hant':'zh-CN';
-    document.title=tr('单词乒乓 +');
+    document.title='Scrabble Fight';
     translateDom(document.body);
   }
 }
@@ -1610,6 +1705,14 @@ const defSave=()=>({
   best:0,         // 最长来回纪录
   hiScore:0,      // 最高得分
   totalScore:0,   // 累计总积分（用于进化召唤兽）
+  xp:0,           // 持续成长总经验（无限升级 Lv.1, Lv.2, Lv.3...）
+  streak:0,       // 连续打卡天数
+  lastDay:'',     // 上次打卡日期 YYYY-MM-DD
+  todayDay:'',    // 今日统计日期 YYYY-MM-DD
+  todayPts:0,     // 今日累积积分
+  todayGames:0,   // 今日完成场数
+  todayOk:0,      // 今日答对题数
+  qClaimed:{login:0,game:0,ok15:0},
   wins:0,         // 单人胜场
   games:0,        // 总局数
   smashes:0,      // 累计扣杀
@@ -1630,9 +1733,11 @@ try{
   sv=Object.assign(defSave(),parsed,{
     m:parsed.m||{},
     wrongLog:parsed.wrongLog||{},
-    recent:Array.isArray(parsed.recent)?parsed.recent:[]
+    recent:Array.isArray(parsed.recent)?parsed.recent:[],
+    qClaimed:Object.assign({login:0,game:0,ok15:0},parsed.qClaimed||{})
   });
   sv.totalScore=Math.max(sv.totalScore||0,sv.hiScore||0);
+  sv.xp=Math.max(sv.xp||0,sv.totalScore||0);
 }catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
 
@@ -1954,6 +2059,53 @@ const ARENA_FOES=[
 const getBeast=id=>BEASTS.find(b=>b.id===id)||BEASTS[0];
 const getBestBeast=pts=>{let cur=BEASTS[0];for(const b of BEASTS)if(pts>=b.need)cur=b;return cur};
 const getNextBeast=pts=>BEASTS.find(b=>b.need>pts)||null;
+
+/* ---------- 每日累积打卡、任务与无限等级成长系统 ---------- */
+function todayKey(){
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function yesterdayKey(){
+  const d=new Date(Date.now()-86400000);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function levelNeed(lv){return 300+(lv-1)*120}
+function calcLevel(xp){
+  let lv=1, rem=Math.max(0,xp||0);
+  while(rem>=levelNeed(lv)){rem-=levelNeed(lv);lv++}
+  const need=levelNeed(lv);
+  return{lv,cur:rem,need,pct:Math.min(100,Math.round(rem/need*100)),stars:Math.floor(lv/5)};
+}
+function ensureToday(awardLogin=false){
+  const tk=todayKey();
+  if(sv.todayDay!==tk){
+    sv.todayDay=tk;
+    sv.todayPts=0;
+    sv.todayGames=0;
+    sv.todayOk=0;
+    sv.qClaimed={login:0,game:0,ok15:0};
+  }
+  if(awardLogin&&!sv.qClaimed.login){
+    sv.streak=sv.lastDay===yesterdayKey()?(sv.streak||0)+1:(sv.lastDay===tk?Math.max(1,sv.streak||1):1);
+    sv.lastDay=tk;
+    sv.qClaimed.login=1;
+    const bonus=Math.min(500,150+(sv.streak-1)*50);
+    sv.xp=(sv.xp||0)+bonus;
+    sv.totalScore=(sv.totalScore||0)+bonus;
+    sv.todayPts=(sv.todayPts||0)+bonus;
+    save();
+    return{streak:sv.streak,bonus};
+  }
+  return null;
+}
+function grantXp(amount){
+  const oldLv=calcLevel(sv.xp||0).lv;
+  sv.xp=(sv.xp||0)+amount;
+  sv.totalScore=(sv.totalScore||0)+amount;
+  sv.todayPts=(sv.todayPts||0)+amount;
+  const newLv=calcLevel(sv.xp).lv;
+  return newLv>oldLv?{oldLv,newLv}:null;
+}
 
 function fireAttack(from,to,big=false,customLabel=null,isKO=false){
   if(fast)return;
@@ -2384,6 +2536,14 @@ function hit(i,x){
   if(S.best>(sv.best||0)){sv.best=S.best;save()}
   p.combo++;p.ok++;
   if(!p.ai){
+    ensureToday(false);
+    sv.todayOk=(sv.todayOk||0)+1;
+    if(sv.todayOk>=15&&!sv.qClaimed.ok15){
+      sv.qClaimed.ok15=1;
+      grantXp(300);
+      toast('🎯 达成今日答对15题！+300 经验');
+      sfx.gold();
+    }
     const basePts=isFlash?120:isGreat?75:isClutch?60:45;
     const ballBonus=S.ball==='gold'?2:1;
     S.score=(S.score||0)+basePts*mult*ballBonus+(S.ball==='speed'?100:0);
@@ -2596,15 +2756,30 @@ function over(){
   const was=sv.prog;
   const oldWins=sv.wins||0;
   const oldPts=sv.totalScore||0;
+  const oldLvInfo=calcLevel(sv.xp||0);
   const earned=!S.two?(S.score||0):0;
   sv.games=(sv.games||0)+1;
+  let questBonus=0;
   if(!S.two){
+    ensureToday(false);
+    sv.todayGames=(sv.todayGames||0)+1;
     sv.totalScore=oldPts+earned;
+    sv.xp=(sv.xp||0)+earned;
+    sv.todayPts=(sv.todayPts||0)+earned;
+    if(sv.todayGames>=1&&!sv.qClaimed.game){
+      sv.qClaimed.game=1;
+      questBonus=200;
+      sv.totalScore+=questBonus;
+      sv.xp+=questBonus;
+      sv.todayPts+=questBonus;
+    }
     if(win){
       sv.wins=oldWins+1;
       if(S.mode!=='wrong'&&S.mode!=='daily'&&sv.g===sv.prog&&sv.prog<5)sv.prog++;
     }
   }
+  const newLvInfo=calcLevel(sv.xp||0);
+  const leveledUp=!S.two&&newLvInfo.lv>oldLvInfo.lv;
   const evolved=(!S.two)?[...BEASTS].reverse().find(b=>b.need>oldPts&&b.need<=sv.totalScore):null;
   const nxtB=getNextBeast(sv.totalScore||0);
   const prevB=getBestBeast(sv.totalScore||0);
@@ -2616,7 +2791,7 @@ function over(){
   if(!S.two)sv.hiScore=Math.max(sv.hiScore||0,S.score||0);
   save();
   if(fast)return;
-  if(win||S.two||evolved){
+  if(win||S.two||evolved||leveledUp){
     sfx.win();
     spawnConfetti(evolved?120:96);
     burst(.2,.72,26,'#ffe93b',true);
@@ -2632,11 +2807,20 @@ function over(){
       ${win||S.two?`<div class="over-art"><img src="art/victory.webp" alt=""></div>`:`<div class="over-trophy" style="font-size:58px;line-height:1">💪</div>`}
       <h2 style="font-size:40px;margin-top:4px">${S.two?(win?'蓝方胜利！':'橙方胜利！'):win?'打赢啦！':'差一点，再来！'}</h2>
       <p style="font-size:15px;margin-top:6px;opacity:.94">
-        ${S.two?'':`<b>+${earned} 积分</b>${isHi?' 🎉新高分':''} · 累计 <b>${sv.totalScore}</b> · `}最长 <b>${S.best}</b> 连回 · 闪击 <b>${S.smashCount}</b>${isRec?' · 新连回':''}
+        ${S.two?'':`<b>+${earned}${questBonus?`(+${questBonus}任务)`:''} 经验</b>${isHi?' 🎉新高分':''} · 今日累计 <b>${sv.todayPts}</b> · 🔥<b>${sv.streak||1}天</b>`}
       </p>
-      ${S.two?'':`<div style="max-width:300px;margin:8px auto 0;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;height:14px;overflow:hidden"><div style="height:100%;width:${evoPct}%;border-radius:999px;background:linear-gradient(90deg,#19c3e6,#ffe93b,#ff7ab8)"></div></div><p style="font-size:12px;opacity:.85;margin-top:3px">${nxtB?`距离进化「${nxtB.name}」还差 ${nxtB.need-sv.totalScore} 分`:`已达最高形态「${prevB.name}」`}</p>`}
+      ${S.two?'':`<div style="max-width:300px;margin:8px auto 0;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;height:14px;overflow:hidden"><div style="height:100%;width:${newLvInfo.pct}%;border-radius:999px;background:linear-gradient(90deg,#19c3e6,#ffe93b,#ff7ab8)"></div></div><p style="font-size:12px;opacity:.9;margin-top:3px">角色 <b>Lv.${newLvInfo.lv}</b>（${newLvInfo.cur}/${newLvInfo.need}）${nxtB?` · 下阶进化还差 ${nxtB.need-sv.totalScore} 分`:` · 已进化至最高形态`}</p>`}
       ${S.nw?`<p style="font-size:19px;color:var(--y);margin-top:6px"><b>✨ ${G[sv.prog]} 级 · ${AR[sv.prog].icon} ${AR[sv.prog].name} 已解锁</b></p>`:''}
     </div>
+    ${leveledUp?`
+      <div class="unlock-banner" style="background:linear-gradient(135deg,#4ef7dc,#5ceeff)">
+        <div class="skin-orb" style="background:#210836;color:#ffe93b">⬆</div>
+        <div>
+          <b>🎉 角色升级！Lv.${oldLvInfo.lv} → Lv.${newLvInfo.lv}</b>
+          <small>持续每日累积，等级无限成长！</small>
+        </div>
+      </div>
+    `:''}
     ${evolved?`
       <div class="unlock-banner">
         <div class="skin-orb" style="background:${evolved.css}">${evolved.badge}</div>
@@ -2953,9 +3137,11 @@ function drawCreature(i,dt){
     g.beginPath();g.moveTo(-14,-R*.88);g.lineTo(-10,-R*1.24);g.lineTo(0,-R*1.02);g.lineTo(10,-R*1.24);g.lineTo(14,-R*.88);g.closePath();g.fill();g.stroke();
   }
 
-  // 荣耀徽章：直接显示 Lv.X + 昵称 / 胜场！
+  // 荣耀徽章：直接显示持续等级 Lv.X ★ + 昵称 / 连续天数！
   if(isPlayer){
-    const txt=tr(sv.nick?`Lv.${bst.lv} ${sv.nick}${(sv.wins||0)>0?' · '+sv.wins+'胜':''}`:`Lv.${bst.lv} ${bst.name}${(sv.wins||0)>0?' · '+sv.wins+'胜':''}`);
+    const lvInfo=calcLevel(sv.xp||0);
+    const stars=lvInfo.stars>0?' '+'★'.repeat(Math.min(3,lvInfo.stars)):'';
+    const txt=tr(sv.nick?`Lv.${lvInfo.lv}${stars} ${sv.nick}`:`Lv.${lvInfo.lv}${stars} ${bst.name}${(sv.streak||0)>1?' 🔥'+sv.streak+'天':''}`);
     g.save();
     g.font='900 10.5px system-ui,sans-serif';
     const bw=Math.max(54,g.measureText(txt).width+14);
@@ -3491,14 +3677,23 @@ function menu(enter=true,tabSwap=false){
           <button data-a="lang" data-v="sc" class="${sv.lang!=='tc'?'active':''}">简</button>
           <button data-a="lang" data-v="tc" class="${sv.lang==='tc'?'active':''}">繁</button>
         </div>
-        <h1 class="min-title">单词乒乓 +</h1>
+        <div class="logo-wrap sm" aria-label="Scrabble Fight">
+          <div class="sf-tiles" aria-hidden="true">
+            <i>S<sub>1</sub></i><i>C<sub>3</sub></i><i>R<sub>1</sub></i><i>A<sub>1</sub></i><i>B<sub>3</sub></i><i>B<sub>3</sub></i><i>L<sub>1</sub></i><i>E<sub>1</sub></i>
+          </div>
+          <div class="sf-fight-row">
+            <span class="sf-spark" aria-hidden="true">⚡</span>
+            <h1 class="sf-fight">FIGHT</h1>
+            <span class="sf-spark r" aria-hidden="true">🔥</span>
+          </div>
+        </div>
         <div class="min-stats">
           ${sv.nick?`<span><b>${esc(sv.nick)}</b></span><span>·</span>`:''}
-          <span>段位 <b>${G[sv.prog]}</b></span>
+          <span><b>Lv.${calcLevel(sv.xp||0).lv}</b></span>
           <span>·</span>
-          <span>最高 <b>${sv.hiScore||0}</b>分</span>
+          <span>🔥<b>${sv.streak||0}</b>天</span>
           <span>·</span>
-          <span>连回 <b>${sv.best}</b></span>
+          <span>最高 <b>${sv.hiScore||0}</b></span>
           <span>·</span>
           <span>错题 <b>${wrongCnt}</b></span>
         </div>
@@ -3538,7 +3733,7 @@ function menu(enter=true,tabSwap=false){
 
       <div class="min-foot">
         ${dObj?`<button data-a="dailyView">📅 今日 10 词 · ${dDone}/${dObj.words.length}</button>`:''}
-        <button data-a="skins">🐉 召唤兽 Lv.${getBeast(sv.beast||'droplet').lv}</button>
+        <button data-a="skins">🐉 Lv.${calcLevel(sv.xp||0).lv} 成长</button>
         <button data-a="settings">⚙ 设置</button>
       </div>
     </div>
@@ -3546,27 +3741,35 @@ function menu(enter=true,tabSwap=false){
 }
 
 function showSkins(){
+  ensureToday(false);
   const pts=sv.totalScore||0;
+  const lvInfo=calcLevel(sv.xp||0);
   const cur=getBeast(sv.beast||'droplet');
   const nxt=getNextBeast(pts);
-  const prev=getBestBeast(pts);
-  const pct=nxt?Math.min(100,Math.round(((pts-prev.need)/(nxt.need-prev.need))*100)):100;
+  const q=sv.qClaimed||{login:0,game:0,ok15:0};
+  const streakBonus=Math.min(500,150+Math.max(0,(sv.streak||1)-1)*50);
   $('ov').className='dim center';
   $('ov').hidden=false;
   $('ov').innerHTML=`
-    <div class="box" style="max-width:460px;margin:auto;width:100%">
+    <div class="box" style="max-width:460px;margin:auto;width:100%;max-height:90vh;overflow:auto">
       <div class="box-head">
-        <h2>🐉 召唤兽与进化</h2>
-        <span class="arena-pill">⭐ ${pts}分</span>
+        <h2>🐉 召唤兽与每日成长</h2>
+        <span class="arena-pill">Lv.${lvInfo.lv} · 🔥${sv.streak||0}天</span>
       </div>
       <div class="honor-bar" style="flex-direction:column;align-items:stretch;gap:6px">
         <div style="display:flex;justify-content:space-between">
-          <span>当前出战：<b>Lv.${cur.lv} ${cur.name}</b></span>
-          <span>${nxt?`下阶需 ${nxt.need-pts} 分`:'已满级！'}</span>
+          <span>角色等级：<b>Lv.${lvInfo.lv}</b>${lvInfo.stars>0?' '+'★'.repeat(Math.min(5,lvInfo.stars)):''}</span>
+          <span>${lvInfo.cur}/${lvInfo.need} 经验</span>
         </div>
         <div style="background:rgba(33,8,54,.16);border-radius:999px;height:10px;overflow:hidden">
-          <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#19c3e6,#ffe93b,#ff7ab8)"></div>
+          <div style="height:100%;width:${lvInfo.pct}%;background:linear-gradient(90deg,#19c3e6,#ffe93b,#ff7ab8)"></div>
         </div>
+        <small style="font-size:11px;color:var(--soft)">今日已累积 ${sv.todayPts||0} 分 · ${nxt?`再得 ${nxt.need-pts} 分进化「${nxt.name}」`:'全部召唤兽已进化，等级继续无限成长！'}</small>
+      </div>
+      <div class="quest-list">
+        <div class="q-row${q.login?' done':''}"><span>${q.login?'✅':'⬜'} 每日打卡（连续 ${sv.streak||1} 天）</span><small>${q.login?'已领':`+${streakBonus}`}</small></div>
+        <div class="q-row${q.game?' done':''}"><span>${q.game?'✅':'⬜'} 完成 1 场对战（${Math.min(1,sv.todayGames||0)}/1）</span><small>${q.game?'已领':'+200'}</small></div>
+        <div class="q-row${q.ok15?' done':''}"><span>${q.ok15?'✅':'⬜'} 今日答对 15 题（${Math.min(15,sv.todayOk||0)}/15）</span><small>${q.ok15?'已领':'+300'}</small></div>
       </div>
       <div class="skin-grid">
         ${BEASTS.map(b=>{
@@ -3576,8 +3779,8 @@ function showSkins(){
           return `<button class="skin-card${active?' on':''}" data-a="pickBeast" data-v="${b.id}" ${ok?'':'disabled'}>
             <div class="skin-orb" style="background:${b.css}">${ok?b.badge:'🔒'}</div>
             <div class="skin-meta">
-              <b>Lv.${b.lv} ${b.name}</b>
-              <small>${active?`出战中 · ${mv.name.replace('！','')}`:ok?mv.name.replace('！',''):`需 ${b.need} 积分`}</small>
+              <b>${b.name}</b>
+              <small>${active?`出战中 · ${mv.name.replace('！','')}`:ok?mv.name.replace('！',''):`需 ${b.need} 分`}</small>
             </div>
           </button>`;
         }).join('')}
@@ -3743,7 +3946,7 @@ const A={
   next:()=>{sfx.tap();sv.g=sv.prog;save();begin(1)},
   rec:()=>{sfx.tap();showRecords()},
   reset:()=>{
-    if(!confirm(tr('清空「单词乒乓+」的本地记录？')))return;
+    if(!confirm(tr('清空「Scrabble Fight」的本地记录？')))return;
     sv=defSave();save();toast('已清空本副本记录');showRecords();
   },
   res:()=>{sfx.tap();pause=false;$('ov').innerHTML='';$('ov').hidden=true},
@@ -3814,15 +4017,17 @@ if(typeof MutationObserver!=='undefined'){
   mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 function syncIntroCard(){
+  ensureToday(false);
   const av=$('inAvatar'),pl=$('inPlayerLabel'),rk=$('inRankLabel'),ws=$('inWinStat'),sc=$('inScoreStat'),gs=$('inGradeStat'),inp=$('playerName');
   const bst=getBeast(sv.beast||'droplet');
+  const lvInfo=calcLevel(sv.xp||0);
   if(av){av.style.background=bst.css;av.textContent=bst.badge}
   const name=sv.nick?sv.nick:tr('热血挑战者');
   if(pl)pl.textContent=name;
-  if(rk)rk.textContent=`Lv.${bst.lv} ${tr(bst.name)} · ${tr(bst.title)}`;
-  if(ws)ws.textContent=tr(`胜 ${sv.wins||0}`);
-  if(sc)sc.textContent=tr(`积分 ${sv.totalScore||0}`);
-  if(gs)gs.textContent=tr(`段位 ${G[sv.prog||0]}`);
+  if(rk)rk.textContent=`Lv.${lvInfo.lv} · ${tr(bst.name)} · ${tr(bst.title)}`;
+  if(ws)ws.textContent=tr(`🔥${sv.streak||0}天`);
+  if(sc)sc.textContent=tr(`经验 ${sv.xp||0}`);
+  if(gs)gs.textContent=tr(`胜 ${sv.wins||0}`);
   if(inp){
     inp.placeholder=tr('输入玩家昵称（可选，直接开玩）');
     if(document.activeElement!==inp)inp.value=sv.nick||'';
@@ -3847,6 +4052,10 @@ function enterGame(){
   if(intro){
     intro.classList.add('leaving');
     setTimeout(()=>{intro.hidden=true},400);
+  }
+  const dl=ensureToday(true);
+  if(dl){
+    setTimeout(()=>{toast(`📅 连续打卡第 ${dl.streak} 天！获赠 +${dl.bonus} 经验`);sfx.gold()},420);
   }
   menu(true,false);
 }
