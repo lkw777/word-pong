@@ -1637,10 +1637,10 @@ fetch('daily-words.json?t='+Date.now())
 
 const $=i=>document.getElementById(i);
 /* ---------- 简体 / 繁体即时切换（零外部依赖，离线可用） ---------- */
-const S2T_K="与专业两严个丰为丽乐习书乱于云仅从们会体侧关兴养内写农冲决冻准几击创别务动励区医单厂历压厨双发变号叹后吓听启员响哒啸团园围国图圆场壮声处备复头奋妈学宝实宽对将尽层屿岛师带干庄庆库开张弹强归当录态总悦惊惯戏战户扩扫扬扰护报担拥择换据数斗斩断无时晒暂术机杀条来松极柠标树样档桥欢残气汤泪测浏渐温满滩灭灯灵点烁烟热爱状独狮猪猫环现电画盐盖盘着础确礼离种积笔笼简类粤紧红级纪纸纹线练经络绝继绪续绵绿缘网聪胜脉脑脚脸节苹获莹营萨蓝虑虽蚀补衬袜装见览觉计让议记许设访识诊词话语说请读课调负责败质贵赛赢车转轮轻载较辅边达迁过运还这进连迟选邻释里针钟钦铁铅锁错键长门闪闭闯间阅阳陆险随隐难雾静预频题风飘飞饥饭饰饼饿馆馈马验骑鱼鸟鸡鸭黄稳飙游周软讯资卫凤优厅沟荣称樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳赠领";
-const S2T_V="與專業兩嚴個豐為麗樂習書亂於雲僅從們會體側關興養內寫農衝決凍準幾擊創別務動勵區醫單廠歷壓廚雙發變號嘆後嚇聽啟員響噠嘯團園圍國圖圓場壯聲處備復頭奮媽學寶實寬對將盡層嶼島師帶乾莊慶庫開張彈強歸當錄態總悅驚慣戲戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無時曬暫術機殺條來鬆極檸標樹樣檔橋歡殘氣湯淚測瀏漸溫滿灘滅燈靈點爍煙熱愛狀獨獅豬貓環現電畫鹽蓋盤著礎確禮離種積筆籠簡類粵緊紅級紀紙紋線練經絡絕繼緒續綿綠緣網聰勝脈腦腳臉節蘋獲瑩營薩藍慮雖蝕補襯襪裝見覽覺計讓議記許設訪識診詞話語說請讀課調負責敗質貴賽贏車轉輪輕載較輔邊達遷過運還這進連遲選鄰釋裡針鐘欽鐵鉛鎖錯鍵長門閃閉闖間閱陽陸險隨隱難霧靜預頻題風飄飛飢飯飾餅餓館饋馬驗騎魚鳥雞鴨黃穩飆遊週軟訊資衛鳳優廳溝榮稱櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼贈領";
-const T2S_K="個兒凍剛勞問園圖場姊媽學寫尋對帶幫幾戲時書會東棄極樣歲氣沒湯熱現發禮稱簡級細緊聰聽蘋裡見覺記試話該課請謝貴買車週遊過遲邊錢鐘鐵開閒間關陣陽電靜響題飯飲飽餓館馬駕鬆鬧麵麼點齊與專業兩嚴豐為麗樂習亂於雲僅從們體側興養內農衝決準擊創別務動勵區醫單廠歷壓廚雙變號嘆後嚇啟員噠嘯團圍國圓壯聲處備復頭奮寶實寬將盡層嶼島師乾莊慶庫張彈強歸當錄態總悅驚慣戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無曬暫術機殺條來檸標樹檔橋歡殘淚測瀏漸溫滿灘滅燈靈爍煙愛狀獨獅豬貓環畫鹽蓋盤礎確離種積筆籠類粵紅紀紙紋線練經絡絕繼緒續綿綠緣網勝脈腦腳臉節獲瑩營薩藍慮雖蝕補襯襪裝覽計讓議許設訪識診詞語說讀調負責敗質賽贏轉輪輕載較輔達遷運還這進連選鄰釋針欽鉛鎖錯鍵長門閃閉闖閱陸險隨隱難霧預頻風飄飛飢飾餅饋驗騎魚鳥雞鴨黃啓裏幹臺隻髮穩飆軟訊資衛鳳優廳溝榮櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼贈領";
-const T2S_V="个儿冻刚劳问园图场姐妈学写寻对带帮几戏时书会东弃极样岁气没汤热现发礼称简级细紧聪听苹里见觉记试话该课请谢贵买车周游过迟边钱钟铁开闲间关阵阳电静响题饭饮饱饿馆马驾松闹面么点齐与专业两严丰为丽乐习乱于云仅从们体侧兴养内农冲决准击创别务动励区医单厂历压厨双变号叹后吓启员哒啸团围国圆壮声处备复头奋宝实宽将尽层屿岛师干庄庆库张弹强归当录态总悦惊惯战户扩扫扬扰护报担拥择换据数斗斩断无晒暂术机杀条来柠标树档桥欢残泪测浏渐温满滩灭灯灵烁烟爱状独狮猪猫环画盐盖盘础确离种积笔笼类粤红纪纸纹线练经络绝继绪续绵绿缘网胜脉脑脚脸节获莹营萨蓝虑虽蚀补衬袜装览计让议许设访识诊词语说读调负责败质赛赢转轮轻载较辅达迁运还这进连选邻释针钦铅锁错键长门闪闭闯阅陆险随隐难雾预频风飘飞饥饰饼馈验骑鱼鸟鸡鸭黄启里干台只发稳飙软讯资卫凤优厅沟荣樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳赠领";
+const S2T_K="与专业两严个丰为丽乐习书乱于云仅从们会体侧关兴养内写农冲决冻准几击创别务动励区医单厂历压厨双发变号叹后吓听启员响哒啸团园围国图圆场壮声处备复头奋妈学宝实宽对将尽层屿岛师带干庄庆库开张弹强归当录态总悦惊惯戏战户扩扫扬扰护报担拥择换据数斗斩断无时晒暂术机杀条来松极柠标树样档桥欢残气汤泪测浏渐温满滩灭灯灵点烁烟热爱状独狮猪猫环现电画盐盖盘着础确礼离种积笔笼简类粤紧红级纪纸纹线练经络绝继绪续绵绿缘网聪胜脉脑脚脸节苹获莹营萨蓝虑虽蚀补衬袜装见览觉计让议记许设访识诊词话语说请读课调负责败质贵赛赢车转轮轻载较辅边达迁过运还这进连迟选邻释里针钟钦铁铅锁错键长门闪闭闯间阅阳陆险随隐难雾静预频题风飘飞饥饭饰饼饿馆馈马验骑鱼鸟鸡鸭黄稳飙游周软讯资卫凤优厅沟荣称樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳赠领铜银铠";
+const S2T_V="與專業兩嚴個豐為麗樂習書亂於雲僅從們會體側關興養內寫農衝決凍準幾擊創別務動勵區醫單廠歷壓廚雙發變號嘆後嚇聽啟員響噠嘯團園圍國圖圓場壯聲處備復頭奮媽學寶實寬對將盡層嶼島師帶乾莊慶庫開張彈強歸當錄態總悅驚慣戲戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無時曬暫術機殺條來鬆極檸標樹樣檔橋歡殘氣湯淚測瀏漸溫滿灘滅燈靈點爍煙熱愛狀獨獅豬貓環現電畫鹽蓋盤著礎確禮離種積筆籠簡類粵緊紅級紀紙紋線練經絡絕繼緒續綿綠緣網聰勝脈腦腳臉節蘋獲瑩營薩藍慮雖蝕補襯襪裝見覽覺計讓議記許設訪識診詞話語說請讀課調負責敗質貴賽贏車轉輪輕載較輔邊達遷過運還這進連遲選鄰釋裡針鐘欽鐵鉛鎖錯鍵長門閃閉闖間閱陽陸險隨隱難霧靜預頻題風飄飛飢飯飾餅餓館饋馬驗騎魚鳥雞鴨黃穩飆遊週軟訊資衛鳳優廳溝榮稱櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼贈領銅銀鎧";
+const T2S_K="個兒凍剛勞問園圖場姊媽學寫尋對帶幫幾戲時書會東棄極樣歲氣沒湯熱現發禮稱簡級細緊聰聽蘋裡見覺記試話該課請謝貴買車週遊過遲邊錢鐘鐵開閒間關陣陽電靜響題飯飲飽餓館馬駕鬆鬧麵麼點齊與專業兩嚴豐為麗樂習亂於雲僅從們體側興養內農衝決準擊創別務動勵區醫單廠歷壓廚雙變號嘆後嚇啟員噠嘯團圍國圓壯聲處備復頭奮寶實寬將盡層嶼島師乾莊慶庫張彈強歸當錄態總悅驚慣戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無曬暫術機殺條來檸標樹檔橋歡殘淚測瀏漸溫滿灘滅燈靈爍煙愛狀獨獅豬貓環畫鹽蓋盤礎確離種積筆籠類粵紅紀紙紋線練經絡絕繼緒續綿綠緣網勝脈腦腳臉節獲瑩營薩藍慮雖蝕補襯襪裝覽計讓議許設訪識診詞語說讀調負責敗質賽贏轉輪輕載較輔達遷運還這進連選鄰釋針欽鉛鎖錯鍵長門閃閉闖閱陸險隨隱難霧預頻風飄飛飢飾餅饋驗騎魚鳥雞鴨黃啓裏幹臺隻髮穩飆軟訊資衛鳳優廳溝榮櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼贈領銅銀鎧";
+const T2S_V="个儿冻刚劳问园图场姐妈学写寻对带帮几戏时书会东弃极样岁气没汤热现发礼称简级细紧聪听苹里见觉记试话该课请谢贵买车周游过迟边钱钟铁开闲间关阵阳电静响题饭饮饱饿馆马驾松闹面么点齐与专业两严丰为丽乐习乱于云仅从们体侧兴养内农冲决准击创别务动励区医单厂历压厨双变号叹后吓启员哒啸团围国圆壮声处备复头奋宝实宽将尽层屿岛师干庄庆库张弹强归当录态总悦惊惯战户扩扫扬扰护报担拥择换据数斗斩断无晒暂术机杀条来柠标树档桥欢残泪测浏渐温满滩灭灯灵烁烟爱状独狮猪猫环画盐盖盘础确离种积笔笼类粤红纪纸纹线练经络绝继绪续绵绿缘网胜脉脑脚脸节获莹营萨蓝虑虽蚀补衬袜装览计让议许设访识诊词语说读调负责败质赛赢转轮轻载较辅达迁运还这进连选邻释针钦铅锁错键长门闪闭闯阅陆险随隐难雾预频风飘飞饥饰饼馈验骑鱼鸟鸡鸭黄启里干台只发稳飙软讯资卫凤优厅沟荣樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳赠领铜银铠";
 const S2T_MAP={}, T2S_MAP={};
 for(let i=0;i<S2T_K.length;i++)S2T_MAP[S2T_K[i]]=S2T_V[i];
 for(let i=0;i<T2S_K.length;i++)T2S_MAP[T2S_K[i]]=T2S_V[i];
@@ -1724,6 +1724,7 @@ const defSave=()=>({
   vgender:'auto', // 语音性别: auto / f 女生 / m 男生
   skin:'classic', // 蓝方/单人荣誉造型（兼容旧存档）
   beast:'droplet',// 当前出战召唤兽
+  armor:'auto',   // 盔甲模式: auto 自动穿最高 / t0..t5 指定已解锁
   p2Skin:'orange',// 双人橘方造型
   nick:''         // 本地玩家昵称（纯本地保存，无需账号密码）
 });
@@ -2059,6 +2060,138 @@ const ARENA_FOES=[
 const getBeast=id=>BEASTS.find(b=>b.id===id)||BEASTS[0];
 const getBestBeast=pts=>{let cur=BEASTS[0];for(const b of BEASTS)if(pts>=b.need)cur=b;return cur};
 const getNextBeast=pts=>BEASTS.find(b=>b.need>pts)||null;
+
+/* ---------- 2.5D 升级盔甲系统（随角色等级自动解锁并穿戴！） ---------- */
+const ARMOR_TIERS=[
+  {id:'t0',tier:0,name:'布衣轻装',needLv:1,c:'#b8c4d9',dk:'#4f5d78',gem:'#7ef3ff',badge:'🍃'},
+  {id:'t1',tier:1,name:'青铜护肩甲',needLv:2,c:'#e39d5b',dk:'#7d4316',gem:'#5ceeff',badge:'🥉'},
+  {id:'t2',tier:2,name:'银翼胸铠',needLv:4,c:'#dce8f5',dk:'#526885',gem:'#3bb4ff',badge:'🛡'},
+  {id:'t3',tier:3,name:'黄金战盔',needLv:7,c:'#ffe159',dk:'#a86500',gem:'#ff4b64',badge:'👑'},
+  {id:'t4',tier:4,name:'星纹紫晶铠',needLv:10,c:'#c98aff',dk:'#4a188a',gem:'#5ceeff',badge:'🔮'},
+  {id:'t5',tier:5,name:'神圣钻石圣铠',needLv:15,c:'#eefcff',dk:'#1e88b5',gem:'#ffe93b',badge:'💎'}
+];
+const getArmorById=id=>ARMOR_TIERS.find(a=>a.id===id)||ARMOR_TIERS[0];
+const getBestArmor=lv=>{let cur=ARMOR_TIERS[0];for(const a of ARMOR_TIERS)if(lv>=a.needLv)cur=a;return cur};
+const getActiveArmor=lv=>(sv.armor&&sv.armor!=='auto'&&getArmorById(sv.armor).needLv<=lv)?getArmorById(sv.armor):getBestArmor(lv);
+
+function drawArmorBack(tier,R,nowT,c,dk,gem,isBoss){
+  if(tier<=0)return;
+  g.save();
+  // T4+ 悬浮魔法阵光环 / T5 六翼晶盾
+  if(tier>=4){
+    g.save();
+    g.globalAlpha=.42+.14*Math.sin(nowT/160);
+    g.strokeStyle=isBoss?'#ff5964':tier>=5?'#7ef9ff':'#c98aff';
+    g.lineWidth=tier>=5?3:2.2;
+    g.setLineDash(tier>=5?[10,6]:[6,6]);
+    g.beginPath();g.arc(0,R*.04,R*(tier>=5?1.56:1.42),nowT/340,nowT/340+Math.PI*2);g.stroke();
+    if(tier>=5){
+      g.strokeStyle='#ffe93b';g.setLineDash([5,9]);
+      g.beginPath();g.arc(0,R*.04,R*1.38,-nowT/260,-nowT/260+Math.PI*2);g.stroke();
+    }
+    g.setLineDash([]);
+    g.restore();
+  }
+  if(tier>=5){
+    // 六翼光盾背饰
+    const wf=Math.sin(nowT/150)*.14;
+    for(const q of [-1,1]){
+      for(let k=0;k<3;k++){
+        g.save();g.scale(q,1);g.translate(R*.68,-R*.1+k*R*.18);g.rotate(-0.48+k*0.36+wf*(k+1)*.4);
+        const wg=g.createLinearGradient(0,0,R*.95,0);
+        wg.addColorStop(0,'#ffffff');wg.addColorStop(.55,isBoss?'#ff5964':'#7ef9ff');wg.addColorStop(1,'rgba(126,249,255,.15)');
+        g.fillStyle=wg;g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1.6;
+        g.beginPath();g.moveTo(0,0);g.lineTo(R*.68,-R*.22);g.lineTo(R*.92,0);g.lineTo(R*.64,R*.16);g.closePath();g.fill();g.stroke();
+        g.restore();
+      }
+    }
+  }
+  g.restore();
+}
+
+function drawArmorFront(tier,R,px,nowT,a,isBoss){
+  if(tier<=0)return;
+  const c=isBoss?'#4b2e5e':a.c, dk=isBoss?'#1e0e2b':a.dk, gem=isBoss?'#ff4b64':a.gem;
+  g.save();
+  g.translate(px*.6,0);
+  g.strokeStyle='#1a0633';g.lineWidth=2.3;g.lineJoin='round';
+
+  // Tier 1+: 2.5D 立体金属双肩铠甲
+  for(const q of [-1,1]){
+    g.save();g.scale(q,1);
+    const pg=g.createLinearGradient(R*.45,-R*.18,R*1.12,R*.52);
+    pg.addColorStop(0,'#ffffff');pg.addColorStop(.3,c);pg.addColorStop(1,dk);
+    g.fillStyle=pg;
+    // 肩甲厚度背边（2.5D）
+    g.beginPath();g.ellipse(R*.84,R*.26,R*.34,R*.28,.35,0,Math.PI*2);g.fill();g.stroke();
+    // 高光棱角
+    g.strokeStyle='rgba(255,255,255,.72)';g.lineWidth=1.8;
+    g.beginPath();g.arc(R*.82,R*.22,R*.22,Math.PI*1.05,Math.PI*1.75);g.stroke();
+    g.strokeStyle='#1a0633';g.lineWidth=2.2;
+    // Tier 3+: 黄金/紫晶肩刺战翼
+    if(tier>=3){
+      g.fillStyle=tier>=5?'#7ef9ff':tier>=4?'#d99eff':'#ffe93b';
+      g.beginPath();g.moveTo(R*.86,R*.04);g.lineTo(R*1.32,-R*.32);g.lineTo(R*1.06,R*.24);g.closePath();g.fill();g.stroke();
+    }
+    g.restore();
+  }
+
+  // Tier 2+: 弧形金属胸甲 + 发光能量核心宝石
+  if(tier>=2){
+    const cg=g.createLinearGradient(-R*.6,R*.2,R*.6,R*.82);
+    cg.addColorStop(0,'#fff');cg.addColorStop(.28,c);cg.addColorStop(1,dk);
+    g.fillStyle=cg;
+    g.beginPath();
+    g.moveTo(-R*.62,R*.34);
+    g.quadraticCurveTo(0,R*.62,R*.62,R*.34);
+    g.quadraticCurveTo(R*.52,R*.86,0,R*.92);
+    g.quadraticCurveTo(-R*.52,R*.86,-R*.62,R*.34);
+    g.closePath();g.fill();g.stroke();
+    // 扫光反光条
+    const glint=((nowT/18)%240)-120;
+    if(glint>-60&&glint<60){
+      g.save();g.clip();g.globalAlpha=.45;g.fillStyle='#fff';
+      g.beginPath();g.moveTo(glint-10,R*.2);g.lineTo(glint+8,R*.2);g.lineTo(glint-12,R*1);g.lineTo(glint-30,R*1);g.closePath();g.fill();g.restore();
+    }
+    // 胸甲能量核心宝石
+    const gp=1+.1*Math.sin(nowT/140);
+    g.fillStyle=gem;g.strokeStyle='#1a0633';g.lineWidth=1.8;
+    g.beginPath();
+    g.moveTo(0,R*.44-6*gp);g.lineTo(7*gp,R*.58);g.lineTo(0,R*.72+4*gp);g.lineTo(-7*gp,R*.58);g.closePath();
+    g.fill();g.stroke();
+    O(-2,R*.54,2.2,2.2,'#fff');
+  }
+
+  // Tier 3+: 2.5D V型战盔额饰（像机甲/神兽头盔！）
+  if(tier>=3){
+    g.fillStyle=tier>=5?'#ffffff':tier>=4?'#ffe93b':'#ffe93b';
+    g.strokeStyle='#1a0633';g.lineWidth=2.2;
+    g.beginPath();
+    g.moveTo(0,-R*.58);
+    g.lineTo(-R*.68,-R*.96);
+    g.lineTo(-R*.24,-R*.52);
+    g.lineTo(0,-R*.78);
+    g.lineTo(R*.24,-R*.52);
+    g.lineTo(R*.68,-R*.96);
+    g.closePath();
+    g.fill();g.stroke();
+    O(0,-R*.58,5.5,5.5,gem);
+  }
+
+  // Tier 4+: 环绕六角能量护盾片
+  if(tier>=4){
+    const cnt=tier>=5?4:2;
+    for(let k=0;k<cnt;k++){
+      const ang=nowT/480+k*(Math.PI*2/cnt);
+      const sx=Math.cos(ang)*R*1.32, sy=Math.sin(ang)*R*.48+R*.15;
+      g.save();g.translate(sx,sy);g.globalAlpha=.86;
+      g.fillStyle=isBoss?'#ff4b64':gem;g.strokeStyle='#fff';g.lineWidth=1.6;
+      g.beginPath();g.moveTo(0,-7);g.lineTo(6,0);g.lineTo(0,7);g.lineTo(-6,0);g.closePath();g.fill();g.stroke();
+      g.restore();
+    }
+  }
+  g.restore();
+}
 
 /* ---------- 每日累积打卡、任务与无限等级成长系统 ---------- */
 function todayKey(){
@@ -2780,6 +2913,7 @@ function over(){
   }
   const newLvInfo=calcLevel(sv.xp||0);
   const leveledUp=!S.two&&newLvInfo.lv>oldLvInfo.lv;
+  const newArmor=(!S.two)?ARMOR_TIERS.find(a=>a.needLv>oldLvInfo.lv&&a.needLv<=newLvInfo.lv):null;
   const evolved=(!S.two)?[...BEASTS].reverse().find(b=>b.need>oldPts&&b.need<=sv.totalScore):null;
   const nxtB=getNextBeast(sv.totalScore||0);
   const prevB=getBestBeast(sv.totalScore||0);
@@ -2817,7 +2951,7 @@ function over(){
         <div class="skin-orb" style="background:#210836;color:#ffe93b">⬆</div>
         <div>
           <b>🎉 角色升级！Lv.${oldLvInfo.lv} → Lv.${newLvInfo.lv}</b>
-          <small>持续每日累积，等级无限成长！</small>
+          <small>${newArmor?`🛡 解锁新盔甲：${newArmor.name}！`:'持续每日累积，等级无限成长！'}</small>
         </div>
       </div>
     `:''}
@@ -2918,11 +3052,17 @@ function drawCreature(i,dt){
   const hitP=b.hit>0?b.hit/.44:0;
   const nowT=performance.now();
   const breath=Math.sin(nowT/260+i*1.7);
+  const turn=Math.max(-1,Math.min(1,(B.x-b.x)*2.4));
   const x=b.x*CW+(b.hit>0?(Math.random()-.5)*18*hitP:0);
   const knockY=(i?-1:1)*Math.sin(hitP*Math.PI)*26;
+  const hopLift=Math.max(0,breath)*4;
   const y=(i?.115:.885)*CH+(i?1:-1)*sw*24+knockY+breath*3;
   const R=Math.min(CW*.125,CH*.095,46);
   const anxious=S.ph==='fly'&&S.turn===i&&S.t/S.dur>.7;
+  const px=turn*R*.14; // 2.5D 视差偏移（转头看球！）
+  const lvNow=isPlayer?calcLevel(sv.xp||0).lv:Math.max(1,(S.g||0)*2+1);
+  const arm=isPlayer?getActiveArmor(lvNow):(!S.two?ARMOR_TIERS[Math.min(4,Math.max(0,(S.g||0)-1))]:ARMOR_TIERS[0]);
+  const armBoss=!isPlayer&&!S.two;
 
   g.save();
   g.translate(x,y);
@@ -2933,15 +3073,21 @@ function drawCreature(i,dt){
     g.globalAlpha=Math.max(.25,1-kp*.7);
   }
   if(i&&S.rot)g.rotate(Math.PI);
-  // 攻击时前倾蓄力 + 呼吸起伏缩放
-  g.rotate((i?-1:1)*sw*.18+Math.sin(nowT/520+i)*.045);
-  const scX=1+breath*.035+(b.hit>0?hitP*.2:0);
-  const scY=1-breath*.035-(b.hit>0?hitP*.16:0);
+  // 2.5D 攻击前倾 + 呼吸起伏 + 透视缩放
+  const depthScale=1+sw*.14-hitP*.08;
+  g.rotate((i?-1:1)*sw*.18+turn*.07+Math.sin(nowT/520+i)*.035);
+  const scX=(1+breath*.035+(b.hit>0?hitP*.2:0))*depthScale;
+  const scY=(1-breath*.035-(b.hit>0?hitP*.16:0))*depthScale;
   g.scale(scX,scY);
   if(b.m==='sad')g.translate((Math.random()-.5)*4.5,0);
 
-  // 地面投影
-  O(0,R*1.02,R*.92,R*.22,'rgba(0,0,0,.26)');
+  // 2.5D 地面接触阴影（随呼吸抬高自动缩放柔和度）
+  const shScale=1-hopLift*.03;
+  O(0,R*1.04,R*.96*shScale,R*.24*shScale,'rgba(10,2,24,.34)');
+  O(0,R*1.04,R*.62*shScale,R*.14*shScale,'rgba(10,2,24,.28)');
+
+  // 2.5D 盔甲背层魔法阵 / 六翼晶盾
+  drawArmorBack(arm.tier,R,nowT,arm.c,arm.dk,arm.gem,armBoss);
 
   // 神兽/高阶召唤兽专属光环
   if(bst&&bst.aura){
@@ -3031,14 +3177,26 @@ function drawCreature(i,dt){
   g.fillStyle=fillFace;
   g.strokeStyle='#210836';g.lineWidth=3.2;
   if(id==='ghosty'){
-    // 幽灵咪咪波浪裙摆
+    // 2.5D 厚度背壳 + 幽灵咪咪波浪裙摆
+    g.save();g.translate(0,6);g.fillStyle=dk;
+    g.beginPath();g.arc(0,-R*.1,R*.89,Math.PI,0);
+    g.lineTo(R*.89,R*.72);g.lineTo(R*.45,R*.52);g.lineTo(0,R*.78);g.lineTo(-R*.45,R*.52);g.lineTo(-R*.89,R*.72);g.closePath();g.fill();g.restore();
     g.beginPath();g.arc(0,-R*.1,R*.88,Math.PI,0);
     g.lineTo(R*.88,R*.72);g.lineTo(R*.45,R*.52);g.lineTo(0,R*.78);g.lineTo(-R*.45,R*.52);g.lineTo(-R*.88,R*.72);g.closePath();g.fill();g.stroke();
   }else{
-    // Q弹圆润兽身
-    g.beginPath();g.ellipse(0,R*.06,R*.96,R*.88,0,0,Math.PI*2);g.fill();g.stroke();
+    // 2.5D 厚度背壳（公仔立体底座感！）
+    g.fillStyle=dk;
+    g.beginPath();g.ellipse(-px*.25,R*.16,R*.97,R*.87,0,0,Math.PI*2);g.fill();
+    // Q弹圆润兽身（主光渐变）
+    g.fillStyle=fillFace;
+    g.beginPath();g.ellipse(0,R*.05,R*.96,R*.88,0,0,Math.PI*2);g.fill();g.stroke();
+    // 2.5D 右下环境反光边（Rim Light）
+    g.save();g.strokeStyle=c2;g.globalAlpha=.52;g.lineWidth=3.2;
+    g.beginPath();g.ellipse(0,R*.05,R*.87,R*.79,0,Math.PI*.08,Math.PI*.62);g.stroke();g.restore();
+    // 2.5D 左上高光弧（Specular Gloss）
+    g.save();g.fillStyle='rgba(255,255,255,.38)';g.beginPath();g.ellipse(-R*.32-px*.2,-R*.36,R*.28,R*.14,-.55,0,Math.PI*2);g.fill();g.restore();
     // 肚皮亮斑
-    g.save();g.globalAlpha=.42;O(0,R*.42,R*.56,R*.34,c2);g.restore();
+    g.save();g.globalAlpha=.44;O(px*.35,R*.42,R*.56,R*.34,c2);g.restore();
   }
 
   // 小短脚
@@ -3103,8 +3261,9 @@ function drawCreature(i,dt){
     }
   }
 
-  // 眼睛与腮红（受击/KO 晕眩 × × 眼）
+  // 眼睛与腮红（2.5D 视差转头，受击/KO 晕眩 × × 眼）
   const w=b.m;
+  g.save();g.translate(px*.68,0);
   for(const q of [-1,1]){
     O(q*R*.46,R*.16,R*.15,R*.09,id==='sparkbunny'?'#ff4b5c':'rgba(255,115,150,.65)');
     if(b.hit>0.08||b.ko>0){
@@ -3130,12 +3289,16 @@ function drawCreature(i,dt){
   g.stroke();
 
   if(anxious){const dy=(nowT/6)%12;O(R*.76,-R*.35+dy*.4,R*.11,R*.17,'#7fe3ff')}
+  g.restore();
 
   // 高连击 或 4阶以上召唤兽自带皇冠
   if((S.p&&S.p[i]&&S.p[i].combo>=5)||(bst&&bst.crown)){
     g.fillStyle=bst&&bst.id==='starsovereign'?'#80f5ff':'#ffe93b';g.strokeStyle='#210836';g.lineWidth=2;
     g.beginPath();g.moveTo(-14,-R*.88);g.lineTo(-10,-R*1.24);g.lineTo(0,-R*1.02);g.lineTo(10,-R*1.24);g.lineTo(14,-R*.88);g.closePath();g.fill();g.stroke();
   }
+
+  // 2.5D 盔甲前层（双肩铠甲 / 胸甲宝石 / 黄金V型战盔 / 能量护盾环）
+  drawArmorFront(arm.tier,R,px,nowT,arm,armBoss);
 
   // 荣耀徽章：直接显示持续等级 Lv.X ★ + 昵称 / 连续天数！
   if(isPlayer){
@@ -3785,6 +3948,20 @@ function showSkins(){
           </button>`;
         }).join('')}
       </div>
+      <div class="min-lbl" style="text-align:left;margin-top:4px">🛡 2.5D 升级盔甲（当前：${getActiveArmor(lvInfo.lv).name}）</div>
+      <div class="skin-grid" style="max-height:24vh">
+        ${ARMOR_TIERS.map(a=>{
+          const ok=lvInfo.lv>=a.needLv;
+          const active=getActiveArmor(lvInfo.lv).id===a.id;
+          return `<button class="skin-card${active?' on':''}" data-a="pickArmor" data-v="${a.id}" ${ok?'':'disabled'}>
+            <div class="skin-orb" style="background:linear-gradient(135deg,#fff,${a.c},${a.dk})">${ok?a.badge:'🔒'}</div>
+            <div class="skin-meta">
+              <b>${a.name}</b>
+              <small>${active?'穿戴中':ok?`Lv.${a.needLv} 已解锁`:`需 Lv.${a.needLv}`}</small>
+            </div>
+          </button>`;
+        }).join('')}
+      </div>
       <button class="go" data-a="menu">返回主菜单</button>
     </div>
   `;
@@ -3906,6 +4083,7 @@ const A={
   settings:()=>{sfx.tap();showSettings()},
   skins:()=>{sfx.tap();showSkins()},
   pickBeast:v=>{const b=getBeast(v);if((sv.totalScore||0)<b.need)return;sfx.gold();sv.beast=b.id;save();toast(`已召唤「Lv.${b.lv} ${b.name}」`);showSkins()},
+  pickArmor:v=>{const a=getArmorById(v);const lv=calcLevel(sv.xp||0).lv;if(lv<a.needLv)return;sfx.gold();sv.armor=a.id;save();toast(`已穿上「${a.name}」`);showSkins()},
   equipBeast:v=>{const b=getBeast(v);if((sv.totalScore||0)>=b.need){sv.beast=b.id;save();sfx.gold();toast(`已召唤「Lv.${b.lv} ${b.name}」`);showSkins()}},
   pickSkin:v=>{const sk=getSkin(v);if((sv.wins||0)<sk.need)return;sfx.gold();sv.skin=sk.id;save();toast('已换上「'+sk.name+'」');showSkins()},
   equipSkin:v=>{const sk=getSkin(v);if((sv.wins||0)>=sk.need){sv.skin=sk.id;save();sfx.gold();toast('已换上「'+sk.name+'」');showSkins()}},
