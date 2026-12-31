@@ -1,12 +1,16 @@
 // 單詞乒乓 + 親友分享版離線 Service Worker
-const CACHE_NAME = "wordpp-plus-share-v6";
+const CACHE_NAME = "wordpp-plus-share-v11";
 const ASSETS = [
   "./",
   "./index.html",
   "./pp-plus.webmanifest",
   "./pp-icon.svg",
   "./words.mp3",
-  "./daily-words.json"
+  "./daily-words.json",
+  "./art/emblem.webp",
+  "./art/hero-arena.webp",
+  "./art/vs-flash.webp",
+  "./art/victory.webp"
 ];
 
 self.addEventListener("install", (event) => {
@@ -30,7 +34,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // daily-words.json 採網路優先、失敗退回快取
   if (url.pathname.endsWith("/daily-words.json")) {
     event.respondWith(
       fetch(event.request)
@@ -46,7 +49,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 導覽請求離線退回 index.html
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
@@ -71,7 +73,8 @@ self.addEventListener("fetch", (event) => {
           url.pathname.endsWith("/index.html") ||
           url.pathname.endsWith("/words.mp3") ||
           url.pathname.endsWith("/pp-icon.svg") ||
-          url.pathname.endsWith("/pp-plus.webmanifest")
+          url.pathname.endsWith("/pp-plus.webmanifest") ||
+          url.pathname.includes("/art/")
         )) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
