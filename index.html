@@ -731,6 +731,126 @@ button.go.blu{
 @media (prefers-reduced-motion:reduce){
   #intro *{animation:none!important}
 }
+
+/* ---------- 高品質 UI 動畫系統（彈簧物理 + 分層進場 + 觸感回饋） ---------- */
+:root{
+  --ease-spring:cubic-bezier(.18,1.28,.36,1);
+  --ease-out:cubic-bezier(.22,.85,.32,1);
+  --ease-press:cubic-bezier(.4,0,.2,1);
+}
+/* 主選單進場層次 */
+.min-wrap.ui-enter .lang-toggle{animation:uiDropIn .42s var(--ease-spring) both}
+.min-wrap.ui-enter .min-title{animation:uiDropIn .52s .05s var(--ease-spring) both}
+.min-wrap.ui-enter .min-stats{animation:uiPopIn .45s .12s var(--ease-spring) both}
+.min-wrap.ui-enter .min-card{animation:uiCardIn .5s .14s var(--ease-spring) both}
+.min-wrap.ui-enter .min-foot{animation:uiRiseIn .45s .24s var(--ease-out) both}
+.ui-panel-swap{animation:uiPanelSwap .26s var(--ease-out) both;display:grid;gap:12px}
+@keyframes uiDropIn{from{opacity:0;transform:translateY(-18px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes uiRiseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes uiPopIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes uiCardIn{from{opacity:0;transform:translateY(24px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes uiPanelSwap{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* 玻璃卡片流光標題 */
+.min-title{
+  background:linear-gradient(120deg,#ffffff 20%,#ffe93b 48%,#fff 76%);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(25,6,42,.55));
+  animation:inShine 4.2s linear infinite;
+}
+
+/* 選項按鈕彈簧微互動 */
+.seg-tabs button,.min-pills button,.min-bank button,.min-gr button,.min-foot button,.mid-btn.ico,.lang-toggle button{
+  transition:transform .18s var(--ease-spring),background .18s var(--ease-out),color .18s var(--ease-out),box-shadow .16s var(--ease-out),filter .16s ease;
+}
+.min-pills button:hover:not(:disabled),.min-bank button:hover:not(:disabled),.min-gr button:hover:not(:disabled){
+  transform:translateY(-2px) scale(1.03);
+}
+.seg-tabs button:active,.min-pills button:active:not(:disabled),.min-bank button:active:not(:disabled),.min-gr button:active:not(:disabled),.min-foot button:active,.lang-toggle button:active{
+  transform:translateY(2px) scale(.94);
+}
+.min-pills button.on,.min-bank button.on,.min-gr button.on,.seg-tabs button.active,.lang-toggle button.active{
+  animation:uiChipPop .28s var(--ease-spring);
+}
+@keyframes uiChipPop{0%{transform:scale(.9)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* 開始主按鈕掃光 + 彈性按壓 */
+.min-go{
+  position:relative;overflow:hidden;
+  transition:transform .18s var(--ease-spring),box-shadow .16s var(--ease-out),filter .16s ease;
+}
+.min-go::after{
+  content:"";position:absolute;top:-20%;bottom:-20%;width:42%;left:-60%;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.38) 50%,transparent 100%);
+  transform:skewX(-18deg);
+  pointer-events:none;
+  animation:uiSheen 3.4s ease-in-out infinite;
+}
+.min-go:hover{transform:translateY(-2px) scale(1.015);filter:brightness(1.04)}
+.min-go:active{transform:translateY(3px) scale(.975);box-shadow:0 2px 0 #0c0216}
+@keyframes uiSheen{0%,55%{left:-60%}82%,100%{left:125%}}
+
+/* 彈窗 / 每日詞 / 錯題本 / 結算頁動畫 */
+#ov.dim .box{animation:uiModalIn .34s var(--ease-spring) both}
+@keyframes uiModalIn{from{opacity:0;transform:translateY(22px) scale(.91)}to{opacity:1;transform:translateY(0) scale(1)}}
+.st-card{animation:uiPopIn .36s var(--ease-spring) both}
+.st-card:nth-child(2){animation-delay:.05s}
+.st-card:nth-child(3){animation-delay:.1s}
+.st-card:nth-child(4){animation-delay:.15s}
+.d-item{
+  transition:transform .18s var(--ease-spring),box-shadow .18s var(--ease-out),border-color .16s ease;
+  animation:uiRiseIn .32s var(--ease-out) both;
+}
+.d-item:nth-child(2){animation-delay:.03s}
+.d-item:nth-child(3){animation-delay:.06s}
+.d-item:nth-child(4){animation-delay:.09s}
+.d-item:nth-child(5){animation-delay:.12s}
+.d-item:nth-child(6){animation-delay:.15s}
+.d-item:nth-child(7){animation-delay:.18s}
+.d-item:nth-child(8){animation-delay:.21s}
+.d-item:hover{transform:translateY(-2px) scale(1.012);border-color:#19c3e6}
+.d-item:active{transform:scale(.97)}
+.miss button{transition:transform .16s var(--ease-spring),background .16s ease}
+.miss button:hover{transform:translateY(-2px) scale(1.04)}
+.miss button:active{transform:scale(.94)}
+.over-hero{animation:uiPopIn .45s var(--ease-spring) both}
+.over-trophy{display:inline-block;animation:uiTrophy 1.6s var(--ease-spring) infinite}
+@keyframes uiTrophy{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-8px) rotate(-8deg) scale(1.08)}55%{transform:translateY(-3px) rotate(6deg) scale(1.04)}}
+
+/* 遊戲內題卡 / 拼詞方塊 / 選項鍵 / HUD 脈動 */
+.q-pop{animation:uiQPop .28s var(--ease-spring) both}
+@keyframes uiQPop{from{opacity:0;transform:scale(.84) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.pr .q .scr-box i{animation:uiTileDrop .32s var(--ease-spring) both}
+.pr .q .scr-box i:nth-child(2){animation-delay:.03s}
+.pr .q .scr-box i:nth-child(3){animation-delay:.06s}
+.pr .q .scr-box i:nth-child(4){animation-delay:.09s}
+.pr .q .scr-box i:nth-child(5){animation-delay:.12s}
+.pr .q .scr-box i:nth-child(6){animation-delay:.15s}
+.pr .q .scr-box i:nth-child(7){animation-delay:.18s}
+.pr .q .scr-box i:nth-child(8){animation-delay:.21s}
+.pr .q .scr-box i:nth-child(9){animation-delay:.24s}
+@keyframes uiTileDrop{from{opacity:0;transform:translateY(-12px) scale(.75) rotate(-8deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+.pads.pad-in button{animation:uiPadIn .26s var(--ease-spring) both}
+.pads.pad-in button:nth-child(2){animation-delay:.035s}
+.pads.pad-in button:nth-child(3){animation-delay:.07s}
+@keyframes uiPadIn{from{opacity:.25;transform:translateY(10px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.pads button{transition:transform .12s var(--ease-spring),box-shadow .12s ease,background .15s ease}
+.pads button:hover:not(:disabled){transform:translateY(-2px) scale(1.02)}
+.chip-bump{animation:uiChipBump .28s var(--ease-spring)}
+@keyframes uiChipBump{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+.ch-ready .ch-dots i.y{animation:uiChargeGlow .7s ease-in-out infinite alternate}
+.ch-ready .ch-lbl{color:var(--y);text-shadow:0 0 8px rgba(255,233,59,.85)}
+@keyframes uiChargeGlow{from{box-shadow:0 0 6px rgba(255,233,59,.7);transform:scale(1.02)}to{box-shadow:0 0 16px rgba(255,233,59,1);transform:scale(1.14)}}
+.hp.hp-low i:not(.x){animation:uiHeartBeat .65s ease-in-out infinite}
+@keyframes uiHeartBeat{0%,100%{transform:scale(1)}40%{transform:scale(1.28)}}
+.toast{transition:opacity .22s ease,transform .32s var(--ease-spring)!important}
+
+@media (prefers-reduced-motion:reduce){
+  .min-wrap *,#ov *,.pads button,.q-pop,.scr-box i,.chip-bump,.ch-ready *,.hp.hp-low *,.min-go::after,.over-trophy{animation:none!important;transition:none!important}
+}
 @media (pointer:coarse){
   .pads button .kbd{display:none}
 }
@@ -1646,13 +1766,15 @@ let deco=[],S={ph:'menu'},B={x:.5,y:.5,z:0,ang:0},fx=[],rings=[],slashes=[],conf
 let menuTab='p1';
 let bat=[{x:.5,f:0,m:'ok',sw:0},{x:.5,f:0,m:'ok',sw:0}],trail=[],pause=false,beatTimer=0,beatStep=0;
 
-function updateMidHud(){
+function updateMidHud(bump=false){
   if(fast||!S||S.ph==='menu')return;
   const A0=AR[S.ar??0]||AR[0];
   const modeTag=S.mode==='wrong'?'错题':(S.mode==='daily'?'今日10词':'');
   const mult=S.rally>=8?3:S.rally>=4?2:1;
   const pts=S.two?`连击 ${S.rally}`:`${S.score||0}分${mult>1?' ×'+mult:''}`;
-  $('arenaChip').textContent=`${A0.icon} ${modeTag?modeTag+' · ':''}${pts}`;
+  const chip=$('arenaChip');
+  chip.textContent=`${A0.icon} ${modeTag?modeTag+' · ':''}${pts}`;
+  if(bump){chip.classList.remove('chip-bump');void chip.offsetWidth;chip.classList.add('chip-bump')}
 }
 
 function makeTypos(word){
@@ -1901,7 +2023,7 @@ function showQ(i){
   const p=S.p[i],q=S.q,s=el(i),pr=s.querySelector('.pr'),P=s.querySelector('.pads'),Q=s.querySelector('.q');
   s.classList.remove('off');
   pr.classList.toggle('is-sent',(q.ty==='sent'||q.ty==='scent')&&!p.ai);
-  Q.className='q'+(p.ai?'':S.trick==='flip'?' flip':S.trick==='flash'&&q.ty!=='hear'?' flash':'');
+  Q.className='q q-pop'+(p.ai?'':S.trick==='flip'?' flip':S.trick==='flash'&&q.ty!=='hear'?' flash':'');
   const tagNew=q.isNew&&!p.ai?`<span class="tag-new">新词</span>`:'';
   const tagTr=S.trick&&!p.ai?`<span class="tag-tr">${TRICK[S.trick]}</span>`:'';
   const tagDbl=S.doubleStage===1&&!p.ai?`<span class="tag-new" style="background:#5ceeff">第1/2击</span>`:(S.doubleStage===2&&!p.ai?`<span class="tag-new" style="background:#ffe93b">第2/2击</span>`:'');
@@ -1925,7 +2047,7 @@ function showQ(i){
   else Q.innerHTML=`<span class="${q.ty==='zh'?'':'en'}">${esc(q.ty==='zh'?q.w.z:q.w.e)}</span>${tagJp}${tagDbl}${tagNew}${tagTr}`;
   if(p.ai)return;
   const zhAns=q.ty==='en'||q.ty==='scent';
-  P.className='pads'+(zhAns?'':' e')+(S.trick==='fog'?' fog':S.trick==='ice'?' ice':'');
+  P.className='pads pad-in'+(zhAns?'':' e')+(S.trick==='fog'?' fog':S.trick==='ice'?' ice':'');
   const kl=keyLabels(i);
   P.innerHTML=q.op.map((o,k)=>`<button data-k="${k}" style="font-size:${fit(zhAns?o.z:o.e,zhAns)}px"><span class="kbd">${kl[k]}</span>${esc(zhAns?o.z:o.e)}</button>`).join('');
 }
@@ -1946,8 +2068,12 @@ function clearQ(i){
 function hud(){
   if(fast)return;
   S.p.forEach((p,i)=>{
-    el(i).querySelector('.hp').innerHTML=Array.from({length:p.max},(_,k)=>`<i class="${k<p.hp?'':'x'}"></i>`).join('');
-    el(i).querySelector('.ch').innerHTML=p.ai?'':`<div class="ch-dots">${[0,1,2].map(k=>`<i class="${k<p.ch?'y':''}"></i>`).join('')}</div><span class="ch-lbl">${p.ch>=3?'大招就绪':'蓄力 '+p.ch+'/3'}</span>`;
+    const hpEl=el(i).querySelector('.hp');
+    hpEl.classList.toggle('hp-low',p.hp===1&&!p.ai);
+    hpEl.innerHTML=Array.from({length:p.max},(_,k)=>`<i class="${k<p.hp?'':'x'}"></i>`).join('');
+    const chEl=el(i).querySelector('.ch');
+    chEl.classList.toggle('ch-ready',p.ch>=2&&!p.ai);
+    chEl.innerHTML=p.ai?'':`<div class="ch-dots">${[0,1,2].map(k=>`<i class="${k<p.ch?'y':''}"></i>`).join('')}</div><span class="ch-lbl">${p.ch>=2?'下球放大招':'蓄力 '+p.ch+'/3'}</span>`;
   });
 }
 
@@ -2078,7 +2204,7 @@ function hit(i,x){
   }
   const keepBomb=S.ball==='bomb'&&(S.bombLeft||0)>0;
   hud();
-  updateMidHud();
+  updateMidHud(true);
   send(1-i,smash,tr,keepBomb?'drive':nextShot);
   if(keepBomb){
     S.ball='bomb';
@@ -2207,8 +2333,8 @@ function over(){
   $('ov').className='dim center';
   $('ov').hidden=false;
   $('ov').innerHTML=`
-    <div style="text-align:center">
-      <div style="font-size:52px;line-height:1">${win||S.two?'🏆':'💪'}</div>
+    <div class="over-hero" style="text-align:center">
+      <div class="over-trophy" style="font-size:58px;line-height:1">${win||S.two?'🏆':'💪'}</div>
       <h2 style="font-size:40px;margin-top:4px">${S.two?(win?'蓝方胜利！':'橙方胜利！'):win?'打赢啦！':'差一点，再来！'}</h2>
       <p style="font-size:16px;margin-top:6px;opacity:.94">
         ${S.two?'':`<b>${S.score||0} 分</b>${isHi?' 🎉新高分':''} · `}最长 <b>${S.best}</b> 连回 · 闪击 <b>${S.smashCount}</b> · 险救 <b>${S.clutchCount||0}</b>${isRec?' · 新连回':''}
@@ -2740,7 +2866,7 @@ function paint(dt){
 /* ---------- 菜单、独立记录、错题本 ---------- */
 const minBank=(k,v)=>`<div class="min-bank">${Object.entries(LV).map(([i,l])=>`<button data-a="${k}" data-v="${i}" class="${i===v?'on':''}">${l.s}</button>`).join('')}</div>`;
 
-function menu(){
+function menu(enter=true,tabSwap=false){
   document.body.style.setProperty('--bg','#3a1261');
   document.body.style.setProperty('--bg2','#d91f5c');
   S={ph:'menu',rally:0,g:sv.g,ar:sv.g};
@@ -2755,7 +2881,7 @@ function menu(){
   $('ov').className='center';
   $('ov').hidden=false;
   $('ov').innerHTML=`
-    <div class="min-wrap">
+    <div class="min-wrap${enter?' ui-enter':''}">
       <div class="min-head">
         <div class="lang-toggle" data-nolang="1" role="group" aria-label="语言">
           <button data-a="lang" data-v="sc" class="${sv.lang!=='tc'?'active':''}">简</button>
@@ -2779,6 +2905,7 @@ function menu(){
           <button data-a="tab" data-v="p2" class="${menuTab==='p2'?'active':''}">双人对打</button>
         </div>
 
+        <div class="${tabSwap?'ui-panel-swap':''}" style="display:grid;gap:12px">
         ${menuTab==='p1'?`
           <div class="min-lbl">词库（${LV[sv.lv].w.length} 词）</div>
           ${minBank('lv',sv.lv)}
@@ -2801,6 +2928,7 @@ function menu(){
           ${minBank('a',sv.a)}
           <button class="min-go yel" data-a="p2">双人开战</button>
         `}
+        </div>
       </div>
 
       <div class="min-foot">
@@ -2916,17 +3044,17 @@ function showPause(){
 
 const sndText=()=>sv.snd===1?'🔊 全音效':sv.snd===2?'🗣️ 仅朗读':'🔇 静音';
 const A={
-  tab:v=>{sfx.tap();menuTab=v;menu()},
+  tab:v=>{sfx.tap();menuTab=v;menu(false,true)},
   settings:()=>{sfx.tap();showSettings()},
-  lang:v=>{sfx.tap();sv.lang=v==='tc'?'tc':'sc';save();applyLang();if(pause)showPause();else menu()},
-  langFlip:()=>{sfx.tap();sv.lang=sv.lang==='tc'?'sc':'tc';save();applyLang();if(pause)showPause();else if(S.ph==='menu')showSettings();else showPause()},
+  lang:v=>{sfx.tap();sv.lang=v==='tc'?'tc':'sc';save();applyLang();syncIntroLang();if(pause)showPause();else menu(false,false)},
+  langFlip:()=>{sfx.tap();sv.lang=sv.lang==='tc'?'sc':'tc';save();applyLang();syncIntroLang();if(pause)showPause();else if(S.ph==='menu')showSettings();else showPause()},
   wild:()=>{sfx.tap();sv.wild=sv.wild?0:1;save();showSettings()},
   beat:()=>{sfx.tap();sv.beat=sv.beat?0:1;save();showSettings();if(sv.beat)toast('已开启球场律动底拍')},
-  a:v=>{sfx.tap();sv.a=v;save();menu()},
-  b:v=>{sfx.tap();sv.b=v;save();menu()},
-  lv:v=>{sfx.tap();sv.lv=v;save();menu()},
-  diff:v=>{sfx.tap();if(DIFF[v])sv.diff=v;save();menu()},
-  g:v=>{sfx.tap();sv.g=+v;save();menu()},
+  a:v=>{sfx.tap();sv.a=v;save();menu(false,false)},
+  b:v=>{sfx.tap();sv.b=v;save();menu(false,false)},
+  lv:v=>{sfx.tap();sv.lv=v;save();menu(false,false)},
+  diff:v=>{sfx.tap();if(DIFF[v])sv.diff=v;save();menu(false,false)},
+  g:v=>{sfx.tap();sv.g=+v;save();menu(false,false)},
   snd:()=>{
     sv.snd=(sv.snd+1)%3;
     save();
@@ -3030,6 +3158,7 @@ function enterGame(){
     intro.classList.add('leaving');
     setTimeout(()=>{intro.hidden=true},400);
   }
+  menu(true,false);
 }
 $('enterGameBtn')?.addEventListener('click',enterGame);
 $('intro')?.addEventListener('click',e=>{
