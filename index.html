@@ -147,6 +147,55 @@ button.on{background:linear-gradient(180deg,#fff37a,#ffd81f)}
   text-shadow:none;
   vertical-align:baseline;
 }
+.pr .q .sm mark{
+  display:inline-block;
+  margin:0 2px;
+  padding:0 7px 1px;
+  border-radius:8px;
+  background:#5ff29b;
+  color:var(--ink);
+  border:2px solid var(--ink);
+  font-weight:900;
+  text-shadow:none;
+  box-shadow:0 2px 0 var(--ink);
+}
+.pr .q .scr-box{
+  display:inline-flex;
+  gap:5px;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  vertical-align:middle;
+}
+.pr .q .scr-box i{
+  font-style:normal;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:28px;
+  height:32px;
+  padding:0 6px;
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:0 2px 0 var(--ink);
+  font-size:19px;
+  font-weight:900;
+  text-shadow:none;
+  font-family:Verdana,"Trebuchet MS",system-ui,sans-serif;
+}
+.pr .q .tag-ty{
+  font-size:11px;
+  font-weight:800;
+  background:rgba(255,255,255,.22);
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.55);
+  padding:1px 6px;
+  border-radius:999px;
+  text-shadow:none;
+  vertical-align:middle;
+}
 .pr.is-sent{
   flex-wrap:wrap;
   justify-content:space-between;
@@ -527,8 +576,8 @@ button.go.blu{
 .min-lbl{font-size:12px;font-weight:800;color:var(--soft);margin:2px 0 -6px 2px;letter-spacing:.4px}
 .min-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .min-pills button{min-height:38px;font-size:13px;font-weight:800;border-width:2px;border-radius:12px;box-shadow:0 2px 0 var(--ink);padding:3px 4px}
-.min-bank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.min-bank button{min-height:38px;font-size:12px;font-weight:800;border-width:2px;border-radius:12px;box-shadow:0 2px 0 var(--ink);padding:3px 2px;white-space:nowrap}
+.min-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.min-bank button{min-height:36px;font-size:12px;font-weight:800;border-width:2px;border-radius:12px;box-shadow:0 2px 0 var(--ink);padding:3px 4px;white-space:nowrap}
 .min-gr{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .min-gr button{min-height:44px;border-width:2px;border-radius:12px;box-shadow:0 2px 0 var(--ink);padding:2px 0;font-size:18px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .min-gr button small{font-size:9px;opacity:.72;margin-top:2px}
@@ -1019,6 +1068,8 @@ for(const k in RAW){
     })
   };
 }
+const ENGW=ALLW.filter(w=>w.lv!=='yue');
+LV.mix={n:'混搭全英文',s:'⚡ 混搭',w:ENGW};
 const WMAP=Object.fromEntries(ALLW.map(w=>[w.e,w]));
 
 /* ---------- 每日 10 词数据源（daily-words.json） ---------- */
@@ -1060,6 +1111,7 @@ const KEY='wordpp_plus_v1';
 const defSave=()=>({
   m:{},           // 掌握度 0..5
   wrongLog:{},    // 独立错题计数 word -> count
+  recent:[],      // 最近玩过的词，避免“再来一局”总重复
   prog:0,         // 已解锁级别下标
   g:0,            // 当前选中级别
   lv:'mid',       // 单人词库
@@ -1067,6 +1119,7 @@ const defSave=()=>({
   a:'mid',        // 蓝方词库
   b:'easy',       // 橙方词库
   best:0,         // 最长来回纪录
+  hiScore:0,      // 最高得分
   wins:0,         // 单人胜场
   games:0,        // 总局数
   smashes:0,      // 累计扣杀
@@ -1079,7 +1132,8 @@ try{
   const parsed=JSON.parse(localStorage.getItem(KEY)||'{}');
   sv=Object.assign(defSave(),parsed,{
     m:parsed.m||{},
-    wrongLog:parsed.wrongLog||{}
+    wrongLog:parsed.wrongLog||{},
+    recent:Array.isArray(parsed.recent)?parsed.recent:[]
   });
 }catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
@@ -1316,6 +1370,25 @@ const sfx={
     if(isDown)tone(110,0.09,'sine',vol*1.5,0,52);
     else if(stepIdx%2===0)noiseHit(3800,3.2,0.025,vol*0.8);
     else tone(330+(heat*80),0.04,'triangle',vol*0.5,0,260);
+  },
+  clutch(){
+    [587.33,783.99,1174.66].forEach((f,i)=>tone(f,0.16,'triangle',0.08,i*0.045));
+  },
+  bomb(){
+    noiseHit(620,1.4,0.09,0.14);
+    tone(190,0.12,'sawtooth',0.08,0,90);
+    tone(880,0.05,'square',0.035,0.09,620);
+  },
+  speed(){
+    noiseHit(2800,1.8,0.11,0.14);
+    tone(520,0.14,'triangle',0.08,0,1560);
+  },
+  doubleHit(){
+    tone(740,0.08,'triangle',0.09,0,980);
+    tone(1108,0.11,'sine',0.085,0.06,1480);
+  },
+  fever(){
+    [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.16,'triangle',0.075,i*0.035));
   }
 };
 const buzz=n=>{try{if(!fast&&sv.snd===1)navigator.vibrate?.(n)}catch(e){}};
@@ -1325,23 +1398,86 @@ let deco=[],S={ph:'menu'},B={x:.5,y:.5,z:0,ang:0},fx=[],rings=[],slashes=[],conf
 let menuTab='p1';
 let bat=[{x:.5,f:0,m:'ok',sw:0},{x:.5,f:0,m:'ok',sw:0}],trail=[],pause=false,beatTimer=0,beatStep=0;
 
+function updateMidHud(){
+  if(fast||!S||S.ph==='menu')return;
+  const A0=AR[S.ar??0]||AR[0];
+  const modeTag=S.mode==='wrong'?'错题':(S.mode==='daily'?'今日10词':'');
+  const mult=S.rally>=8?3:S.rally>=4?2:1;
+  const pts=S.two?`连击 ${S.rally}`:`${S.score||0}分${mult>1?' ×'+mult:''}`;
+  $('arenaChip').textContent=`${A0.icon} ${modeTag?modeTag+' · ':''}${pts}`;
+}
+
+function makeTypos(word){
+  const w=word.toLowerCase();
+  const out=new Set();
+  const vw='aeiou';
+  // 1. 交换相邻两个不同字母
+  for(let k=0;k<w.length-1&&out.size<4;k++){
+    if(w[k]!==w[k+1]){
+      const cand=w.slice(0,k)+w[k+1]+w[k]+w.slice(k+2);
+      if(cand!==w)out.add(cand);
+    }
+  }
+  // 2. 替换元音
+  for(let k=0;k<w.length&&out.size<6;k++){
+    if(vw.includes(w[k])){
+      const alt=[...vw].filter(c=>c!==w[k])[rnd(4)];
+      const cand=w.slice(0,k)+alt+w.slice(k+1);
+      if(cand!==w)out.add(cand);
+    }
+  }
+  // 3. 兜底改写一个辅音或重复字符
+  if(out.size<2){
+    const alpha='bcdfglmnprst';
+    while(out.size<2){
+      const k=Math.max(1,rnd(w.length));
+      const ch=alpha[rnd(alpha.length)];
+      const cand=w.slice(0,k)+ch+w.slice(k+1);
+      if(cand!==w)out.add(cand);
+    }
+  }
+  return shuf([...out]).slice(0,2);
+}
+
+function scrambleWord(word){
+  const arr=[...word];
+  if(arr.length<=2)return arr.reverse();
+  for(let tries=0;tries<10;tries++){
+    const s=shuf(arr);
+    if(s.join('')!==word)return s;
+  }
+  return arr.reverse();
+}
+
+function rememberRecent(e){
+  const k=String(e||'').toLowerCase();
+  if(!k)return;
+  sv.recent=[k,...(sv.recent||[]).filter(x=>x!==k)].slice(0,36);
+}
+
 function begin(mode){
   const two=mode===2,df=getDiff(),c=two?TWO:CF[sv.g];
+  const recentSet=new Set(sv.recent||[]);
   const mk=(lv,hp,ai)=>{
-    let pool=[];
+    let pool=[],fullBank=[];
     if(mode==='wrong'){
       const wl=Object.keys(sv.wrongLog).filter(e=>WMAP[e]).sort((a,b)=>sv.wrongLog[b]-sv.wrongLog[a]).map(e=>WMAP[e]);
-      pool=wl.slice(0,12);
-      if(pool.length<6)pool=pool.concat(shuf(ALLW.filter(x=>!pool.includes(x))).slice(0,8-pool.length));
+      pool=wl.slice(0,14);
+      fullBank=ALLW;
+      if(pool.length<10)pool=pool.concat(shuf(ALLW.filter(x=>!pool.includes(x))).slice(0,12-pool.length));
     }else if(mode==='daily'){
       const d=currentDaily();
       const dw=d&&Array.isArray(d.words)?d.words.map(x=>Object.assign({},x,{e:String(x.e).toLowerCase()})):[];
       pool=dw.length?dw:shuf(ALLW).slice(0,10);
+      fullBank=pool;
     }else{
-      const w=LV[lv].w;
-      pool=shuf(w).sort((a,b)=>(sv.m[a.e]||0)-(sv.m[b.e]||0)).slice(0,8).concat(shuf(w).slice(0,4));
+      fullBank=(LV[lv]||LV.mid).w;
+      const fresh=shuf(fullBank.filter(x=>!recentSet.has(x.e)));
+      const rest=shuf(fullBank.filter(x=>recentSet.has(x.e)));
+      const ordered=[...fresh,...rest].sort((a,b)=>(sv.m[a.e]||0)-(sv.m[b.e]||0));
+      pool=ordered.slice(0,16).concat(shuf(fresh.length>=6?fresh:fullBank).slice(0,6));
     }
-    return{hp,max:hp,lv,ai,pool:[...new Set(pool)],seen:{},redo:[],combo:0,ch:0,miss:[],ok:0,last:''};
+    return{hp,max:hp,lv,ai,pool:[...new Set(pool)],fullBank,seen:{},redo:[],combo:0,ch:0,miss:[],ok:0,last:'',lastTy:''};
   };
   const dObj=currentDaily();
   const dailyAr=dObj?Number(dObj.date.replace(/-/g,''))%AR.length:2;
@@ -1351,13 +1487,14 @@ function begin(mode){
   S={
     ph:'count',mode,two,c,df:two?DIFF.normal:df,g:sv.g,ar,wild:sv.wild,
     p:[mk(two?sv.a:sv.lv,p0Hp,0),mk(two?sv.b:sv.lv,p1Hp,!two)],
-    turn:0,rally:0,best:0,prevBest:sv.best||0,t:0,cd:3,smashCount:0,warned:false
+    turn:0,rally:0,best:0,prevBest:sv.best||0,prevHi:sv.hiScore||0,
+    score:0,t:0,cd:3,smashCount:0,clutchCount:0,warned:false,
+    shot:'normal',doubleLeft:0,pointAge:0
   };
   $('ov').hidden=true;
   $('midHud').hidden=false;
+  updateMidHud();
   const A0=AR[ar];
-  const modeTag=mode==='wrong'?' · 错题专练':(mode==='daily'?' · 今日10词':'');
-  $('arenaChip').textContent=`${A0.icon} ${A0.name}${modeTag}${two?'':' · '+df.n}`;
   const rot=two&&matchMedia('(pointer:coarse)').matches;
   document.body.style.setProperty('--bg',A0.bg);
   document.body.style.setProperty('--bg2',A0.bg2);
@@ -1371,28 +1508,60 @@ function begin(mode){
   hud();clearQ(0);clearQ(1);size();
 }
 
-function newQ(p){
+function newQ(p,forceQuick=false){
   let w;
   const r=p.redo.findIndex(x=>x.n<=0);
   p.redo.forEach(x=>x.n--);
-  if(r>=0)w=p.redo.splice(r,1)[0].w;
+  if(r>=0&&!forceQuick)w=p.redo.splice(r,1)[0].w;
   else{
+    // 每隔几回合动态补充未出现的新词，避免单局单词单调重复
+    if(p.fullBank&&p.fullBank.length>p.pool.length&&(S.rally%4===0||p.pool.every(x=>(p.seen[x.e]||0)>=1))){
+      const extra=shuf(p.fullBank.filter(x=>!p.pool.includes(x)));
+      if(extra.length)p.pool.push(...extra.slice(0,3));
+    }
     const c=p.pool.filter(x=>x.e!==p.last);
+    const unseen=c.filter(x=>!(p.seen[x.e]||0));
     const s=c.sort((a,b)=>(p.seen[a.e]||0)-(p.seen[b.e]||0)||Math.random()-.5);
-    const old=c.filter(x=>p.seen[x.e]);
-    w=old.length>1&&Math.random()<.5?old[rnd(old.length)]:s[rnd(Math.min(4,s.length))];
+    if(unseen.length&&Math.random()<.72)w=unseen[rnd(Math.min(6,unseen.length))];
+    else w=s[rnd(Math.min(5,s.length))]||p.pool[0];
   }
   p.last=w.e;
   const n=p.seen[w.e]||0;
   p.seen[w.e]=n+1;
+  if(!p.ai)rememberRecent(w.e);
   const isNew=!n&&!(sv.m[w.e]>0);
-  const L=w.e.replace(/[^a-z]/gi,'').length;
   const isYue=w.lv==='yue';
-  const cy=isYue?['en','zh','en','zh','sent']:((w.lv==='kid')?['en','zh','en','zh','hear','sent']:['en','zh','let','sent','hear']);
-  let ty=isNew?'en':cy[n===1?(isYue||w.lv==='kid'?1+rnd(3):1+rnd(4)):rnd(cy.length)];
-  if(ty==='hear'&&(!hear()||S.two||isYue))ty=(isYue||w.lv==='kid'?'en':'let');
+  const cleanEn=w.e.replace(/[^a-z]/gi,'');
+  const L=cleanEn.length;
   const hasBlank=isYue?(w.x||'').includes(w.e):new RegExp('\\b'+w.e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(w.x||'');
-  if((ty==='let'&&(isYue||L<4))||(ty==='sent'&&!hasBlank))ty='zh';
+
+  let poolTy;
+  if(forceQuick){
+    poolTy=isYue?['en','zh','jp']:['en','zh','pair'];
+  }else if(isYue){
+    poolTy=['en','zh','jp','scent','sent'];
+  }else if(w.lv==='kid'){
+    poolTy=['en','zh','pair','hear','sent','scent','scr'];
+  }else{
+    poolTy=['en','zh','let','sent','scent','hear','scr','pair'];
+  }
+  // 尽量不连续出现同一种题型
+  let candTy=poolTy.filter(t=>{
+    if(t==='hear'&&(!hear()||S.two||isYue))return false;
+    if(t==='let'&&(isYue||L<4))return false;
+    if(t==='scr'&&(isYue||L<4||L>10||/[^a-z]/i.test(w.e)))return false;
+    if(t==='pair'&&(isYue||L<3))return false;
+    if(t==='jp'&&(!isYue||!w.jp))return false;
+    if((t==='sent'||t==='scent')&&!hasBlank)return false;
+    return true;
+  });
+  if(!candTy.length)candTy=['en','zh'];
+  const nonRep=candTy.filter(t=>t!==p.lastTy);
+  const pickFrom=nonRep.length?nonRep:candTy;
+  let ty;
+  if(isNew&&!forceQuick&&Math.random()<.28)ty='en';
+  else ty=pickFrom[rnd(pickFrom.length)];
+  p.lastTy=ty;
 
   if(ty==='let'){
     const v=[...w.e].map((_,i)=>i).filter(i=>i>0&&/[a-z]/.test(w.e[i]));
@@ -1403,7 +1572,12 @@ function newQ(p){
     const ans={e:ch,z:ch};
     return{w,ty,isNew,k,ans,op:shuf([ans,...shuf(pool).slice(0,2).map(x=>({e:x,z:x}))]),ice:-1};
   }
-  const srcList=(S.mode==='wrong'||S.mode==='daily')?ALLW:LV[w.lv||p.lv].w;
+  if(ty==='scr'){
+    const typos=makeTypos(w.e);
+    const ans={e:w.e,z:w.e};
+    return{w,ty,isNew,scr:scrambleWord(w.e),ans,op:shuf([ans,...typos.map(x=>({e:x,z:x}))]),ice:-1};
+  }
+  const srcList=(S.mode==='wrong'||S.mode==='daily'||p.lv==='mix')?(isYue?LV.yue.w:ENGW):LV[w.lv||p.lv].w;
   const all=srcList.filter(x=>x.e!==w.e&&x.z!==w.z);
   const near=shuf(all.filter(x=>x.e[0]===w.e[0]||Math.abs(x.e.length-w.e.length)<2));
   const o=[];
@@ -1411,34 +1585,66 @@ function newQ(p){
   return{w,ty,isNew,ans:w,op:shuf([w,...o]),ice:-1};
 }
 
-function send(to,smash,trick){
+function send(to,smash,trick,shot){
   const df=S.df||DIFF.normal;
-  S.ball=S.rally>1&&Math.random()<(S.wild?.32:.14)?(S.p[to].hp<S.p[to].max&&Math.random()<.5?'heart':'gold'):'';
-  const trChance=Math.min(.9,(S.wild?.75:.12)*df.trickMul);
+  S.shot=shot||(smash?'drive':'normal');
+  // 丰富的特殊球池：金球、爱心、炸弹、闪电、双连球
+  let nextBall='';
+  if(S.rally>=1&&!S.p[to].ai){
+    const chance=S.wild?.42:.24;
+    if(Math.random()<chance){
+      const roll=Math.random();
+      if(S.p[to].hp<S.p[to].max&&roll<.18)nextBall='heart';
+      else if(roll<.42)nextBall='gold';
+      else if(roll<.64)nextBall='speed';
+      else if(roll<.84)nextBall='bomb';
+      else nextBall='double';
+    }
+  }else if(S.rally>1&&Math.random()<(S.wild?.30:.16)){
+    nextBall=Math.random()<.5?'bomb':'gold';
+  }
+  S.ball=nextBall;
+  S.bombLeft=nextBall==='bomb'?1:0;
+  S.doubleLeft=nextBall==='double'?1:0;
+  S.doubleStage=nextBall==='double'?1:0;
+
+  const trChance=Math.min(.9,(S.wild?.78:.14)*df.trickMul);
   if(!trick&&S.rally>0&&Math.random()<trChance){
     trick=TK[rnd(TK.length)];
     word(TRICK[trick]+'！',.5,.57,'#e2b8ff',to);
     sfx.trick(trick);
   }
-  if(S.ball){
-    word(S.ball==='gold'?'金球 ×2！':'爱心回血！',.5,.41,S.ball==='gold'?'#ffe052':'#ff8fb8',to);
-    if(S.ball==='gold')sfx.gold();else sfx.heart();
-  }
+  if(S.ball==='gold'){word('金球 ×2！',.5,.40,'#ffe052',to);sfx.gold()}
+  else if(S.ball==='heart'){word('爱心回血！',.5,.40,'#ff8fb8',to);sfx.heart()}
+  else if(S.ball==='bomb'){word('💣 炸弹球！',.5,.40,'#ff6b5e',to);sfx.bomb()}
+  else if(S.ball==='speed'){word('💨 闪电球！',.5,.40,'#5ceeff',to);sfx.speed()}
+  else if(S.ball==='double'){word('⚡ 双连球！',.5,.40,'#ffe93b',to);sfx.doubleHit()}
+
   S.turn=to;S.t=0;S.warned=false;
   const p=S.p[to],q=S.q=newQ(p);
-  const kidSlow=(q.w.lv==='kid'||q.w.lv==='yue')?1.18:1;
+  const kidSlow=(q.w.lv==='kid'||q.w.lv==='yue')?1.15:1;
   const baseMin=S.c.min*df.minMul;
   const baseT=S.c.t*df.speed;
-  S.dur=Math.max(baseMin,baseT*Math.pow(.945,S.rally))*kidSlow*(smash?.78:1)*(q.isNew?1.25:1)*({sent:1.4,let:1.15,hear:1.1}[q.ty]||1)*(trick==='flash'||trick==='flip'?1.12:1);
-  S.smash=smash;S.trick=trick;S.swapd=0;S.ph='fly';S.from={x:B.x,y:B.y};S.tx=.22+Math.random()*.56;
+  const shotMul=S.shot==='drive'?0.76:S.shot==='fast'?0.88:S.shot==='lob'?1.24:1;
+  const ballMul=S.ball==='bomb'?0.84:S.ball==='speed'?0.78:S.ball==='double'?1.18:1;
+  const tyMul={sent:1.35,scent:1.25,scr:1.22,let:1.12,hear:1.08,pair:1.08,jp:1.1}[q.ty]||1;
+  // 节奏不再死板线性，而是随球路、连击与特殊球动态起伏
+  const rhythmJit=0.92+Math.random()*0.14;
+  S.dur=Math.max(baseMin*(S.ball==='bomb'||S.ball==='speed'?.86:1),
+    baseT*Math.pow(.94,Math.min(18,S.rally))*kidSlow*shotMul*ballMul*(q.isNew?1.18:1)*tyMul*rhythmJit*(trick==='flash'||trick==='flip'?1.1:1));
+  S.smash=smash||S.shot==='drive';S.trick=trick;S.swapd=0;S.ph='fly';S.from={x:B.x,y:B.y};
+  S.tx=.16+Math.random()*.68;
+  S.curveDir=Math.random()<.5?1:-1;
   if(p.ai){
-    const pr=Math.min(.98,Math.max(.35,S.c.p+df.aiP-S.c.k*S.rally-(smash?.1:0)-(trick?.14:0)));
+    const pr=Math.min(.97,Math.max(.32,S.c.p+df.aiP-S.c.k*S.rally-(S.shot==='drive'?.11:0)-(S.shot==='lob'?-0.05:0)-(S.ball==='bomb'?.18:0)-(trick?.14:0)));
     S.aiOk=Math.random()<pr;
-    S.aiT=S.dur*(S.aiOk?.36+Math.random()*.42:.7+Math.random()*.24);
+    const rush=S.shot==='drive'||S.ball==='bomb';
+    S.aiT=S.dur*(S.aiOk?(rush?.32+Math.random()*.32:.38+Math.random()*.42):.72+Math.random()*.22);
   }
   clearQ(1-to);
   showQ(to);
-  if(!p.ai&&(q.ty==='en'||q.ty==='hear'))say(q.w.e,false,q.w.lv==='yue'?'yue':null);
+  updateMidHud();
+  if(!p.ai&&(q.ty==='en'||q.ty==='hear'||q.ty==='scent'))say(q.w.e,false,q.w.lv==='yue'?'yue':null);
 }
 
 const el=i=>$('s'+i);
@@ -1447,22 +1653,35 @@ function showQ(i){
   if(fast)return;
   const p=S.p[i],q=S.q,s=el(i),pr=s.querySelector('.pr'),P=s.querySelector('.pads'),Q=s.querySelector('.q');
   s.classList.remove('off');
-  pr.classList.toggle('is-sent',q.ty==='sent'&&!p.ai);
+  pr.classList.toggle('is-sent',(q.ty==='sent'||q.ty==='scent')&&!p.ai);
   Q.className='q'+(p.ai?'':S.trick==='flip'?' flip':S.trick==='flash'&&q.ty!=='hear'?' flash':'');
   const tagNew=q.isNew&&!p.ai?`<span class="tag-new">新词</span>`:'';
   const tagTr=S.trick&&!p.ai?`<span class="tag-tr">${TRICK[S.trick]}</span>`:'';
+  const tagDbl=S.doubleStage===1&&!p.ai?`<span class="tag-new" style="background:#5ceeff">第1/2击</span>`:(S.doubleStage===2&&!p.ai?`<span class="tag-new" style="background:#ffe93b">第2/2击</span>`:'');
   const tagJp=q.w.jp&&!p.ai&&q.ty==='en'?`<span class="tag-jp">${esc(q.w.jp)}</span>`:'';
-  if(q.ty==='hear')Q.innerHTML=`<span>🎧 听！</span>${tagNew}${tagTr}`;
-  else if(q.ty==='let')Q.innerHTML=`<span class="en">${[...q.w.e].map((c,idx)=>idx===q.k?'_':esc(c)).join('')}<small style="font-size:17px;margin-left:7px;opacity:.92">${esc(q.w.z)}</small></span>${tagNew}${tagTr}`;
-  else if(q.ty==='sent'){
-    const blanked=q.w.lv==='yue'?esc(q.w.x).replace(esc(q.w.e),'<b>____</b>'):esc(q.w.x).replace(new RegExp('\\b'+q.w.e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),'<b>____</b>');
-    Q.innerHTML=`<span class="en sm">${blanked}</span>${tagNew}`;
+  const re=new RegExp('\\b'+q.w.e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+  if(q.ty==='hear')Q.innerHTML=`<span>🎧 听音！</span>${tagDbl}${tagNew}${tagTr}`;
+  else if(q.ty==='jp')Q.innerHTML=`<span class="tag-ty">粤拼</span><span class="en" style="font-size:26px">${esc(q.w.jp)}</span>${tagDbl}${tagNew}${tagTr}`;
+  else if(q.ty==='scr')Q.innerHTML=`<span class="tag-ty">拼词</span><span class="scr-box">${q.scr.map(c=>`<i>${esc(c)}</i>`).join('')}</span><small style="font-size:15px;opacity:.92;margin-left:6px">${esc(q.w.z)}</small>${tagDbl}${tagTr}`;
+  else if(q.ty==='pair'){
+    const hint=[...q.w.e].map((c,idx)=>idx===0||idx===q.w.e.length-1||!/[a-z]/i.test(c)?esc(c):'_').join(' ');
+    Q.innerHTML=`<span class="tag-ty">猜词</span><span>${esc(q.w.z)}</span><span class="en" style="font-size:18px;letter-spacing:1.2px;opacity:.9;margin-left:6px">${hint}</span>${tagDbl}${tagTr}`;
   }
-  else Q.innerHTML=`<span class="${q.ty==='zh'?'':'en'}">${esc(q.ty==='zh'?q.w.z:q.w.e)}</span>${tagJp}${tagNew}${tagTr}`;
+  else if(q.ty==='let')Q.innerHTML=`<span class="en">${[...q.w.e].map((c,idx)=>idx===q.k?'_':esc(c)).join('')}<small style="font-size:17px;margin-left:7px;opacity:.92">${esc(q.w.z)}</small></span>${tagDbl}${tagNew}${tagTr}`;
+  else if(q.ty==='sent'){
+    const blanked=q.w.lv==='yue'?esc(q.w.x).replace(esc(q.w.e),'<b>____</b>'):esc(q.w.x).replace(re,'<b>____</b>');
+    Q.innerHTML=`<span class="en sm">${blanked}</span>${tagDbl}${tagNew}`;
+  }
+  else if(q.ty==='scent'){
+    const hi=q.w.lv==='yue'?esc(q.w.x).replace(esc(q.w.e),`<mark>${esc(q.w.e)}</mark>`):esc(q.w.x).replace(re,m=>`<mark>${m}</mark>`);
+    Q.innerHTML=`<span class="en sm">${hi}</span>${tagDbl}${tagNew}`;
+  }
+  else Q.innerHTML=`<span class="${q.ty==='zh'?'':'en'}">${esc(q.ty==='zh'?q.w.z:q.w.e)}</span>${tagJp}${tagDbl}${tagNew}${tagTr}`;
   if(p.ai)return;
-  P.className='pads'+(q.ty==='en'?'':' e')+(S.trick==='fog'?' fog':S.trick==='ice'?' ice':'');
+  const zhAns=q.ty==='en'||q.ty==='scent'||q.ty==='jp';
+  P.className='pads'+(zhAns?'':' e')+(S.trick==='fog'?' fog':S.trick==='ice'?' ice':'');
   const kl=keyLabels(i);
-  P.innerHTML=q.op.map((o,k)=>`<button data-k="${k}" style="font-size:${fit(q.ty==='en'?o.z:o.e,q.ty==='en')}px"><span class="kbd">${kl[k]}</span>${esc(q.ty==='en'?o.z:o.e)}</button>`).join('');
+  P.innerHTML=q.op.map((o,k)=>`<button data-k="${k}" style="font-size:${fit(zhAns?o.z:o.e,zhAns)}px"><span class="kbd">${kl[k]}</span>${esc(zhAns?o.z:o.e)}</button>`).join('');
 }
 const fit=(t,z)=>z?(t.length>4?18:24):t.length>9?16:t.length>7?18:22;
 
@@ -1501,20 +1720,57 @@ function tap(i,k){
 }
 
 function hit(i,x){
-  const p=S.p[i],q=S.q,fr=S.t/S.dur,smash=fr<.38;
+  const p=S.p[i],q=S.q,fr=S.t/S.dur;
+  const fever=S.rally>=8;
+  const flashCut=fever?.34:.28;
+  const isFlash=fr<flashCut;
+  const isGreat=!isFlash&&fr<.48;
+  const isClutch=fr>=.76;
+  const smash=isFlash||isGreat;
+  const mult=fever?3:S.rally>=4?2:1;
+
+  // 双连球：第1击答对后不飞回，瞬间弹出第2题连打，节奏拉满！
+  if(S.doubleLeft>0&&!p.ai){
+    S.doubleLeft=0;
+    S.doubleStage=2;
+    S.rally++;
+    S.score=(S.score||0)+80*mult;
+    if(S.best<S.rally){S.best=S.rally;if(S.best>(sv.best||0))sv.best=S.best}
+    if(S.score>(sv.hiScore||0))sv.hiScore=S.score;
+    p.ok++;p.combo++;
+    sv.m[q.w.e]=Math.min(5,(sv.m[q.w.e]||0)+1);
+    const drawX=S.rot&&i===1?1-x:x;
+    burst(drawX,i?.1:.9,18,'#5ceeff',true);
+    addRing(drawX,i?.1:.9,'#5ceeff',64);
+    word('⚡ 再接一球！',.5,i?.36:.64,'#5ceeff',i);
+    sfx.doubleHit();
+    buzz(22);
+    S.q=newQ(p,true);
+    S.t=Math.min(S.t,S.dur*.18);
+    S.dur=Math.max(1.5,S.dur*.85);
+    showQ(i);
+    updateMidHud();
+    return;
+  }
+
   S.rally++;
   S.best=Math.max(S.best,S.rally);
   if(S.best>(sv.best||0)){sv.best=S.best;save()}
   p.combo++;p.ok++;
   if(!p.ai){
+    const basePts=isFlash?120:isGreat?75:isClutch?60:45;
+    const ballBonus=S.ball==='gold'?2:1;
+    S.score=(S.score||0)+basePts*mult*ballBonus+(S.ball==='speed'?100:0);
+    if(S.score>(sv.hiScore||0)){sv.hiScore=S.score;save()}
     sv.m[q.w.e]=Math.min(5,(sv.m[q.w.e]||0)+1);
     if(S.mode==='wrong'&&sv.wrongLog[q.w.e]){
       sv.wrongLog[q.w.e]-=1;
       if(sv.wrongLog[q.w.e]<=0)delete sv.wrongLog[q.w.e];
     }
     if(smash)sv.smashes=(sv.smashes||0)+1;
+    if(isClutch)S.clutchCount=(S.clutchCount||0)+1;
   }
-  if(!p.ai)p.ch++;
+  if(!p.ai)p.ch+=S.ball==='speed'?2:1;
   let tr=null;
   if(p.ch>=3&&!S.p[1-i].ai){tr=TK[rnd(TK.length)];p.ch=0}
   else if(p.ch>=3){tr='fog';p.ch=0}
@@ -1524,31 +1780,48 @@ function hit(i,x){
     p.hp=Math.min(p.max,p.hp+1);
     word('+1 ❤',x,i?.22:.78,'#ff8fb8',i);
     sfx.heart();
+  }else if(S.ball==='speed'&&!p.ai){
+    word('+蓄力！',x,i?.22:.78,'#5ceeff',i);
   }
   const drawX=S.rot&&i===1?1-x:x;
-  bat[i].x=drawX;bat[i].f=.3;bat[i].m=smash?'win':'hit';
+  bat[i].x=drawX;bat[i].f=.3;bat[i].m=smash?'win':isClutch?'hit':'hit';
   const yHit=i?.1:.9;
   B={x:drawX,y:yHit,z:0,ang:B.ang};
   const baseColor=i?'#ff9d1c':'#19c3e6';
-  // 粒子 + 冲击波圆环 + 斩击弧光
-  burst(drawX,yHit,smash?32:14,smash?'#ffe93b':baseColor,smash);
-  addRing(drawX,yHit,smash?'#ffe93b':baseColor,smash?92:48);
-  slashes.push({x:drawX*CW,y:yHit*CH,t:.26,maxT:.26,r:smash?66:42,c:smash?'#ffe93b':baseColor,up:!i});
-  if(smash){
+  const nextShot=isFlash?'drive':isGreat?'fast':isClutch?'lob':'normal';
+  const ringCol=isFlash?'#ffe93b':isClutch?'#5ff29b':isGreat?'#5ceeff':baseColor;
+  burst(drawX,yHit,isFlash?34:isClutch?22:isGreat?20:13,ringCol,isFlash||isClutch);
+  addRing(drawX,yHit,ringCol,isFlash?98:isClutch?74:52);
+  slashes.push({x:drawX*CW,y:yHit*CH,t:.26,maxT:.26,r:isFlash?70:isGreat?54:40,c:ringCol,up:!i});
+  if(isFlash){
     S.smashCount++;
-    shake=.46;
-    hitstop=.048;
-    flashEdge={a:.5,c:'#ffe93b'};
+    shake=.48;
+    hitstop=.055;
+    flashEdge={a:.52,c:'#ffe93b'};
     buzz(42);
-    word('扣杀！',.5,i?.32:.68,'#ffe93b',i);
+    word('闪击！',.5,i?.32:.68,'#ffe93b',i);
     sfx.smash(S.rally);
+  }else if(isGreat){
+    S.smashCount++;
+    shake=.24;
+    hitstop=.028;
+    buzz(22);
+    word('漂亮！',.5,i?.34:.66,'#5ceeff',i);
+    sfx.smash(Math.max(1,S.rally-2));
+  }else if(isClutch){
+    shake=.18;
+    flashEdge={a:.3,c:'#5ff29b'};
+    buzz(18);
+    word('险救高吊！',.5,i?.32:.68,'#5ff29b',i);
+    sfx.clutch();
   }else{
     buzz(14);
     sfx.hit(S.rally,i);
   }
-  if(S.rally===10){
-    word('🔥 狂热！',.5,.42,'#ff701c',i);
-    flashEdge={a:.55,c:'#ff701c'};
+  if(S.rally===8){
+    word('🔥 狂热 ×3！',.5,.42,'#ff701c',i);
+    flashEdge={a:.58,c:'#ff701c'};
+    sfx.fever();
   }
   if(tr){word(TRICK[tr]+'！',.5,.57,'#d9b3ff',i);sfx.trick(tr)}
   if(S.rally>0&&S.rally%5===0){
@@ -1556,15 +1829,24 @@ function hit(i,x){
     sfx.combo(S.rally);
     flashEdge={a:.35,c:'#33e07d'};
   }
+  const keepBomb=S.ball==='bomb'&&(S.bombLeft||0)>0;
   hud();
-  send(1-i,smash,tr);
+  updateMidHud();
+  send(1-i,smash,tr,keepBomb?'drive':nextShot);
+  if(keepBomb){
+    S.ball='bomb';
+    S.bombLeft=0;
+    S.doubleLeft=0;
+    word('💣 反弹炸弹！',.5,.40,'#ff6b5e',1-i);
+    sfx.bomb();
+  }
 }
 
 function miss(i,k){
   const p=S.p[i],q=S.q;
-  p.hp-=S.rally>=12||S.ball==='gold'?2:1;
+  p.hp-=S.rally>=12||S.ball==='gold'||S.ball==='bomb'?2:1;
   p.hp=Math.max(0,p.hp);
-  p.combo=0;p.ch=0;S.ph='point';S.cd=p.ai?1.05:2.85;S.loser=i;
+  p.combo=0;p.ch=0;S.ph='point';S.pointAge=0;S.cd=p.ai?0.95:2.85;S.loser=i;S.doubleLeft=0;
   bat[i].m='sad';bat[1-i].m='win';
   shake=.55;
   flashEdge={a:.45,c:'#ff4b64'};
@@ -1581,13 +1863,18 @@ function miss(i,k){
       el(i).querySelector('.q').className='q';
       const jpPart=q.w.jp?`<span class="tag-jp">${esc(q.w.jp)}</span>`:'';
       const subEx=q.w.xz||q.w.x||'';
-      el(i).querySelector('.q').innerHTML=`<span class="en">${esc(q.w.e)}</span> ${jpPart} ${esc(q.w.z)}${subEx?`<small class="sm" style="font-size:13px;opacity:.94;flex:1 0 100%">${esc(subEx)}</small>`:''}`;
+      el(i).querySelector('.q').innerHTML=`<span class="en">${esc(q.w.e)}</span> ${jpPart} ${esc(q.w.z)}${subEx?`<small class="sm" style="font-size:13px;opacity:.94;flex:1 0 100%">${esc(subEx)}（点球台可跳过）</small>`:''}`;
     }
     say(q.w.e,true,q.w.lv==='yue'?'yue':null);
   }
   burst(B.x,i?.05:.95,30,'#ff6b5e',true);
   addRing(B.x,i?.05:.95,'#ff6b5e',68);
-  hud();save();
+  hud();updateMidHud();save();
+}
+
+function skipPoint(){
+  if(S.ph!=='point'||S.pointAge<.42||pause)return;
+  S.cd=0;
 }
 
 function step(dt){
@@ -1595,29 +1882,34 @@ function step(dt){
     const o=Math.ceil(S.cd);
     S.cd-=dt;
     if(Math.ceil(S.cd)<o)sfx.count(S.cd<=0);
-    if(S.cd<=0){S.rally=0;send(S.two?rnd(2):0,false,null)}
+    if(S.cd<=0){S.rally=0;send(S.two?rnd(2):0,false,null,'normal')}
   }else if(S.ph==='fly'){
     S.t+=dt;
-    B.ang+=dt*(S.smash?22:10);
+    B.ang+=dt*(S.shot==='drive'||S.ball==='speed'?28:S.smash?22:10);
     // 轻量律动节拍
     if(sv.beat&&!pause){
-      const heat=Math.min(1,S.rally/16);
-      const stepDur=Math.max(0.18,0.34-heat*0.1);
+      const heat=Math.min(1,S.rally/14);
+      const stepDur=Math.max(0.16,0.34-heat*0.12);
       beatTimer+=dt;
       if(beatTimer>=stepDur){beatTimer-=stepDur;sfx.beatPulse(beatStep++,heat)}
     }
-    const f=Math.min(1,S.t/S.dur),i=S.turn,a=AR[S.ar],h=Math.pow(f,a.ease||1);
+    const f=Math.min(1,S.t/S.dur),i=S.turn,a=AR[S.ar];
+    const easePow=S.shot==='drive'?0.78:S.shot==='lob'?1.22:(a.ease||1);
+    const h=Math.pow(f,easePow);
     B.y=S.from.y+((i?.1:.9)-S.from.y)*h;
-    B.x=S.from.x+(S.tx-S.from.x)*h+Math.sin(f*Math.PI)*(a.wind?a.wind*Math.sin(S.rally*1.7+1):.05)*(i?1:-1)+(S.trick==='spin'?Math.sin(f*Math.PI*5)*.26*(1-f):0);
+    const curveAmp=S.shot==='drive'?.16:a.wind?a.wind*Math.sin(S.rally*1.7+1):.06;
+    B.x=S.from.x+(S.tx-S.from.x)*h+Math.sin(f*Math.PI)*curveAmp*(S.curveDir||1)*(i?1:-1)+(S.trick==='spin'?Math.sin(f*Math.PI*5)*.26*(1-f):0);
     B.x=Math.max(.08,Math.min(.92,B.x));
-    B.z=Math.abs(Math.sin(f*Math.PI*(a.fly?1:2)))*(a.fly||1);
+    const arcBoost=S.shot==='lob'?2.3:S.shot==='drive'?0.65:(a.fly||1);
+    B.z=Math.abs(Math.sin(f*Math.PI*(S.shot==='lob'||a.fly?1:2)))*arcBoost;
 
-    // 扣杀窗口条反馈
+    // 扣杀窗口条反馈（狂热模式下窗口更宽）
     if(!fast&&!S.p[i].ai){
       const sb=el(i).querySelector('.smashbar i');
-      const rem=f<.38?Math.round((1-f/.38)*100):0;
+      const cut=S.rally>=8?.34:.28;
+      const rem=f<cut?Math.round((1-f/cut)*100):0;
       sb.style.width=rem+'%';
-      if(f>.74&&!S.warned){S.warned=true;flashEdge={a:.22,c:'#ff5964'}}
+      if(f>.74&&!S.warned){S.warned=true;flashEdge={a:.24,c:'#ff5964'}}
     }
     if(S.trick==='swap'&&!S.swapd&&f>.35&&!S.p[i].ai){
       S.swapd=1;S.q.op=[S.q.op[1],S.q.op[2],S.q.op[0]];
@@ -1631,13 +1923,15 @@ function step(dt){
     if(S.p[i].ai&&S.t>=S.aiT){S.aiOk?hit(i,.2+Math.random()*.6):miss(i)}
     else if(S.t>=S.dur)miss(i);
   }else if(S.ph==='point'){
+    S.pointAge=(S.pointAge||0)+dt;
     S.cd-=dt;
     if(S.cd<=0){
       if(S.p.some(p=>p.hp<=0))return over();
       S.rally=0;bat.forEach(b=>b.m='ok');
       B={x:.5,y:S.loser?.1:.9,z:0,ang:0};
       clearQ(0);clearQ(1);
-      send(1-S.loser,false,null);
+      updateMidHud();
+      send(1-S.loser,false,null,'normal');
     }
   }
 }
@@ -1654,7 +1948,9 @@ function over(){
   }
   S.nw=sv.prog>was;
   const isRec=S.best>(S.prevBest||0)&&S.best>0;
+  const isHi=!S.two&&(S.score||0)>(S.prevHi||0)&&(S.score||0)>0;
   sv.best=Math.max(sv.best,S.best);
+  if(!S.two)sv.hiScore=Math.max(sv.hiScore||0,S.score||0);
   save();
   if(fast)return;
   if(win||S.two){sfx.win();spawnConfetti(56)}else sfx.lose();
@@ -1664,9 +1960,9 @@ function over(){
   $('ov').innerHTML=`
     <div style="text-align:center">
       <div style="font-size:52px;line-height:1">${win||S.two?'🏆':'💪'}</div>
-      <h2 style="font-size:42px;margin-top:4px">${S.two?(win?'蓝方胜利！':'橙方胜利！'):win?'打赢啦！':'差一点，再来！'}</h2>
-      <p style="font-size:17px;margin-top:6px;opacity:.92">
-        ${S.two?'':`难度 <b>${(S.df||DIFF.normal).n}</b> · `}最长 <b>${S.best}</b> 来回 · 扣杀 <b>${S.smashCount}</b> 次${isRec?' · 🎉 新纪录！':''}
+      <h2 style="font-size:40px;margin-top:4px">${S.two?(win?'蓝方胜利！':'橙方胜利！'):win?'打赢啦！':'差一点，再来！'}</h2>
+      <p style="font-size:16px;margin-top:6px;opacity:.94">
+        ${S.two?'':`<b>${S.score||0} 分</b>${isHi?' 🎉新高分':''} · `}最长 <b>${S.best}</b> 连回 · 闪击 <b>${S.smashCount}</b> · 险救 <b>${S.clutchCount||0}</b>${isRec?' · 新连回':''}
       </p>
       ${S.nw?`<p style="font-size:21px;color:var(--y);margin-top:6px"><b>✨ ${G[sv.prog]} 级 · ${AR[sv.prog].icon} ${AR[sv.prog].name} 已解锁</b></p>`:''}
     </div>
@@ -1942,21 +2238,34 @@ function paint(dt){
     g.fillStyle=`rgba(255,60,90,${heat*.22})`;
     g.fillRect(0,0,CW,CH);
   }
-  if(S.rally>=10&&S.ph==='fly'){
-    const pt2=performance.now()/180;
-    const fev=.35+.2*Math.sin(pt2);
+  if(S.rally>=8&&S.ph==='fly'){
+    const pt2=performance.now()/160;
+    const fev=.38+.24*Math.sin(pt2);
     g.save();
-    g.strokeStyle='#ffe93b';
+    g.strokeStyle=S.rally>=12?'#ff701c':'#ffe93b';
     g.globalAlpha=fev;
     g.lineWidth=14;
     g.strokeRect(4,4,CW-8,CH-8);
     g.restore();
   }
-  // 球体飞行微粒（金球掉星星、爱心球冒粉心）
-  if(S.ph==='fly'&&Math.random()<(S.ball?0.45:0.1)){
+  // 残血心跳红光提示
+  if(S.ph==='fly'&&S.p&&S.p[0].hp===1&&!S.p[0].ai){
+    const pulse=.14+.14*Math.abs(Math.sin(performance.now()/220));
+    g.save();
+    g.strokeStyle='#ff3355';
+    g.globalAlpha=pulse;
+    g.lineWidth=20;
+    g.strokeRect(0,0,CW,CH);
+    g.restore();
+  }
+  // 球体飞行微粒（金球星星、爱心粉心、炸弹火花、闪电白光）
+  if(S.ph==='fly'&&Math.random()<(S.ball||S.shot==='drive'?0.52:0.12)){
     if(S.ball==='gold')fx.push({x:B.x*CW+(Math.random()-.5)*14,y:B.y*CH+(Math.random()-.5)*14,vx:(Math.random()-.5)*35,vy:-20-Math.random()*25,t:.45,maxT:.45,c:'#ffe052',r:4.5,star:true,rot:Math.random()*6});
     else if(S.ball==='heart')fx.push({x:B.x*CW+(Math.random()-.5)*14,y:B.y*CH+(Math.random()-.5)*14,vx:(Math.random()-.5)*30,vy:-25-Math.random()*20,t:.42,maxT:.42,c:'#ff8fb8',r:4,star:false,rot:0});
-    else if(S.rally>=5)fx.push({x:B.x*CW+(Math.random()-.5)*12,y:B.y*CH+(Math.random()-.5)*12,vx:(Math.random()-.5)*25,vy:(Math.random()-.5)*25,t:.32,maxT:.32,c:'#fff',r:2.6,star:false,rot:0});
+    else if(S.ball==='bomb')fx.push({x:B.x*CW+(Math.random()-.5)*12,y:B.y*CH-12,vx:(Math.random()-.5)*45,vy:-45-Math.random()*30,t:.32,maxT:.32,c:Math.random()<.5?'#ffe93b':'#ff5964',r:3.8,star:true,rot:Math.random()*6});
+    else if(S.ball==='speed')fx.push({x:B.x*CW+(Math.random()-.5)*12,y:B.y*CH+(Math.random()-.5)*12,vx:(Math.random()-.5)*35,vy:(Math.random()-.5)*35,t:.28,maxT:.28,c:'#5ceeff',r:3.6,star:true,rot:Math.random()*6});
+    else if(S.ball==='double')fx.push({x:B.x*CW+(Math.random()-.5)*16,y:B.y*CH+(Math.random()-.5)*16,vx:(Math.random()-.5)*30,vy:-18-Math.random()*20,t:.34,maxT:.34,c:'#ffe93b',r:3.4,star:false,rot:0});
+    else if(S.rally>=5||S.shot==='drive')fx.push({x:B.x*CW+(Math.random()-.5)*12,y:B.y*CH+(Math.random()-.5)*12,vx:(Math.random()-.5)*25,vy:(Math.random()-.5)*25,t:.32,maxT:.32,c:S.shot==='lob'?'#5ff29b':'#fff',r:2.6,star:false,rot:0});
   }
 
   // 球台边线 + 中线
@@ -2025,8 +2334,8 @@ function paint(dt){
     if(trail.length>maxLen)trail.shift();
     trail.forEach(([a,b,q],i)=>{
       const k=i/trail.length;
-      g.globalAlpha=k*.52;
-      const tc=S.ball==='heart'?'#ff80b3':S.ball==='gold'?'#ffca28':S.trick==='ice'?'#8fdcff':S.trick==='fog'?'#e6e6e6':S.trick?'#d58bff':S.smash?'#ff701c':'#ffe93b';
+      g.globalAlpha=k*.56;
+      const tc=S.ball==='heart'?'#ff80b3':S.ball==='gold'?'#ffca28':S.ball==='bomb'?'#ff4b4b':S.ball==='speed'?'#5ceeff':S.ball==='double'?'#fff176':S.shot==='lob'?'#5ff29b':S.trick==='ice'?'#8fdcff':S.trick==='fog'?'#e6e6e6':S.trick?'#d58bff':S.smash?'#ff701c':'#ffe93b';
       O(a,b,q*k*.96,q*k*.96,tc);
     });
     g.globalAlpha=1;
@@ -2037,15 +2346,35 @@ function paint(dt){
       if(S.ball==='heart'){
         heart(x,y,r*1.16,'#ff5295');
         O(x-r*.34,y-r*.34,r*.2,r*.14,'rgba(255,255,255,.7)');
+      }else if(S.ball==='bomb'){
+        const R=r*1.32;
+        const pulse=1+0.08*Math.sin(performance.now()/70);
+        const bm=g.createRadialGradient(x-R*.25,y-R*.3,R*.1,x,y,R*pulse);
+        bm.addColorStop(0,'#666');bm.addColorStop(.5,'#210836');bm.addColorStop(1,'#ff3b30');
+        O(x,y,R*pulse,R*pulse,bm);
+        g.strokeStyle='#ffe93b';g.lineWidth=2.5;
+        g.beginPath();g.arc(x,y,R*pulse,0,Math.PI*2);g.stroke();
+        g.fillStyle='#ffe93b';g.font='bold 14px system-ui';g.textAlign='center';g.textBaseline='middle';
+        g.fillText('!',x,y+1);g.textBaseline='alphabetic';
+      }else if(S.ball==='speed'){
+        const R=r*1.18;
+        const sp=g.createRadialGradient(x-R*.3,y-R*.3,R*.1,x,y,R);
+        sp.addColorStop(0,'#ffffff');sp.addColorStop(.5,'#5ceeff');sp.addColorStop(1,'#0083b0');
+        O(x,y,R,R,sp);
+        g.strokeStyle='#ffffff';g.lineWidth=2.4;
+        g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.stroke();
+        drawStar(x,y,R*.62,'#fff',B.ang*.8);
       }else{
-        const R=S.ball==='gold'?r*1.36:r;
+        const R=S.ball==='gold'||S.ball==='double'?r*1.32:r;
         const bGrad=g.createRadialGradient(x-R*.3,y-R*.32,R*.1,x,y,R);
         if(S.ball==='gold'){bGrad.addColorStop(0,'#fff9c4');bGrad.addColorStop(.5,'#ffc107');bGrad.addColorStop(1,'#c77c00')}
+        else if(S.ball==='double'){bGrad.addColorStop(0,'#e0ffff');bGrad.addColorStop(.5,'#5ceeff');bGrad.addColorStop(1,'#ffaa00')}
+        else if(S.shot==='lob'){bGrad.addColorStop(0,'#e8fff0');bGrad.addColorStop(.55,'#5ff29b');bGrad.addColorStop(1,'#18a058')}
         else{bGrad.addColorStop(0,'#fffde7');bGrad.addColorStop(.55,'#ffe93b');bGrad.addColorStop(1,'#f29f05')}
         O(x,y,R,R,bGrad);
         g.strokeStyle='rgba(33,8,54,.65)';g.lineWidth=2;
         g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.stroke();
-        if(S.ball==='gold'){drawStar(x,y,R*.7,'#fff9d6',B.ang*.3)}
+        if(S.ball==='gold'||S.ball==='double'){drawStar(x,y,R*.7,'#fff9d6',B.ang*.3)}
         else{
           // 旋转小高光点
           O(x-R*.28,y-R*.32,R*.26,R*.19,'rgba(255,255,255,.88)');
@@ -2182,6 +2511,8 @@ function menu(){
         <div class="min-stats">
           <span>段位 <b>${G[sv.prog]}</b></span>
           <span>·</span>
+          <span>最高 <b>${sv.hiScore||0}</b>分</span>
+          <span>·</span>
           <span>连回 <b>${sv.best}</b></span>
           <span>·</span>
           <span>错题 <b>${wrongCnt}</b></span>
@@ -2241,7 +2572,7 @@ function showSettings(){
         <button data-a="beat" class="${sv.beat?'on':''}">律动底拍：${sv.beat?'开':'关'}</button>
         <button data-a="rec">📒 独立记录</button>
       </div>
-      <p class="box-sub" style="text-align:center">电脑按键：蓝方 ←↓→ / 123 · 双人橙方 ASD · 独立存档 wordpp_plus_v1</p>
+      <p class="box-sub" style="text-align:center">电脑按键：蓝方 ←↓→ / 123 · 双人橙方 ASD · 本地存档</p>
       <button class="go" data-a="menu">返回主菜单</button>
     </div>
   `;
@@ -2296,7 +2627,7 @@ function showRecords(){
       </div>
       <p class="box-sub">进度仅保存在当前设备的浏览器中，无需登录，也不会上传任何数据。</p>
       <div class="stat-strip">
-        <div class="st-card"><b>${sv.games||0}</b><span>总局数</span></div>
+        <div class="st-card"><b>${sv.hiScore||0}</b><span>最高分</span></div>
         <div class="st-card"><b>${sv.wins||0}</b><span>胜场</span></div>
         <div class="st-card"><b>${sv.smashes||0}</b><span>扣杀数</span></div>
         <div class="st-card"><b>${mastered}</b><span>已熟练</span></div>
@@ -2385,8 +2716,12 @@ $('slowBtn').addEventListener('click',e=>{
   say(S.q.w.e,true,S.q.w.lv==='yue'?'yue':null);
 });
 $('pauseBtn').addEventListener('click',e=>{e.stopPropagation();if(['fly','count','point'].includes(S.ph)&&!pause)showPause()});
-$('mid').addEventListener('click',()=>{if(['fly','count','point'].includes(S.ph)&&!pause)showPause()});
+$('mid').addEventListener('click',()=>{
+  if(S.ph==='point'&&S.pointAge>=.42&&!pause){skipPoint();return}
+  if(['fly','count','point'].includes(S.ph)&&!pause)showPause();
+});
 addEventListener('keydown',e=>{
+  if(e.key===' '&&S.ph==='point'&&S.pointAge>=.42&&!pause){e.preventDefault();skipPoint();return}
   const a={ArrowLeft:0,ArrowDown:1,ArrowUp:1,ArrowRight:2,'1':0,'2':1,'3':2}[e.key];
   const b={a:0,s:1,d:2}[e.key.toLowerCase()];
   if(e.key==='Escape'&&['fly','count','point'].includes(S.ph)){pause?A.res():showPause();return}
