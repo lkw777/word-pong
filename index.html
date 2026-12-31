@@ -1542,10 +1542,10 @@ fetch('daily-words.json?t='+Date.now())
 
 const $=i=>document.getElementById(i);
 /* ---------- 简体 / 繁体即时切换（零外部依赖，离线可用） ---------- */
-const S2T_K="与专业两严个丰为丽乐习书乱于云仅从们会体侧关兴养内写农冲决冻准几击创别务动励区医单厂历压厨双发变号叹后吓听启员响哒啸团园围国图圆场壮声处备复头奋妈学宝实宽对将尽层屿岛师带干庄庆库开张弹强归当录态总悦惊惯戏战户扩扫扬扰护报担拥择换据数斗斩断无时晒暂术机杀条来松极柠标树样档桥欢残气汤泪测浏渐温满滩灭灯灵点烁烟热爱状独狮猪猫环现电画盐盖盘着础确礼离种积笔笼简类粤紧红级纪纸纹线练经络绝继绪续绵绿缘网聪胜脉脑脚脸节苹获莹营萨蓝虑虽蚀补衬袜装见览觉计让议记许设访识诊词话语说请读课调负责败质贵赛赢车转轮轻载较辅边达迁过运还这进连迟选邻释里针钟钦铁铅锁错键长门闪闭闯间阅阳陆险随隐难雾静预频题风飘飞饥饭饰饼饿馆馈马验骑鱼鸟鸡鸭黄稳飙游周软讯资卫凤优厅沟荣称樱龙传钻锋须万炮坠圣终结昵侠竞输";
-const S2T_V="與專業兩嚴個豐為麗樂習書亂於雲僅從們會體側關興養內寫農衝決凍準幾擊創別務動勵區醫單廠歷壓廚雙發變號嘆後嚇聽啟員響噠嘯團園圍國圖圓場壯聲處備復頭奮媽學寶實寬對將盡層嶼島師帶乾莊慶庫開張彈強歸當錄態總悅驚慣戲戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無時曬暫術機殺條來鬆極檸標樹樣檔橋歡殘氣湯淚測瀏漸溫滿灘滅燈靈點爍煙熱愛狀獨獅豬貓環現電畫鹽蓋盤著礎確禮離種積筆籠簡類粵緊紅級紀紙紋線練經絡絕繼緒續綿綠緣網聰勝脈腦腳臉節蘋獲瑩營薩藍慮雖蝕補襯襪裝見覽覺計讓議記許設訪識診詞話語說請讀課調負責敗質貴賽贏車轉輪輕載較輔邊達遷過運還這進連遲選鄰釋裡針鐘欽鐵鉛鎖錯鍵長門閃閉闖間閱陽陸險隨隱難霧靜預頻題風飄飛飢飯飾餅餓館饋馬驗騎魚鳥雞鴨黃穩飆遊週軟訊資衛鳳優廳溝榮稱櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸";
-const T2S_K="個兒凍剛勞問園圖場姊媽學寫尋對帶幫幾戲時書會東棄極樣歲氣沒湯熱現發禮稱簡級細緊聰聽蘋裡見覺記試話該課請謝貴買車週遊過遲邊錢鐘鐵開閒間關陣陽電靜響題飯飲飽餓館馬駕鬆鬧麵麼點齊與專業兩嚴豐為麗樂習亂於雲僅從們體側興養內農衝決準擊創別務動勵區醫單廠歷壓廚雙變號嘆後嚇啟員噠嘯團圍國圓壯聲處備復頭奮寶實寬將盡層嶼島師乾莊慶庫張彈強歸當錄態總悅驚慣戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無曬暫術機殺條來檸標樹檔橋歡殘淚測瀏漸溫滿灘滅燈靈爍煙愛狀獨獅豬貓環畫鹽蓋盤礎確離種積筆籠類粵紅紀紙紋線練經絡絕繼緒續綿綠緣網勝脈腦腳臉節獲瑩營薩藍慮雖蝕補襯襪裝覽計讓議許設訪識診詞語說讀調負責敗質賽贏轉輪輕載較輔達遷運還這進連選鄰釋針欽鉛鎖錯鍵長門閃閉闖閱陸險隨隱難霧預頻風飄飛飢飾餅饋驗騎魚鳥雞鴨黃啓裏幹臺隻髮穩飆軟訊資衛鳳優廳溝榮櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸";
-const T2S_V="个儿冻刚劳问园图场姐妈学写寻对带帮几戏时书会东弃极样岁气没汤热现发礼称简级细紧聪听苹里见觉记试话该课请谢贵买车周游过迟边钱钟铁开闲间关阵阳电静响题饭饮饱饿馆马驾松闹面么点齐与专业两严丰为丽乐习乱于云仅从们体侧兴养内农冲决准击创别务动励区医单厂历压厨双变号叹后吓启员哒啸团围国圆壮声处备复头奋宝实宽将尽层屿岛师干庄庆库张弹强归当录态总悦惊惯战户扩扫扬扰护报担拥择换据数斗斩断无晒暂术机杀条来柠标树档桥欢残泪测浏渐温满滩灭灯灵烁烟爱状独狮猪猫环画盐盖盘础确离种积笔笼类粤红纪纸纹线练经络绝继绪续绵绿缘网胜脉脑脚脸节获莹营萨蓝虑虽蚀补衬袜装览计让议许设访识诊词语说读调负责败质赛赢转轮轻载较辅达迁运还这进连选邻释针钦铅锁错键长门闪闭闯阅陆险随隐难雾预频风飘飞饥饰饼馈验骑鱼鸟鸡鸭黄启里干台只发稳飙软讯资卫凤优厅沟荣樱龙传钻锋须万炮坠圣终结昵侠竞输";
+const S2T_K="与专业两严个丰为丽乐习书乱于云仅从们会体侧关兴养内写农冲决冻准几击创别务动励区医单厂历压厨双发变号叹后吓听启员响哒啸团园围国图圆场壮声处备复头奋妈学宝实宽对将尽层屿岛师带干庄庆库开张弹强归当录态总悦惊惯戏战户扩扫扬扰护报担拥择换据数斗斩断无时晒暂术机杀条来松极柠标树样档桥欢残气汤泪测浏渐温满滩灭灯灵点烁烟热爱状独狮猪猫环现电画盐盖盘着础确礼离种积笔笼简类粤紧红级纪纸纹线练经络绝继绪续绵绿缘网聪胜脉脑脚脸节苹获莹营萨蓝虑虽蚀补衬袜装见览觉计让议记许设访识诊词话语说请读课调负责败质贵赛赢车转轮轻载较辅边达迁过运还这进连迟选邻释里针钟钦铁铅锁错键长门闪闭闯间阅阳陆险随隐难雾静预频题风飘飞饥饭饰饼饿馆馈马验骑鱼鸟鸡鸭黄稳飙游周软讯资卫凤优厅沟荣称樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳";
+const S2T_V="與專業兩嚴個豐為麗樂習書亂於雲僅從們會體側關興養內寫農衝決凍準幾擊創別務動勵區醫單廠歷壓廚雙發變號嘆後嚇聽啟員響噠嘯團園圍國圖圓場壯聲處備復頭奮媽學寶實寬對將盡層嶼島師帶乾莊慶庫開張彈強歸當錄態總悅驚慣戲戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無時曬暫術機殺條來鬆極檸標樹樣檔橋歡殘氣湯淚測瀏漸溫滿灘滅燈靈點爍煙熱愛狀獨獅豬貓環現電畫鹽蓋盤著礎確禮離種積筆籠簡類粵緊紅級紀紙紋線練經絡絕繼緒續綿綠緣網聰勝脈腦腳臉節蘋獲瑩營薩藍慮雖蝕補襯襪裝見覽覺計讓議記許設訪識診詞話語說請讀課調負責敗質貴賽贏車轉輪輕載較輔邊達遷過運還這進連遲選鄰釋裡針鐘欽鐵鉛鎖錯鍵長門閃閉闖間閱陽陸險隨隱難霧靜預頻題風飄飛飢飯飾餅餓館饋馬驗騎魚鳥雞鴨黃穩飆遊週軟訊資衛鳳優廳溝榮稱櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼";
+const T2S_K="個兒凍剛勞問園圖場姊媽學寫尋對帶幫幾戲時書會東棄極樣歲氣沒湯熱現發禮稱簡級細緊聰聽蘋裡見覺記試話該課請謝貴買車週遊過遲邊錢鐘鐵開閒間關陣陽電靜響題飯飲飽餓館馬駕鬆鬧麵麼點齊與專業兩嚴豐為麗樂習亂於雲僅從們體側興養內農衝決準擊創別務動勵區醫單廠歷壓廚雙變號嘆後嚇啟員噠嘯團圍國圓壯聲處備復頭奮寶實寬將盡層嶼島師乾莊慶庫張彈強歸當錄態總悅驚慣戰戶擴掃揚擾護報擔擁擇換據數鬥斬斷無曬暫術機殺條來檸標樹檔橋歡殘淚測瀏漸溫滿灘滅燈靈爍煙愛狀獨獅豬貓環畫鹽蓋盤礎確離種積筆籠類粵紅紀紙紋線練經絡絕繼緒續綿綠緣網勝脈腦腳臉節獲瑩營薩藍慮雖蝕補襯襪裝覽計讓議許設訪識診詞語說讀調負責敗質賽贏轉輪輕載較輔達遷運還這進連選鄰釋針欽鉛鎖錯鍵長門閃閉闖閱陸險隨隱難霧預頻風飄飛飢飾餅饋驗騎魚鳥雞鴨黃啓裏幹臺隻髮穩飆軟訊資衛鳳優廳溝榮櫻龍傳鑽鋒須萬砲墜聖終結暱俠競輸獸喚階葉殼";
+const T2S_V="个儿冻刚劳问园图场姐妈学写寻对带帮几戏时书会东弃极样岁气没汤热现发礼称简级细紧聪听苹里见觉记试话该课请谢贵买车周游过迟边钱钟铁开闲间关阵阳电静响题饭饮饱饿馆马驾松闹面么点齐与专业两严丰为丽乐习乱于云仅从们体侧兴养内农冲决准击创别务动励区医单厂历压厨双变号叹后吓启员哒啸团围国圆壮声处备复头奋宝实宽将尽层屿岛师干庄庆库张弹强归当录态总悦惊惯战户扩扫扬扰护报担拥择换据数斗斩断无晒暂术机杀条来柠标树档桥欢残泪测浏渐温满滩灭灯灵烁烟爱状独狮猪猫环画盐盖盘础确离种积笔笼类粤红纪纸纹线练经络绝继绪续绵绿缘网胜脉脑脚脸节获莹营萨蓝虑虽蚀补衬袜装览计让议许设访识诊词语说读调负责败质赛赢转轮轻载较辅达迁运还这进连选邻释针钦铅锁错键长门闪闭闯阅陆险随隐难雾预频风飘飞饥饰饼馈验骑鱼鸟鸡鸭黄启里干台只发稳飙软讯资卫凤优厅沟荣樱龙传钻锋须万炮坠圣终结昵侠竞输兽唤阶叶壳";
 const S2T_MAP={}, T2S_MAP={};
 for(let i=0;i<S2T_K.length;i++)S2T_MAP[S2T_K[i]]=S2T_V[i];
 for(let i=0;i<T2S_K.length;i++)T2S_MAP[T2S_K[i]]=T2S_V[i];
@@ -1609,6 +1609,7 @@ const defSave=()=>({
   b:'easy',       // 橙方词库
   best:0,         // 最长来回纪录
   hiScore:0,      // 最高得分
+  totalScore:0,   // 累计总积分（用于进化召唤兽）
   wins:0,         // 单人胜场
   games:0,        // 总局数
   smashes:0,      // 累计扣杀
@@ -1618,7 +1619,8 @@ const defSave=()=>({
   lang:'sc',      // 界面语言: sc 简体 / tc 繁体
   rate:'normal',  // 语速: slow / normal / fast
   vgender:'auto', // 语音性别: auto / f 女生 / m 男生
-  skin:'classic', // 蓝方/单人荣誉球拍造型
+  skin:'classic', // 蓝方/单人荣誉造型（兼容旧存档）
+  beast:'droplet',// 当前出战召唤兽
   p2Skin:'orange',// 双人橘方造型
   nick:''         // 本地玩家昵称（纯本地保存，无需账号密码）
 });
@@ -1630,6 +1632,7 @@ try{
     wrongLog:parsed.wrongLog||{},
     recent:Array.isArray(parsed.recent)?parsed.recent:[]
   });
+  sv.totalScore=Math.max(sv.totalScore||0,sv.hiScore||0);
 }catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
 
@@ -1931,10 +1934,31 @@ const MOVE_BY_SKIN={
   galaxy:{name:'星河坠击！',c:'#c084fc',c2:'#7ef9ff',kind:'meteor'},
   diamond:{name:'钻石圣裁！',c:'#7ef9ff',c2:'#ffffff',kind:'diamond'}
 };
+/* ---------- 积分进化召唤兽系统（取代传统球拍，随累计积分进化！） ---------- */
+const BEASTS=[
+  {id:'droplet',lv:1,name:'水滴兽',title:'初生水灵',need:0,c:'#19c3e6',dk:'#0a7c9e',c2:'#7ef3ff',css:'linear-gradient(135deg,#80f5ff,#19c3e6,#0a7c9e)',badge:'💧',aura:'#5ceeff',crown:false,rainbow:false,sparkles:false,mv:'classic'},
+  {id:'sparkbunny',lv:2,name:'电兔精灵',title:'疾电新星',need:500,c:'#22e6c8',dk:'#3f28c9',c2:'#ffe93b',css:'linear-gradient(135deg,#4ef7dc,#4b8bff,#6c2be8)',badge:'⚡',aura:'#4ef7dc',crown:false,rainbow:false,sparkles:true,mv:'neon'},
+  {id:'sakurafox',lv:3,name:'樱狐灵',title:'幻樱妖狐',need:1500,c:'#ff7ab8',dk:'#b82d6b',c2:'#ffe4f1',css:'linear-gradient(135deg,#ffd4e8,#ff7ab8,#ffbe3b)',badge:'🌸',aura:'#ff9ed2',crown:false,rainbow:false,sparkles:true,mv:'sakura'},
+  {id:'auroradrake',lv:4,name:'极光龙仔',title:'虹翼幼龙',need:3500,c:'#ff7eb6',dk:'#4a148c',c2:'#ffe93b',css:'linear-gradient(135deg,#ff4b5c,#ffbe3b,#2ee57d,#19c3e6,#9b5cff)',badge:'🌈',aura:'#ffe93b',crown:true,rainbow:true,sparkles:true,mv:'rainbow'},
+  {id:'pyrophoenix',lv:5,name:'炎羽凤凰',title:'炽焰王者',need:7000,c:'#ff5722',dk:'#8e0000',c2:'#fff176',css:'linear-gradient(135deg,#fff176,#ff9800,#e53935,#7f0000)',badge:'🔥',aura:'#ff701c',crown:true,rainbow:false,sparkles:true,mv:'flame'},
+  {id:'starsovereign',lv:6,name:'星钻神兽',title:'星穹霸主',need:12000,c:'#e0f7ff',dk:'#1e0b4a',c2:'#c084fc',css:'linear-gradient(135deg,#ffffff,#80f5ff,#d9b3ff,#ffe93b,#00b4d8)',badge:'💎',aura:'#7ef9ff',crown:true,rainbow:true,sparkles:true,mv:'diamond'}
+];
+const ARENA_FOES=[
+  {id:'leafy',name:'绿叶芽怪',c:'#5ad45a',dk:'#237d2b',c2:'#d9ff8f'},
+  {id:'crabby',name:'蟹壳宝宝',c:'#ff8243',dk:'#b83b0a',c2:'#ffe08a'},
+  {id:'cosmo',name:'星球小怪',c:'#8f6bff',dk:'#3a1f8f',c2:'#7ef9ff'},
+  {id:'ghosty',name:'幽灵咪咪',c:'#c5b3ff',dk:'#51358a',c2:'#ff9ed2'},
+  {id:'frostfox',name:'雪牙冰狐',c:'#7de2ff',dk:'#1b71b5',c2:'#ffffff'},
+  {id:'lavadrake',name:'熔岩小龙',c:'#ff5733',dk:'#7a1608',c2:'#ffe93b'}
+];
+const getBeast=id=>BEASTS.find(b=>b.id===id)||BEASTS[0];
+const getBestBeast=pts=>{let cur=BEASTS[0];for(const b of BEASTS)if(pts>=b.need)cur=b;return cur};
+const getNextBeast=pts=>BEASTS.find(b=>b.need>pts)||null;
+
 function fireAttack(from,to,big=false,customLabel=null,isKO=false){
   if(fast)return;
-  const sk=from===0?getSkin(sv.skin||'classic'):S.two?getSkin(sv.p2Skin||'orange'):null;
-  const mv=sk?MOVE_BY_SKIN[sk.id]||MOVE_BY_SKIN.classic:{name:'爆裂冲击！',c:'#ff5964',c2:'#ffe93b',kind:'fire'};
+  const bst=from===0?getBeast(sv.beast||'droplet'):null;
+  const mv=bst?MOVE_BY_SKIN[bst.mv]||MOVE_BY_SKIN.classic:(S.two?MOVE_BY_SKIN.orange:{name:'爆裂冲击！',c:'#ff5964',c2:'#ffe93b',kind:'fire'});
   const fx0=bat[from].x, fy0=from?.11:.89;
   const tx0=bat[to].x, ty0=to?.11:.89;
   // 发射贯穿球台的能量光束 / 闪电 / 彩虹炮
@@ -1975,7 +1999,7 @@ const HERO_SKINS=[
   {id:'diamond',name:'传说钻石',title:'钻石霸主',need:25,c:'#e0f7ff',dk:'#0077b6',css:'linear-gradient(135deg,#ffffff,#80f5ff,#d9b3ff,#ffe93b,#00b4d8)',badge:'💎',aura:'#7ef9ff',crown:true,rainbow:true,sparkles:true}
 ];
 const getSkin=id=>HERO_SKINS.find(s=>s.id===id)||HERO_SKINS[0];
-const getRankTitle=wins=>{let cur=HERO_SKINS[0];for(const s of HERO_SKINS)if(s.need<=wins&&s.id!=='orange')cur=s;return cur.title};
+const getRankTitle=wins=>{const bst=getBestBeast(sv.totalScore||0);return bst.title};
 function addSpeedLines(x,y,c='#ffe93b',n=20){
   if(fast)return;
   for(let k=0;k<n;k++){
@@ -2571,12 +2595,20 @@ function over(){
   const win=S.p[1].hp<=0;
   const was=sv.prog;
   const oldWins=sv.wins||0;
+  const oldPts=sv.totalScore||0;
+  const earned=!S.two?(S.score||0):0;
   sv.games=(sv.games||0)+1;
-  if(!S.two&&win){
-    sv.wins=oldWins+1;
-    if(S.mode!=='wrong'&&S.mode!=='daily'&&sv.g===sv.prog&&sv.prog<5)sv.prog++;
+  if(!S.two){
+    sv.totalScore=oldPts+earned;
+    if(win){
+      sv.wins=oldWins+1;
+      if(S.mode!=='wrong'&&S.mode!=='daily'&&sv.g===sv.prog&&sv.prog<5)sv.prog++;
+    }
   }
-  const newSkin=(!S.two&&win)?HERO_SKINS.find(s=>s.need>oldWins&&s.need<=sv.wins&&s.id!=='orange'):null;
+  const evolved=(!S.two)?[...BEASTS].reverse().find(b=>b.need>oldPts&&b.need<=sv.totalScore):null;
+  const nxtB=getNextBeast(sv.totalScore||0);
+  const prevB=getBestBeast(sv.totalScore||0);
+  const evoPct=nxtB?Math.min(100,Math.round(((sv.totalScore-prevB.need)/(nxtB.need-prevB.need))*100)):100;
   S.nw=sv.prog>was;
   const isRec=S.best>(S.prevBest||0)&&S.best>0;
   const isHi=!S.two&&(S.score||0)>(S.prevHi||0)&&(S.score||0)>0;
@@ -2584,9 +2616,9 @@ function over(){
   if(!S.two)sv.hiScore=Math.max(sv.hiScore||0,S.score||0);
   save();
   if(fast)return;
-  if(win||S.two){
+  if(win||S.two||evolved){
     sfx.win();
-    spawnConfetti(96);
+    spawnConfetti(evolved?120:96);
     burst(.2,.72,26,'#ffe93b',true);
     burst(.8,.72,26,'#5ceeff',true);
     addSpeedLines(.5,.5,'#ffe93b',28);
@@ -2599,19 +2631,20 @@ function over(){
     <div class="over-hero" style="text-align:center">
       ${win||S.two?`<div class="over-art"><img src="art/victory.webp" alt=""></div>`:`<div class="over-trophy" style="font-size:58px;line-height:1">💪</div>`}
       <h2 style="font-size:40px;margin-top:4px">${S.two?(win?'蓝方胜利！':'橙方胜利！'):win?'打赢啦！':'差一点，再来！'}</h2>
-      <p style="font-size:16px;margin-top:6px;opacity:.94">
-        ${S.two?'':`<b>${S.score||0} 分</b>${isHi?' 🎉新高分':''} · `}最长 <b>${S.best}</b> 连回 · 闪击 <b>${S.smashCount}</b> · 险救 <b>${S.clutchCount||0}</b>${isRec?' · 新连回':''}
+      <p style="font-size:15px;margin-top:6px;opacity:.94">
+        ${S.two?'':`<b>+${earned} 积分</b>${isHi?' 🎉新高分':''} · 累计 <b>${sv.totalScore}</b> · `}最长 <b>${S.best}</b> 连回 · 闪击 <b>${S.smashCount}</b>${isRec?' · 新连回':''}
       </p>
-      ${S.nw?`<p style="font-size:20px;color:var(--y);margin-top:6px"><b>✨ ${G[sv.prog]} 级 · ${AR[sv.prog].icon} ${AR[sv.prog].name} 已解锁</b></p>`:''}
+      ${S.two?'':`<div style="max-width:300px;margin:8px auto 0;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;height:14px;overflow:hidden"><div style="height:100%;width:${evoPct}%;border-radius:999px;background:linear-gradient(90deg,#19c3e6,#ffe93b,#ff7ab8)"></div></div><p style="font-size:12px;opacity:.85;margin-top:3px">${nxtB?`距离进化「${nxtB.name}」还差 ${nxtB.need-sv.totalScore} 分`:`已达最高形态「${prevB.name}」`}</p>`}
+      ${S.nw?`<p style="font-size:19px;color:var(--y);margin-top:6px"><b>✨ ${G[sv.prog]} 级 · ${AR[sv.prog].icon} ${AR[sv.prog].name} 已解锁</b></p>`:''}
     </div>
-    ${newSkin?`
+    ${evolved?`
       <div class="unlock-banner">
-        <div class="skin-orb" style="background:${newSkin.css}">${newSkin.badge||'⭐'}</div>
+        <div class="skin-orb" style="background:${evolved.css}">${evolved.badge}</div>
         <div>
-          <b>🎉 解锁新造型：${newSkin.name}</b>
-          <small>已胜 ${sv.wins} 场 · 荣誉称号「${newSkin.title}」</small>
+          <b>✨ 召唤兽进化：Lv.${evolved.lv} ${evolved.name}！</b>
+          <small>专属大招：${(MOVE_BY_SKIN[evolved.mv]||MOVE_BY_SKIN.classic).name}</small>
         </div>
-        <button data-a="equipSkin" data-v="${newSkin.id}">立即换上</button>
+        <button data-a="equipBeast" data-v="${evolved.id}">立即出战</button>
       </div>
     `:''}
     ${ms.length?`
@@ -2622,7 +2655,7 @@ function over(){
     `:''}
     <button class="go yel" data-a="${S.nw?'next':'again'}">${S.nw?'挑战 '+G[sv.prog]+' 级（'+AR[sv.prog].name+'）':'再来一局'}</button>
     <div class="row" style="width:100%;max-width:440px">
-      <button data-a="skins" style="flex:1">🎨 造型与荣誉</button>
+      <button data-a="skins" style="flex:1">🐉 召唤兽进化</button>
       <button data-a="menu" style="flex:1">返回主菜单</button>
     </div>
   `;
@@ -2686,23 +2719,26 @@ function drawStar(x,y,r,fill,rot=0){
 
 const SKIN=[['#ff4b5c','#c4122f'],['#6fcf5a','#2f8f2a'],['#c98a4b','#8a5522'],['#ffd23f','#d99a00'],['#ff8a3c','#c9540b'],['#9a7bff','#5b3bd0'],['#4b5470','#1f2540']];
 
-function racket(i,dt){
+function drawCreature(i,dt){
   const b=bat[i];
-  const isHuman=i===0||S.two;
-  const hs=i===0?getSkin(sv.skin||'classic'):S.two?getSkin(sv.p2Skin||'orange'):null;
-  const s=1+(S.g||0);
-  const [c,dk]=hs?[hs.c,hs.dk]:SKIN[s];
+  const isPlayer=i===0;
+  const bst=isPlayer?getBeast(sv.beast||'droplet'):null;
+  const foe=isPlayer?null:(S.two?{id:'p2fire',name:'炎羽幼兽',c:'#ff9d1c',dk:'#bf6100',c2:'#ffe08a'}:(ARENA_FOES[S.g||0]||ARENA_FOES[0]));
+  const id=bst?bst.id:foe.id;
+  const c=bst?bst.c:foe.c, dk=bst?bst.dk:foe.dk, c2=bst?bst.c2:foe.c2;
+
   if(b.f>0)b.f-=dt;
   if(b.hit>0)b.hit=Math.max(0,b.hit-dt);
   if(b.ko>0)b.ko=Math.max(0,b.ko-dt);
   const sw=b.f>0?Math.sin(b.f/.3*Math.PI):0;
   const hitP=b.hit>0?b.hit/.44:0;
-  const x=b.x*CW+(b.hit>0?(Math.random()-.5)*18*hitP:0);
-  const knockY=(i?-1:1)*Math.sin(hitP*Math.PI)*24;
-  const y=(i?.105:.895)*CH+(i?1:-1)*sw*20+knockY;
-  const R=Math.min(CW*.115,CH*.09,44);
-  const anxious=S.ph==='fly'&&S.turn===i&&S.t/S.dur>.7;
   const nowT=performance.now();
+  const breath=Math.sin(nowT/260+i*1.7);
+  const x=b.x*CW+(b.hit>0?(Math.random()-.5)*18*hitP:0);
+  const knockY=(i?-1:1)*Math.sin(hitP*Math.PI)*26;
+  const y=(i?.115:.885)*CH+(i?1:-1)*sw*24+knockY+breath*3;
+  const R=Math.min(CW*.125,CH*.095,46);
+  const anxious=S.ph==='fly'&&S.turn===i&&S.t/S.dur>.7;
 
   g.save();
   g.translate(x,y);
@@ -2713,144 +2749,226 @@ function racket(i,dt){
     g.globalAlpha=Math.max(.25,1-kp*.7);
   }
   if(i&&S.rot)g.rotate(Math.PI);
-  g.rotate((i?-1:1)*sw*.46+Math.sin(nowT/280+i)*.055);
-  if(b.hit>0)g.scale(1+hitP*.18,1-hitP*.14);
+  // 攻击时前倾蓄力 + 呼吸起伏缩放
+  g.rotate((i?-1:1)*sw*.18+Math.sin(nowT/520+i)*.045);
+  const scX=1+breath*.035+(b.hit>0?hitP*.2:0);
+  const scY=1-breath*.035-(b.hit>0?hitP*.16:0);
+  g.scale(scX,scY);
   if(b.m==='sad')g.translate((Math.random()-.5)*4.5,0);
 
-  // 球拍地面投影
-  O(0,R*1.05,R*.82,R*.18,'rgba(0,0,0,.22)');
+  // 地面投影
+  O(0,R*1.02,R*.92,R*.22,'rgba(0,0,0,.26)');
 
-  // 造型专属炫彩光环（随着胜场解锁越来越华丽！）
-  if(hs&&hs.aura){
-    const pulse=1+Math.sin(nowT/160)*.09;
+  // 神兽/高阶召唤兽专属光环
+  if(bst&&bst.aura){
+    const pulse=1+Math.sin(nowT/150)*.1;
     g.save();
-    g.globalAlpha=.38;
-    O(0,0,R*1.28*pulse,R*1.22*pulse,hs.aura);
-    if(hs.id==='diamond'||hs.id==='galaxy'){
-      g.globalAlpha=.55;
-      g.strokeStyle=hs.id==='diamond'?'#ffffff':'#ff9ed2';
-      g.lineWidth=2.5;
-      g.setLineDash([7,5]);
-      g.beginPath();g.arc(0,0,R*1.32,nowT/400,nowT/400+Math.PI*2);g.stroke();
+    g.globalAlpha=.36;
+    O(0,0,R*1.36*pulse,R*1.28*pulse,bst.aura);
+    if(bst.id==='starsovereign'||bst.id==='auroradrake'){
+      g.globalAlpha=.6;
+      g.strokeStyle=bst.id==='starsovereign'?'#ffffff':'#ffe93b';
+      g.lineWidth=2.5;g.setLineDash([7,5]);
+      g.beginPath();g.arc(0,0,R*1.4,nowT/380,nowT/380+Math.PI*2);g.stroke();
       g.setLineDash([]);
     }
     g.restore();
   }
-  // 扣杀光环（蓄力满或高连击）
+  // 蓄力满光环
   if(S.p&&S.p[i]&&!S.p[i].ai&&(S.p[i].combo>=5||S.p[i].ch>=2)){
     const pulse=1+Math.sin(nowT/110)*.12;
-    O(0,0,R*1.24*pulse,R*1.18*pulse,S.p[i].ch>=2?'rgba(255,233,59,.42)':'rgba(46,229,125,.32)');
+    O(0,0,R*1.32*pulse,R*1.24*pulse,S.p[i].ch>=2?'rgba(255,233,59,.45)':'rgba(46,229,125,.32)');
   }
 
-  // 木柄（带握把纹路）
-  g.fillStyle=hs&&hs.id==='diamond'?'#1b4965':hs&&hs.id==='flame'?'#5c1200':'#8c5321';
-  g.strokeStyle='#210836';
-  g.lineWidth=2.5;
-  g.beginPath();
-  g.roundRect(-R*.22,R*.66,R*.44,R*.78,7);
-  g.fill();g.stroke();
-  g.fillStyle=hs&&hs.id==='diamond'?'#7ef9ff':'#b8773c';
-  g.fillRect(-R*.12,R*.74,R*.1,R*.6);
+  const wingFlap=Math.sin(nowT/135+i)*.26;
+  const earWag=Math.sin(nowT/280+i)*.1;
 
-  // 关卡对手耳朵/装饰
-  const e=i&&!S.two?S.g:-1;
-  g.fillStyle=dk;
-  if(e===1||e===5){O(-R*.7,-R*.74,R*.32,R*.32,dk);O(R*.7,-R*.74,R*.32,R*.32,dk);O(-R*.7,-R*.74,R*.16,R*.16,'#ffd9a6');O(R*.7,-R*.74,R*.16,R*.16,'#ffd9a6')}
-  if(e===3||e===4){for(const q of [-1,1]){g.beginPath();g.moveTo(q*R*.92,-R*.3);g.lineTo(q*R*.82,-R*1.36);g.lineTo(q*R*.22,-R*.86);g.fill()}}
-  if(e===2)for(const q of [-.3,0,.3])O(q*R,-R*1.08,R*.2,R*.28,'#ff3838');
-  if(e===0)O(0,-R*.2,R*1.1,R*1.04,'#2f8f2a');
+  // --- 背后特征（尾巴 / 翅膀）---
+  g.lineWidth=2.6;g.strokeStyle='#210836';g.lineJoin='round';
+  if(id==='pyrophoenix'||id==='auroradrake'||id==='lavadrake'){
+    // 拍动双翼！
+    for(const q of [-1,1]){
+      g.save();g.scale(q,1);g.translate(R*.62,0);g.rotate(wingFlap);
+      g.fillStyle=id==='auroradrake'?'#5ceeff':id==='pyrophoenix'?'#ff9800':'#ff4d2e';
+      g.beginPath();g.moveTo(0,-R*.2);g.quadraticCurveTo(R*.95,-R*.92,R*1.08,-R*.15);g.quadraticCurveTo(R*.72,R*.18,0,R*.32);g.closePath();g.fill();g.stroke();
+      g.fillStyle=c2;
+      g.beginPath();g.moveTo(R*.18,-R*.08);g.quadraticCurveTo(R*.68,-R*.45,R*.78,-R*.06);g.closePath();g.fill();
+      g.restore();
+    }
+  }
+  if(id==='sakurafox'||id==='frostfox'){
+    // 蓬松三尾 / 冰狐大尾！
+    const tails=id==='sakurafox'?[-0.65,0,0.65]:[0.45];
+    tails.forEach((ta,ti)=>{
+      g.save();g.translate(0,R*.52);g.rotate(ta+Math.sin(nowT/220+ti)*.12);
+      g.fillStyle=id==='sakurafox'?'#ff9ed2':'#aef0ff';
+      g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(R*.75,-R*.25,R*.9,-R*.85);g.quadraticCurveTo(R*.25,-R*.55,0,0);g.closePath();g.fill();g.stroke();
+      g.restore();
+    });
+  }
+  if(id==='sparkbunny'){
+    // 闪电尾巴
+    g.save();g.translate(R*.68,R*.28);g.rotate(Math.sin(nowT/180)*.14);
+    g.fillStyle='#ffe93b';
+    g.beginPath();g.moveTo(0,0);g.lineTo(R*.38,-R*.42);g.lineTo(R*.18,-R*.44);g.lineTo(R*.45,-R*.85);g.lineTo(R*.02,-R*.35);g.lineTo(R*.22,-R*.32);g.closePath();g.fill();g.stroke();
+    g.restore();
+  }
+  if(id==='crabby'){
+    // 蟹钳！
+    for(const q of [-1,1]){
+      g.save();g.scale(q,1);g.translate(R*.92,Math.sin(nowT/200+q)*4);
+      g.fillStyle='#ff5233';O(0,-R*.08,R*.32,R*.28,'#ff5233');g.stroke();
+      g.fillStyle='#210836';g.beginPath();g.moveTo(0,-R*.08);g.lineTo(R*.32,-R*.24);g.lineTo(R*.24,0);g.closePath();g.fill();
+      g.restore();
+    }
+  }
+  if(id==='cosmo'){
+    // 土星光环
+    g.save();g.rotate(-.22);g.strokeStyle='#7ef9ff';g.lineWidth=4.5;
+    g.beginPath();g.ellipse(0,R*.1,R*1.28,R*.32,0,0,Math.PI*2);g.stroke();g.restore();
+  }
 
-  // 球拍主体立体边 + 缤纷渐变面（彩虹/星河/钻石会动态流光！）
-  O(0,4,R,R,dk);
+  // --- 身体主体 ---
   let fillFace;
-  if(hs&&hs.rainbow){
+  if(bst&&bst.rainbow){
     const lg=g.createLinearGradient(-R,-R,R,R);
     const sh=(nowT/16)%360;
-    lg.addColorStop(0,`hsl(${sh},96%,66%)`);
-    lg.addColorStop(.5,`hsl(${(sh+110)%360},96%,66%)`);
-    lg.addColorStop(1,`hsl(${(sh+220)%360},92%,56%)`);
+    lg.addColorStop(0,`hsl(${sh},96%,68%)`);
+    lg.addColorStop(.5,`hsl(${(sh+115)%360},96%,66%)`);
+    lg.addColorStop(1,`hsl(${(sh+230)%360},92%,56%)`);
     fillFace=lg;
   }else{
-    const grad=g.createRadialGradient(-R*.28,-R*.3,R*.1,0,0,R*1.05);
+    const grad=g.createRadialGradient(-R*.28,-R*.3,R*.08,0,0,R*1.08);
     grad.addColorStop(0,'#ffffff');
-    grad.addColorStop(0.22,c);
+    grad.addColorStop(0.28,c);
     grad.addColorStop(1,dk);
     fillFace=grad;
   }
-  O(0,0,R*.95,R*.93,fillFace);
-  // 宝可梦受击闪白效果！
-  if(b.hit>0&&Math.floor(nowT/45)%2===0){
-    g.save();g.globalAlpha=.78;O(0,0,R*.98,R*.96,'#ffffff');g.restore();
+  g.fillStyle=fillFace;
+  g.strokeStyle='#210836';g.lineWidth=3.2;
+  if(id==='ghosty'){
+    // 幽灵咪咪波浪裙摆
+    g.beginPath();g.arc(0,-R*.1,R*.88,Math.PI,0);
+    g.lineTo(R*.88,R*.72);g.lineTo(R*.45,R*.52);g.lineTo(0,R*.78);g.lineTo(-R*.45,R*.52);g.lineTo(-R*.88,R*.72);g.closePath();g.fill();g.stroke();
+  }else{
+    // Q弹圆润兽身
+    g.beginPath();g.ellipse(0,R*.06,R*.96,R*.88,0,0,Math.PI*2);g.fill();g.stroke();
+    // 肚皮亮斑
+    g.save();g.globalAlpha=.42;O(0,R*.42,R*.56,R*.34,c2);g.restore();
   }
-  g.strokeStyle='rgba(255,255,255,.42)';
-  g.lineWidth=2.5;
-  g.beginPath();g.arc(0,0,R*.82,Math.PI*1.08,Math.PI*1.75);g.stroke();
 
-  // 环绕闪星（樱花/彩虹/炎龙/星河/钻石专属！）
-  if(hs&&hs.sparkles){
-    for(let k=0;k<3;k++){
-      const ang=nowT/420+k*2.09;
-      drawStar(Math.cos(ang)*R*1.15,Math.sin(ang)*R*1.06,4.5,'#ffe93b',ang);
+  // 小短脚
+  if(id!=='ghosty'&&id!=='cosmo'){
+    for(const q of [-1,1]){
+      g.fillStyle=dk;
+      g.beginPath();g.ellipse(q*R*.46,R*.86,R*.24,R*.15,0,0,Math.PI*2);g.fill();g.stroke();
     }
   }
 
-  // 眼睛与腮红（受击/KO 时显示晕眩 × × 眼！）
+  // --- 耳朵 / 犄角 / 头冠 ---
+  if(id==='sparkbunny'){
+    for(const q of [-1,1]){
+      g.save();g.scale(q,1);g.translate(R*.42,-R*.68);g.rotate(.24+earWag);
+      g.fillStyle=c;g.beginPath();g.ellipse(0,-R*.42,R*.22,R*.56,0,0,Math.PI*2);g.fill();g.stroke();
+      g.fillStyle='#ffe93b';g.beginPath();g.ellipse(0,-R*.45,R*.11,R*.34,0,0,Math.PI*2);g.fill();
+      g.restore();
+    }
+  }else if(id==='sakurafox'||id==='frostfox'||id==='ghosty'){
+    for(const q of [-1,1]){
+      g.save();g.scale(q,1);
+      g.fillStyle=c;g.beginPath();g.moveTo(R*.24,-R*.68);g.lineTo(R*.82,-R*1.26);g.lineTo(R*.78,-R*.42);g.closePath();g.fill();g.stroke();
+      g.fillStyle=id==='sakurafox'?'#ffe4f1':id==='frostfox'?'#fff':'#ff9ed2';
+      g.beginPath();g.moveTo(R*.38,-R*.68);g.lineTo(R*.72,-R*1.04);g.lineTo(R*.68,-R*.5);g.closePath();g.fill();
+      g.restore();
+    }
+  }else if(id==='droplet'){
+    // 水滴头冠呆毛 + 可爱侧耳鳍
+    g.fillStyle='#7ef3ff';
+    g.beginPath();g.moveTo(0,-R*1.28);g.quadraticCurveTo(R*.28,-R*.9,0,-R*.72);g.quadraticCurveTo(-R*.28,-R*.9,0,-R*1.28);g.fill();g.stroke();
+    for(const q of [-1,1]){g.fillStyle=c2;g.beginPath();g.ellipse(q*R*.92,-R*.05,R*.18,R*.28,q*.35,0,Math.PI*2);g.fill();g.stroke()}
+  }else if(id==='leafy'){
+    // 绿叶小芽
+    g.fillStyle='#a8ff3e';
+    g.beginPath();g.ellipse(-R*.22,-R*1.02,R*.3,R*.15,-.45,0,Math.PI*2);g.fill();g.stroke();
+    g.beginPath();g.ellipse(R*.22,-R*1.02,R*.3,R*.15,.45,0,Math.PI*2);g.fill();g.stroke();
+  }else if(id==='auroradrake'||id==='lavadrake'||id==='starsovereign'){
+    // 萌系双角 / 水晶神角
+    for(const q of [-1,1]){
+      g.fillStyle=id==='starsovereign'?'#ffffff':'#ffe93b';
+      g.beginPath();g.moveTo(q*R*.28,-R*.72);g.lineTo(q*R*.68,-R*1.32);g.lineTo(q*R*.62,-R*.56);g.closePath();g.fill();g.stroke();
+    }
+  }else if(id==='pyrophoenix'){
+    // 烈焰三簇头冠
+    g.fillStyle='#ffe93b';
+    g.beginPath();g.moveTo(-R*.34,-R*.68);g.lineTo(-R*.22,-R*1.28);g.lineTo(0,-R*.96);g.lineTo(R*.12,-R*1.4);g.lineTo(R*.34,-R*.68);g.closePath();g.fill();g.stroke();
+  }else if(id==='p2fire'){
+    for(const q of [-1,1]){g.fillStyle='#ffe93b';g.beginPath();g.moveTo(q*R*.26,-R*.68);g.lineTo(q*R*.62,-R*1.16);g.lineTo(q*R*.58,-R*.56);g.closePath();g.fill();g.stroke()}
+  }
+
+  // 受击闪白
+  if(b.hit>0&&Math.floor(nowT/45)%2===0){
+    g.save();g.globalAlpha=.8;O(0,R*.06,R*.99,R*.91,'#ffffff');g.restore();
+  }
+
+  // 环绕闪星（二阶以上召唤兽）
+  if(bst&&bst.sparkles){
+    const scnt=bst.lv>=6?5:3;
+    for(let k=0;k<scnt;k++){
+      const ang=nowT/380+k*(Math.PI*2/scnt);
+      drawStar(Math.cos(ang)*R*1.25,Math.sin(ang)*R*1.1,bst.lv>=6?5.5:4.5,'#ffe93b',ang);
+    }
+  }
+
+  // 眼睛与腮红（受击/KO 晕眩 × × 眼）
   const w=b.m;
   for(const q of [-1,1]){
-    O(q*R*.38,R*.09,R*.14,R*.08,'rgba(255,115,150,.55)');
+    O(q*R*.46,R*.16,R*.15,R*.09,id==='sparkbunny'?'#ff4b5c':'rgba(255,115,150,.65)');
     if(b.hit>0.08||b.ko>0){
-      g.strokeStyle='#210836';g.lineWidth=3;g.lineCap='round';
-      const ex=q*R*.34, ey=-R*.13, sz=R*.14;
-      g.beginPath();
-      g.moveTo(ex-sz,ey-sz);g.lineTo(ex+sz,ey+sz);
-      g.moveTo(ex+sz,ey-sz);g.lineTo(ex-sz,ey+sz);
-      g.stroke();
+      g.strokeStyle='#210836';g.lineWidth=3.2;g.lineCap='round';
+      const ex=q*R*.36, ey=-R*.08, sz=R*.15;
+      g.beginPath();g.moveTo(ex-sz,ey-sz);g.lineTo(ex+sz,ey+sz);g.moveTo(ex+sz,ey-sz);g.lineTo(ex-sz,ey+sz);g.stroke();
       continue;
     }
-    O(q*R*.34,-R*.13,R*.21,w==='sad'?R*.09:R*.25,'#fff');
+    O(q*R*.36,-R*.08,R*.23,w==='sad'?R*.1:R*.27,'#fff');
     if(w!=='sad'){
       const lx=Math.max(-1,Math.min(1,(B.x-b.x)*2.4));
       const ly=(i?1:-1)*(S.rot&&i?-1:1)*R*.06;
-      O(q*R*.34+lx*R*.07,-R*.13+ly,R*.105,R*.125,'#210836');
-      O(q*R*.34+lx*R*.07-R*.03,-R*.13+ly-R*.04,R*.04,R*.04,'#fff');
+      O(q*R*.36+lx*R*.07,-R*.08+ly,R*.12,R*.145,'#210836');
+      O(q*R*.36+lx*R*.07-R*.04,-R*.08+ly-R*.045,R*.045,R*.045,'#fff');
     }
   }
   // 嘴巴
-  g.strokeStyle='#210836';g.lineWidth=R*.085;g.lineCap='round';g.beginPath();
-  if(w==='win'||w==='hit')g.arc(0,R*.18,R*.28,.12,3.02);
-  else if(w==='sad')g.arc(0,R*.62,R*.25,3.45,5.95);
-  else if(anxious){g.arc(0,R*.38,R*.14,0,Math.PI*2)}
-  else{g.moveTo(-R*.16,R*.35);g.lineTo(R*.16,R*.35)}
+  g.strokeStyle='#210836';g.lineWidth=R*.08;g.lineCap='round';g.beginPath();
+  if(w==='win'||w==='hit')g.arc(0,R*.24,R*.26,.12,3.02);
+  else if(w==='sad')g.arc(0,R*.62,R*.22,3.45,5.95);
+  else if(anxious){g.arc(0,R*.38,R*.13,0,Math.PI*2)}
+  else{g.moveTo(-R*.16,R*.34);g.lineTo(0,R*.42);g.lineTo(R*.16,R*.34)}
   g.stroke();
 
-  // 快超时时紧张冒汗珠
-  if(anxious){
-    const dy=(nowT/6)%12;
-    O(R*.72,-R*.35+dy*.4,R*.11,R*.17,'#7fe3ff');
+  if(anxious){const dy=(nowT/6)%12;O(R*.76,-R*.35+dy*.4,R*.11,R*.17,'#7fe3ff')}
+
+  // 高连击 或 4阶以上召唤兽自带皇冠
+  if((S.p&&S.p[i]&&S.p[i].combo>=5)||(bst&&bst.crown)){
+    g.fillStyle=bst&&bst.id==='starsovereign'?'#80f5ff':'#ffe93b';g.strokeStyle='#210836';g.lineWidth=2;
+    g.beginPath();g.moveTo(-14,-R*.88);g.lineTo(-10,-R*1.24);g.lineTo(0,-R*1.02);g.lineTo(10,-R*1.24);g.lineTo(14,-R*.88);g.closePath();g.fill();g.stroke();
   }
-  // 皇冠（高连击 或 5胜以上荣耀造型自带常驻皇冠！）
-  if((S.p&&S.p[i]&&S.p[i].combo>=5)||(hs&&hs.crown)){
-    g.fillStyle=hs&&hs.id==='diamond'?'#80f5ff':'#ffe93b';g.strokeStyle='#210836';g.lineWidth=2;
-    g.beginPath();g.moveTo(-14,-R*.96);g.lineTo(-10,-R*1.3);g.lineTo(0,-R*1.08);g.lineTo(10,-R*1.3);g.lineTo(14,-R*.96);g.closePath();g.fill();g.stroke();
-  }
-  // 胜场荣耀徽章（让对手一眼看见你打败多少人！）
-  if(isHuman&&i===0&&((sv.wins||0)>0||sv.nick)){
-    const txt=tr(sv.nick?`${sv.nick}${(sv.wins||0)>0?' · '+sv.wins+'胜':''}`:`${sv.wins}胜`);
+
+  // 荣耀徽章：直接显示 Lv.X + 昵称 / 胜场！
+  if(isPlayer){
+    const txt=tr(sv.nick?`Lv.${bst.lv} ${sv.nick}${(sv.wins||0)>0?' · '+sv.wins+'胜':''}`:`Lv.${bst.lv} ${bst.name}${(sv.wins||0)>0?' · '+sv.wins+'胜':''}`);
     g.save();
-    g.rotate(0);
-    g.font='900 11px system-ui,sans-serif';
-    const bw=Math.max(40,g.measureText(txt).width+16);
-    const bx=Math.min(CW/2-bw/2-4,R*.52);
-    g.fillStyle='#210836';
-    g.strokeStyle='#ffe93b';
-    g.lineWidth=1.8;
-    g.beginPath();g.roundRect(bx,-R*.98,bw,18,9);g.fill();g.stroke();
+    g.font='900 10.5px system-ui,sans-serif';
+    const bw=Math.max(54,g.measureText(txt).width+14);
+    const bx=Math.min(CW/2-bw/2-4,R*.58);
+    g.fillStyle='rgba(24,6,46,.9)';g.strokeStyle='#ffe93b';g.lineWidth=1.8;
+    g.beginPath();g.roundRect(bx,-R*.96,bw,18,9);g.fill();g.stroke();
     g.fillStyle='#ffe93b';g.textAlign='center';g.textBaseline='middle';
-    g.fillText(txt,bx+bw/2,-R*.98+9.5);
+    g.fillText(txt,bx+bw/2,-R*.96+9.5);
     g.restore();
   }
   g.restore();
 }
+const racket=drawCreature;
 
 function scene(k){
   const t=performance.now()/1000;
@@ -3420,7 +3538,7 @@ function menu(enter=true,tabSwap=false){
 
       <div class="min-foot">
         ${dObj?`<button data-a="dailyView">📅 今日 10 词 · ${dDone}/${dObj.words.length}</button>`:''}
-        <button data-a="skins">🎨 造型 ${(sv.wins||0)>0?`· ${sv.wins}胜`:''}</button>
+        <button data-a="skins">🐉 召唤兽 Lv.${getBeast(sv.beast||'droplet').lv}</button>
         <button data-a="settings">⚙ 设置</button>
       </div>
     </div>
@@ -3428,29 +3546,38 @@ function menu(enter=true,tabSwap=false){
 }
 
 function showSkins(){
-  const wins=sv.wins||0;
-  const rank=getRankTitle(wins);
+  const pts=sv.totalScore||0;
+  const cur=getBeast(sv.beast||'droplet');
+  const nxt=getNextBeast(pts);
+  const prev=getBestBeast(pts);
+  const pct=nxt?Math.min(100,Math.round(((pts-prev.need)/(nxt.need-prev.need))*100)):100;
   $('ov').className='dim center';
   $('ov').hidden=false;
   $('ov').innerHTML=`
     <div class="box" style="max-width:460px;margin:auto;width:100%">
       <div class="box-head">
-        <h2>🎨 造型与荣耀</h2>
-        <span class="arena-pill">👑 ${wins}胜</span>
+        <h2>🐉 召唤兽与进化</h2>
+        <span class="arena-pill">⭐ ${pts}分</span>
       </div>
-      <div class="honor-bar">
-        <span>当前称号：<b>${rank}</b></span>
-        <span>对战球拍会直接显示胜场徽章</span>
+      <div class="honor-bar" style="flex-direction:column;align-items:stretch;gap:6px">
+        <div style="display:flex;justify-content:space-between">
+          <span>当前出战：<b>Lv.${cur.lv} ${cur.name}</b></span>
+          <span>${nxt?`下阶需 ${nxt.need-pts} 分`:'已满级！'}</span>
+        </div>
+        <div style="background:rgba(33,8,54,.16);border-radius:999px;height:10px;overflow:hidden">
+          <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#19c3e6,#ffe93b,#ff7ab8)"></div>
+        </div>
       </div>
       <div class="skin-grid">
-        ${HERO_SKINS.map(s=>{
-          const ok=wins>=s.need;
-          const active=(sv.skin||'classic')===s.id;
-          return `<button class="skin-card${active?' on':''}" data-a="pickSkin" data-v="${s.id}" ${ok?'':'disabled'}>
-            <div class="skin-orb" style="background:${s.css}">${ok?(s.badge||'🏓'):'🔒'}</div>
+        ${BEASTS.map(b=>{
+          const ok=pts>=b.need;
+          const active=cur.id===b.id;
+          const mv=MOVE_BY_SKIN[b.mv]||MOVE_BY_SKIN.classic;
+          return `<button class="skin-card${active?' on':''}" data-a="pickBeast" data-v="${b.id}" ${ok?'':'disabled'}>
+            <div class="skin-orb" style="background:${b.css}">${ok?b.badge:'🔒'}</div>
             <div class="skin-meta">
-              <b>${s.name}</b>
-              <small>${active?'使用中':ok?s.title:`需胜 ${s.need} 场`}</small>
+              <b>Lv.${b.lv} ${b.name}</b>
+              <small>${active?`出战中 · ${mv.name.replace('！','')}`:ok?mv.name.replace('！',''):`需 ${b.need} 积分`}</small>
             </div>
           </button>`;
         }).join('')}
@@ -3575,6 +3702,8 @@ const A={
   tab:v=>{sfx.tap();menuTab=v;menu(false,true)},
   settings:()=>{sfx.tap();showSettings()},
   skins:()=>{sfx.tap();showSkins()},
+  pickBeast:v=>{const b=getBeast(v);if((sv.totalScore||0)<b.need)return;sfx.gold();sv.beast=b.id;save();toast(`已召唤「Lv.${b.lv} ${b.name}」`);showSkins()},
+  equipBeast:v=>{const b=getBeast(v);if((sv.totalScore||0)>=b.need){sv.beast=b.id;save();sfx.gold();toast(`已召唤「Lv.${b.lv} ${b.name}」`);showSkins()}},
   pickSkin:v=>{const sk=getSkin(v);if((sv.wins||0)<sk.need)return;sfx.gold();sv.skin=sk.id;save();toast('已换上「'+sk.name+'」');showSkins()},
   equipSkin:v=>{const sk=getSkin(v);if((sv.wins||0)>=sk.need){sv.skin=sk.id;save();sfx.gold();toast('已换上「'+sk.name+'」');showSkins()}},
   vgender:()=>{
@@ -3686,13 +3815,13 @@ if(typeof MutationObserver!=='undefined'){
 }
 function syncIntroCard(){
   const av=$('inAvatar'),pl=$('inPlayerLabel'),rk=$('inRankLabel'),ws=$('inWinStat'),sc=$('inScoreStat'),gs=$('inGradeStat'),inp=$('playerName');
-  const sk=getSkin(sv.skin||'classic');
-  if(av){av.style.background=sk.css;av.textContent=sk.badge||'🏓'}
+  const bst=getBeast(sv.beast||'droplet');
+  if(av){av.style.background=bst.css;av.textContent=bst.badge}
   const name=sv.nick?sv.nick:tr('热血挑战者');
   if(pl)pl.textContent=name;
-  if(rk)rk.textContent=`👑 ${tr(getRankTitle(sv.wins||0))}`;
+  if(rk)rk.textContent=`Lv.${bst.lv} ${tr(bst.name)} · ${tr(bst.title)}`;
   if(ws)ws.textContent=tr(`胜 ${sv.wins||0}`);
-  if(sc)sc.textContent=tr(`最高 ${sv.hiScore||0} 分`);
+  if(sc)sc.textContent=tr(`积分 ${sv.totalScore||0}`);
   if(gs)gs.textContent=tr(`段位 ${G[sv.prog||0]}`);
   if(inp){
     inp.placeholder=tr('输入玩家昵称（可选，直接开玩）');
