@@ -1048,6 +1048,8 @@ button.go.blu{
 .skin-card:hover:not(:disabled){transform:translateY(-2px) scale(1.02)}
 .skin-card.on{background:linear-gradient(135deg,#fff8bd,#ffe156);box-shadow:0 3px 0 var(--ink),0 0 14px rgba(255,225,86,.55)}
 .skin-card:disabled{opacity:.58;filter:grayscale(.45)}
+.skin-orb img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.in-avatar img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block;padding:2px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
 .skin-orb{
   flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);
   box-shadow:inset 0 3px 6px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.22);
@@ -1712,7 +1714,10 @@ const defSave=()=>({
   todayPts:0,     // 今日累积积分
   todayGames:0,   // 今日完成场数
   todayOk:0,      // 今日答对题数
-  qClaimed:{login:0,game:0,ok15:0},
+  todayNew:0,     // 今日学会的新字
+  todayFix:0,     // 今日消灭的错字
+  qClaimed:{login:0,game:0,ok15:0,new3:0,fix2:0},
+  lastMasterMil:0,// 上次发放“每熟练10词”奖励的里程碑
   wins:0,         // 单人胜场
   games:0,        // 总局数
   smashes:0,      // 累计扣杀
@@ -1735,7 +1740,7 @@ try{
     m:parsed.m||{},
     wrongLog:parsed.wrongLog||{},
     recent:Array.isArray(parsed.recent)?parsed.recent:[],
-    qClaimed:Object.assign({login:0,game:0,ok15:0},parsed.qClaimed||{})
+    qClaimed:Object.assign({login:0,game:0,ok15:0,new3:0,fix2:0},parsed.qClaimed||{})
   });
   sv.totalScore=Math.max(sv.totalScore||0,sv.hiScore||0);
   sv.xp=Math.max(sv.xp||0,sv.totalScore||0);
@@ -2014,6 +2019,36 @@ const sfx={
   },
   fever(){
     [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.16,'triangle',0.075,i*0.035));
+  },
+  // 召唤兽属性专属必杀音效！
+  move(kind){
+    if(kind==='thunder'){
+      noiseHit(4200,3.5,0.08,0.16);
+      tone(1320,0.06,'sawtooth',0.06,0,580);
+      tone(1760,0.08,'square',0.045,0.05,420);
+      noiseHit(3600,2.8,0.07,0.14,0.09);
+    }else if(kind==='fire'){
+      noiseHit(620,0.8,0.22,0.18);
+      tone(220,0.18,'sawtooth',0.085,0,72);
+      tone(340,0.14,'triangle',0.065,0.04,110);
+    }else if(kind==='rainbow'){
+      [523.25,659.25,783.99,987.77,1174.66,1567.98].forEach((f,i)=>tone(f,0.18,'triangle',0.055,i*0.028));
+    }else if(kind==='petal'){
+      [880,1174.66,1318.5,1567.98,1760].forEach((f,i)=>tone(f,0.16,'sine',0.05,i*0.038,f*1.06));
+    }else if(kind==='diamond'){
+      [1318.5,1760,2093,2637].forEach((f,i)=>tone(f,0.26,'sine',0.06,i*0.032));
+      noiseHit(5200,5,0.07,0.08,0.02);
+    }else if(kind==='meteor'){
+      tone(980,0.22,'sawtooth',0.065,0,120);
+      noiseHit(520,1.0,0.18,0.16,0.14);
+      tone(140,0.22,'triangle',0.1,0.16,52);
+    }else{
+      noiseHit(1800,1.6,0.12,0.12);
+      tone(440,0.14,'triangle',0.09,0,880);
+    }
+  },
+  levelUp(){
+    [523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((f,i)=>tone(f,i===5?0.42:0.14,'triangle',0.085,i*0.06));
   }
 };
 const buzz=n=>{try{if(!fast&&sv.snd===1)navigator.vibrate?.(n)}catch(e){}};
@@ -2060,6 +2095,25 @@ const ARENA_FOES=[
 const getBeast=id=>BEASTS.find(b=>b.id===id)||BEASTS[0];
 const getBestBeast=pts=>{let cur=BEASTS[0];for(const b of BEASTS)if(pts>=b.need)cur=b;return cur};
 const getNextBeast=pts=>BEASTS.find(b=>b.need>pts)||null;
+const BEAST_IMGS={};
+const getBeastSrc=id=>`art/beasts/beast-${id}.webp`;
+const getFoeSrc=id=>`art/beasts/foe-${id}.webp`;
+if(typeof Image!=='undefined'){
+  for(const b of BEASTS){
+    const im=new Image();
+    const rec={im,ok:false};
+    im.onload=()=>{rec.ok=true};
+    im.src=getBeastSrc(b.id);
+    BEAST_IMGS[b.id]=rec;
+  }
+  for(const f of ARENA_FOES){
+    const im=new Image();
+    const rec={im,ok:false};
+    im.onload=()=>{rec.ok=true};
+    im.src=getFoeSrc(f.id);
+    BEAST_IMGS['foe_'+f.id]=rec;
+  }
+}
 
 /* ---------- 2.5D 升级盔甲系统（随角色等级自动解锁并穿戴！） ---------- */
 const ARMOR_TIERS=[
@@ -2216,13 +2270,15 @@ function ensureToday(awardLogin=false){
     sv.todayPts=0;
     sv.todayGames=0;
     sv.todayOk=0;
-    sv.qClaimed={login:0,game:0,ok15:0};
+    sv.todayNew=0;
+    sv.todayFix=0;
+    sv.qClaimed={login:0,game:0,ok15:0,new3:0,fix2:0};
   }
   if(awardLogin&&!sv.qClaimed.login){
     sv.streak=sv.lastDay===yesterdayKey()?(sv.streak||0)+1:(sv.lastDay===tk?Math.max(1,sv.streak||1):1);
     sv.lastDay=tk;
     sv.qClaimed.login=1;
-    const bonus=Math.min(500,150+(sv.streak-1)*50);
+    const bonus=Math.min(300,100+(sv.streak-1)*30);
     sv.xp=(sv.xp||0)+bonus;
     sv.totalScore=(sv.totalScore||0)+bonus;
     sv.todayPts=(sv.todayPts||0)+bonus;
@@ -2231,6 +2287,7 @@ function ensureToday(awardLogin=false){
   }
   return null;
 }
+const getMasteredCount=()=>Object.values(sv.m||{}).filter(v=>v>=3).length;
 function grantXp(amount){
   const oldLv=calcLevel(sv.xp||0).lv;
   sv.xp=(sv.xp||0)+amount;
@@ -2244,6 +2301,7 @@ function fireAttack(from,to,big=false,customLabel=null,isKO=false){
   if(fast)return;
   const bst=from===0?getBeast(sv.beast||'droplet'):null;
   const mv=bst?MOVE_BY_SKIN[bst.mv]||MOVE_BY_SKIN.classic:(S.two?MOVE_BY_SKIN.orange:{name:'爆裂冲击！',c:'#ff5964',c2:'#ffe93b',kind:'fire'});
+  if(big||isKO)sfx.move(mv.kind);
   const fx0=bat[from].x, fy0=from?.11:.89;
   const tx0=bat[to].x, ty0=to?.11:.89;
   // 发射贯穿球台的能量光束 / 闪电 / 彩虹炮
@@ -2364,6 +2422,7 @@ function rememberRecent(e){
 }
 
 function begin(mode){
+  stopBeastPreview();
   const two=mode===2,df=getDiff(),c=two?TWO:CF[sv.g];
   const recentSet=new Set(sv.recent||[]);
   const mk=(lv,hp,ai)=>{
@@ -2679,12 +2738,46 @@ function hit(i,x){
     }
     const basePts=isFlash?120:isGreat?75:isClutch?60:45;
     const ballBonus=S.ball==='gold'?2:1;
-    S.score=(S.score||0)+basePts*mult*ballBonus+(S.ball==='speed'?100:0);
+    const prevM=sv.m[q.w.e]||0;
+    const wasWrong=!!sv.wrongLog[q.w.e];
+    const learnMul=wasWrong?1.5:(q.isNew||prevM===0?1.4:1);
+    const gainedPts=Math.round(basePts*mult*ballBonus*learnMul)+(S.ball==='speed'?100:0);
+    S.score=(S.score||0)+gainedPts;
     if(S.score>(sv.hiScore||0)){sv.hiScore=S.score;save()}
-    sv.m[q.w.e]=Math.min(5,(sv.m[q.w.e]||0)+1);
-    if(S.mode==='wrong'&&sv.wrongLog[q.w.e]){
+    sv.m[q.w.e]=Math.min(5,prevM+1);
+    // 学会新字 / 复仇错字：直接给召唤兽暴涨额外经验！
+    if(prevM===0){
+      sv.todayNew=(sv.todayNew||0)+1;
+      word('✨ 新字+40%',.5,i?.24:.76,'#5ceeff',i);
+      if(sv.todayNew>=3&&!sv.qClaimed.new3){
+        sv.qClaimed.new3=1;
+        grantXp(250);
+        toast('🧠 学会3个新字！+250 经验');
+        sfx.levelUp();
+      }
+    }
+    if(wasWrong){
       sv.wrongLog[q.w.e]-=1;
-      if(sv.wrongLog[q.w.e]<=0)delete sv.wrongLog[q.w.e];
+      if(sv.wrongLog[q.w.e]<=0){
+        delete sv.wrongLog[q.w.e];
+        sv.todayFix=(sv.todayFix||0)+1;
+        word('⚔ 消灭错字!',.5,i?.20:.80,'#ffe93b',i);
+        if(sv.todayFix>=2&&!sv.qClaimed.fix2){
+          sv.qClaimed.fix2=1;
+          grantXp(250);
+          toast('🏆 消灭2个错字！+250 经验');
+          sfx.levelUp();
+        }
+      }
+    }
+    // 每熟练 10 个单词，自动触发“记忆大师”爆发奖励！
+    const mCnt=getMasteredCount();
+    const curMil=Math.floor(mCnt/10);
+    if(curMil>(sv.lastMasterMil||0)){
+      sv.lastMasterMil=curMil;
+      grantXp(200);
+      toast(`🌟 已熟练 ${curMil*10} 词！记忆奖励 +200 经验`);
+      sfx.levelUp();
     }
     if(smash)sv.smashes=(sv.smashes||0)+1;
     if(isClutch)S.clutchCount=(S.clutchCount||0)+1;
@@ -2926,7 +3019,7 @@ function over(){
   save();
   if(fast)return;
   if(win||S.two||evolved||leveledUp){
-    sfx.win();
+    if(evolved||leveledUp)sfx.levelUp();else sfx.win();
     spawnConfetti(evolved?120:96);
     burst(.2,.72,26,'#ffe93b',true);
     burst(.8,.72,26,'#5ceeff',true);
@@ -2957,7 +3050,7 @@ function over(){
     `:''}
     ${evolved?`
       <div class="unlock-banner">
-        <div class="skin-orb" style="background:${evolved.css}">${evolved.badge}</div>
+        <div class="skin-orb" style="background:${evolved.css}"><img src="${getBeastSrc(evolved.id)}" alt=""></div>
         <div>
           <b>✨ 召唤兽进化：Lv.${evolved.lv} ${evolved.name}！</b>
           <small>专属大招：${(MOVE_BY_SKIN[evolved.mv]||MOVE_BY_SKIN.classic).name}</small>
@@ -2980,7 +3073,7 @@ function over(){
 }
 
 /* ---------- 升级版 Canvas 渲染引擎 ---------- */
-const cv=$('c'),g=cv.getContext('2d');let CW=1,CH=1;
+const cv=$('c');let g=cv.getContext('2d');let CW=1,CH=1;
 function size(){
   const d=Math.min(2,devicePixelRatio||1);
   CW=cv.clientWidth||300;CH=cv.clientHeight||300;
@@ -3037,7 +3130,7 @@ function drawStar(x,y,r,fill,rot=0){
 
 const SKIN=[['#ff4b5c','#c4122f'],['#6fcf5a','#2f8f2a'],['#c98a4b','#8a5522'],['#ffd23f','#d99a00'],['#ff8a3c','#c9540b'],['#9a7bff','#5b3bd0'],['#4b5470','#1f2540']];
 
-function drawCreature(i,dt){
+function drawCreature(i,dt,pvOpts=null){
   const b=bat[i];
   const isPlayer=i===0;
   const bst=isPlayer?getBeast(sv.beast||'droplet'):null;
@@ -3056,8 +3149,8 @@ function drawCreature(i,dt){
   const x=b.x*CW+(b.hit>0?(Math.random()-.5)*18*hitP:0);
   const knockY=(i?-1:1)*Math.sin(hitP*Math.PI)*26;
   const hopLift=Math.max(0,breath)*4;
-  const y=(i?.115:.885)*CH+(i?1:-1)*sw*24+knockY+breath*3;
-  const R=Math.min(CW*.125,CH*.095,46);
+  const y=pvOpts?pvOpts.y+breath*3-sw*12:(i?.115:.885)*CH+(i?1:-1)*sw*24+knockY+breath*3;
+  const R=pvOpts?pvOpts.R:Math.min(CW*.125,CH*.095,46);
   const anxious=S.ph==='fly'&&S.turn===i&&S.t/S.dur>.7;
   const px=turn*R*.14; // 2.5D 视差偏移（转头看球！）
   const lvNow=isPlayer?calcLevel(sv.xp||0).lv:Math.max(1,(S.g||0)*2+1);
@@ -3088,6 +3181,83 @@ function drawCreature(i,dt){
 
   // 2.5D 盔甲背层魔法阵 / 六翼晶盾
   drawArmorBack(arm.tier,R,nowT,arm.c,arm.dk,arm.gem,armBoss);
+
+  // 若已接入 ChatGPT 高细节透明立绘，直接渲染超精致 2.5D 召唤兽/关卡怪兽本体！
+  const imgKey=isPlayer?id:(S.two?'pyrophoenix':'foe_'+id);
+  const bRec=BEAST_IMGS[imgKey];
+  if(bRec&&bRec.ok&&bRec.im){
+    const sz=pvOpts?R*3.45:R*2.78;
+    const auraCol=bst?bst.aura:c;
+    // 柔和属性背光晕（不挡脸）
+    if(auraCol){
+      const ag=g.createRadialGradient(0,-R*.05,R*.1,0,-R*.05,R*1.45);
+      ag.addColorStop(0,auraCol);ag.addColorStop(1,'rgba(0,0,0,0)');
+      g.save();g.globalAlpha=.34+.08*Math.sin(nowT/180);g.fillStyle=ag;
+      g.beginPath();g.arc(0,-R*.05,R*1.45,0,Math.PI*2);g.fill();g.restore();
+    }
+    g.save();
+    // 2.5D 呼吸微微倾斜 + 朝球方向轻转
+    g.translate(px*.45,pvOpts?0:(isPlayer?-R*.1:R*.06));
+    if(b.hit>0&&Math.floor(nowT/50)%2===0){
+      g.filter='brightness(2.2) contrast(1.1)';
+    }else if(anxious){
+      g.filter='saturate(1.2)';
+    }
+    g.drawImage(bRec.im,-sz/2,-sz*.54,sz,sz);
+    g.filter='none';
+    g.restore();
+
+    // 环绕闪星 / 高阶盔甲漂浮钻石护盾（轻巧点缀边缘，绝不遮挡精致脸部！）
+    if(arm.tier>=4){
+      const cnt=arm.tier>=5?4:2;
+      for(let k=0;k<cnt;k++){
+        const ang=nowT/460+k*(Math.PI*2/cnt);
+        const sx=Math.cos(ang)*R*1.38, sy=Math.sin(ang)*R*.58-R*.05;
+        g.save();g.translate(sx,sy);g.globalAlpha=.9;
+        g.fillStyle=armBoss?'#ff5964':arm.gem;g.strokeStyle='#fff';g.lineWidth=1.6;
+        g.beginPath();g.moveTo(0,-7);g.lineTo(6,0);g.lineTo(0,7);g.lineTo(-6,0);g.closePath();g.fill();g.stroke();
+        g.restore();
+      }
+    }
+    // 受击晕眩旋转星环
+    if(b.hit>0.06||b.ko>0){
+      for(let k=0;k<3;k++){
+        const sa=nowT/120+k*2.09;
+        drawStar(Math.cos(sa)*R*.95,-R*.92+Math.sin(sa)*R*.18,7,'#ffe93b',sa);
+      }
+    }
+    if(anxious){const dy=(nowT/6)%12;O(R*.95,-R*.58+dy*.4,R*.11,R*.18,'#7fe3ff')}
+
+    // 荣耀徽章放在脚边外侧，完全不遮脸！
+    if(isPlayer&&!pvOpts){
+      const lvInfo=calcLevel(sv.xp||0);
+      const stars=lvInfo.stars>0?' '+'★'.repeat(Math.min(3,lvInfo.stars)):'';
+      const txt=tr(sv.nick?`Lv.${lvInfo.lv}${stars} ${sv.nick}`:`Lv.${lvInfo.lv}${stars} ${bst.name}${(sv.streak||0)>1?' 🔥'+sv.streak+'天':''}`);
+      g.save();
+      g.font='900 10.5px system-ui,sans-serif';
+      const bw=Math.max(54,g.measureText(txt).width+14);
+      const bx=Math.min(CW/2-bw/2-4,Math.max(-CW/2+bw/2+4,R*.62));
+      g.fillStyle='rgba(20,4,38,.9)';g.strokeStyle='#ffe93b';g.lineWidth=1.8;
+      g.beginPath();g.roundRect(bx,-R*.12,bw,18,9);g.fill();g.stroke();
+      g.fillStyle='#ffe93b';g.textAlign='center';g.textBaseline='middle';
+      g.fillText(txt,bx+bw/2,-R*.12+9.5);
+      g.restore();
+    }else if(!isPlayer&&!pvOpts&&!S.two&&foe){
+      // 对手名字小铭牌
+      const txt=tr(`${G[S.g||0]} · ${foe.name}`);
+      g.save();
+      g.font='900 10px system-ui,sans-serif';
+      const bw=Math.max(58,g.measureText(txt).width+14);
+      const bx=-Math.min(CW/2-4,R*.62+bw);
+      g.fillStyle='rgba(20,4,38,.86)';g.strokeStyle=foe.c;g.lineWidth=1.6;
+      g.beginPath();g.roundRect(Math.max(-CW/2+4,bx),R*.02,bw,17,8.5);g.fill();g.stroke();
+      g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+      g.fillText(txt,Math.max(-CW/2+4,bx)+bw/2,R*.02+9);
+      g.restore();
+    }
+    g.restore();
+    return;
+  }
 
   // 神兽/高阶召唤兽专属光环
   if(bst&&bst.aura){
@@ -3301,7 +3471,7 @@ function drawCreature(i,dt){
   drawArmorFront(arm.tier,R,px,nowT,arm,armBoss);
 
   // 荣耀徽章：直接显示持续等级 Lv.X ★ + 昵称 / 连续天数！
-  if(isPlayer){
+  if(isPlayer&&!pvOpts){
     const lvInfo=calcLevel(sv.xp||0);
     const stars=lvInfo.stars>0?' '+'★'.repeat(Math.min(3,lvInfo.stars)):'';
     const txt=tr(sv.nick?`Lv.${lvInfo.lv}${stars} ${sv.nick}`:`Lv.${lvInfo.lv}${stars} ${bst.name}${(sv.streak||0)>1?' 🔥'+sv.streak+'天':''}`);
@@ -3820,6 +3990,7 @@ function paint(dt){
 const minBank=(k,v)=>`<div class="min-bank">${Object.entries(LV).map(([i,l])=>`<button data-a="${k}" data-v="${i}" class="${i===v?'on':''}">${l.s}</button>`).join('')}</div>`;
 
 function menu(enter=true,tabSwap=false){
+  stopBeastPreview();
   document.body.style.setProperty('--bg','#3a1261');
   document.body.style.setProperty('--bg2','#d91f5c');
   S={ph:'menu',rally:0,g:sv.g,ar:sv.g};
@@ -3854,11 +4025,11 @@ function menu(enter=true,tabSwap=false){
           ${sv.nick?`<span><b>${esc(sv.nick)}</b></span><span>·</span>`:''}
           <span><b>Lv.${calcLevel(sv.xp||0).lv}</b></span>
           <span>·</span>
+          <span>熟 <b>${getMasteredCount()}/${ALLW.length}</b></span>
+          <span>·</span>
           <span>🔥<b>${sv.streak||0}</b>天</span>
           <span>·</span>
-          <span>最高 <b>${sv.hiScore||0}</b></span>
-          <span>·</span>
-          <span>错题 <b>${wrongCnt}</b></span>
+          <span>错 <b>${wrongCnt}</b></span>
         </div>
       </div>
 
@@ -3903,25 +4074,80 @@ function menu(enter=true,tabSwap=false){
   `;
 }
 
+let _pvRaf=0, _pvHit=0, _pvAtk=0;
+function stopBeastPreview(){if(_pvRaf){cancelAnimationFrame(_pvRaf);_pvRaf=0}}
+function triggerPreviewAttack(){
+  const b=getBeast(sv.beast||'droplet');
+  const mv=MOVE_BY_SKIN[b.mv]||MOVE_BY_SKIN.classic;
+  _pvAtk=.36;
+  unlock();
+  sfx.move(mv.kind);
+  buzz(16);
+}
+function startBeastPreview(){
+  stopBeastPreview();
+  const c=$('beastPreview');
+  if(!c||!c.getContext)return;
+  const ctx=c.getContext('2d');
+  const dpr=Math.min(2,devicePixelRatio||1);
+  const W=c.clientWidth||360, H=c.clientHeight||132;
+  c.width=W*dpr;c.height=H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const prevG=g, prevCW=CW, prevCH=CH, prevBat=bat[0], prevS=S, prevB=B;
+  let lastT=performance.now();
+  function frame(now){
+    if(!$('beastPreview')){stopBeastPreview();return}
+    const dt=Math.min(.05,(now-lastT)/1000||.016);lastT=now;
+    if(_pvAtk>0)_pvAtk=Math.max(0,_pvAtk-dt);
+    // 借用正式 2.5D 召唤兽与盔甲渲染器，做到所见即所得！
+    const bg=ctx.createRadialGradient(W/2,H*.45,14,W/2,H*.5,W*.6);
+    const b=getBeast(sv.beast||'droplet');
+    bg.addColorStop(0,b.aura||'#5ceeff');bg.addColorStop(1,'#18052d');
+    ctx.globalAlpha=.42;ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+    // 舞台光环
+    ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(W/2,H*.86,74,14,0,0,Math.PI*2);ctx.stroke();
+    // 临时切换画布上下文绘制真实 2.5D 召唤兽
+    __pvDraw(ctx,W,H);
+    _pvRaf=requestAnimationFrame(frame);
+  }
+  _pvRaf=requestAnimationFrame(frame);
+}
+function __pvDraw(ctx,W,H){
+  const savedG=g, savedCW=CW, savedCH=CH, savedS=S, savedBat=bat[0], savedB=B;
+  g=ctx;CW=W;CH=H;
+  S={ph:'menu',g:0,ar:0,two:false,p:[{hp:5,max:5,ai:0,combo:_pvAtk>0?6:0,ch:_pvAtk>0?2:0},{hp:5,max:5,ai:1,combo:0,ch:0}],turn:0,t:0,dur:5};
+  bat[0]={x:.5,f:_pvAtk,m:_pvAtk>0?'win':'ok',sw:0,hit:0,ko:0};
+  B={x:.5+Math.sin(performance.now()/700)*.38,y:.2,z:0,ang:0};
+  try{drawCreature(0,0,{y:H*.56,R:Math.min(34,H*.28)})}finally{
+    g=savedG;CW=savedCW;CH=savedCH;
+    S=savedS;bat[0]=savedBat;B=savedB;
+  }
+}
 function showSkins(){
   ensureToday(false);
   const pts=sv.totalScore||0;
   const lvInfo=calcLevel(sv.xp||0);
   const cur=getBeast(sv.beast||'droplet');
   const nxt=getNextBeast(pts);
-  const q=sv.qClaimed||{login:0,game:0,ok15:0};
-  const streakBonus=Math.min(500,150+Math.max(0,(sv.streak||1)-1)*50);
+  const q=sv.qClaimed||{login:0,game:0,ok15:0,new3:0,fix2:0};
+  const mCnt=getMasteredCount();
+  const streakBonus=Math.min(300,100+Math.max(0,(sv.streak||1)-1)*30);
   $('ov').className='dim center';
   $('ov').hidden=false;
   $('ov').innerHTML=`
-    <div class="box" style="max-width:460px;margin:auto;width:100%;max-height:90vh;overflow:auto">
+    <div class="box" style="max-width:460px;margin:auto;width:100%;max-height:92vh;overflow:auto">
       <div class="box-head">
         <h2>🐉 召唤兽与每日成长</h2>
         <span class="arena-pill">Lv.${lvInfo.lv} · 🔥${sv.streak||0}天</span>
       </div>
+      <div style="position:relative;border-radius:18px;overflow:hidden;border:2.5px solid var(--ink);background:linear-gradient(180deg,#2d0e4a,#140425);box-shadow:inset 0 0 24px rgba(92,238,255,.22)">
+        <canvas id="beastPreview" style="display:block;width:100%;height:132px;cursor:pointer" title="点按试放招式"></canvas>
+        <span style="position:absolute;bottom:6px;right:8px;font-size:10px;font-weight:800;color:rgba(255,255,255,.72);pointer-events:none">点牠试放招式！</span>
+      </div>
       <div class="honor-bar" style="flex-direction:column;align-items:stretch;gap:6px">
         <div style="display:flex;justify-content:space-between">
-          <span>角色等级：<b>Lv.${lvInfo.lv}</b>${lvInfo.stars>0?' '+'★'.repeat(Math.min(5,lvInfo.stars)):''}</span>
+          <span><b>Lv.${lvInfo.lv}</b>${lvInfo.stars>0?' '+'★'.repeat(Math.min(5,lvInfo.stars)):''} · 熟 <b>${mCnt}/${ALLW.length}</b> 词</span>
           <span>${lvInfo.cur}/${lvInfo.need} 经验</span>
         </div>
         <div style="background:rgba(33,8,54,.16);border-radius:999px;height:10px;overflow:hidden">
@@ -3930,17 +4156,19 @@ function showSkins(){
         <small style="font-size:11px;color:var(--soft)">今日已累积 ${sv.todayPts||0} 分 · ${nxt?`再得 ${nxt.need-pts} 分进化「${nxt.name}」`:'全部召唤兽已进化，等级继续无限成长！'}</small>
       </div>
       <div class="quest-list">
-        <div class="q-row${q.login?' done':''}"><span>${q.login?'✅':'⬜'} 每日打卡（连续 ${sv.streak||1} 天）</span><small>${q.login?'已领':`+${streakBonus}`}</small></div>
-        <div class="q-row${q.game?' done':''}"><span>${q.game?'✅':'⬜'} 完成 1 场对战（${Math.min(1,sv.todayGames||0)}/1）</span><small>${q.game?'已领':'+200'}</small></div>
-        <div class="q-row${q.ok15?' done':''}"><span>${q.ok15?'✅':'⬜'} 今日答对 15 题（${Math.min(15,sv.todayOk||0)}/15）</span><small>${q.ok15?'已领':'+300'}</small></div>
+        <div class="q-row${q.new3?' done':''}"><span>${q.new3?'✅':'🧠'} 今日学会 3 个新字（${Math.min(3,sv.todayNew||0)}/3）</span><small>${q.new3?'已领':'+250'}</small></div>
+        <div class="q-row${q.fix2?' done':''}"><span>${q.fix2?'✅':'⚔'} 今日消灭 2 个错字（${Math.min(2,sv.todayFix||0)}/2）</span><small>${q.fix2?'已领':'+250'}</small></div>
+        <div class="q-row${q.ok15?' done':''}"><span>${q.ok15?'✅':'🔥'} 今日答对 15 题（${Math.min(15,sv.todayOk||0)}/15）</span><small>${q.ok15?'已领':'+300'}</small></div>
+        <div class="q-row${q.game?' done':''}"><span>${q.game?'✅':'🏆'} 完成 1 场对战（${Math.min(1,sv.todayGames||0)}/1）</span><small>${q.game?'已领':'+200'}</small></div>
+        <div class="q-row${q.login?' done':''}"><span>${q.login?'✅':'📅'} 每日打卡（连签 ${sv.streak||1} 天）</span><small>${q.login?'已领':`+${streakBonus}`}</small></div>
       </div>
-      <div class="skin-grid">
+      <div class="skin-grid" style="max-height:24vh">
         ${BEASTS.map(b=>{
           const ok=pts>=b.need;
           const active=cur.id===b.id;
           const mv=MOVE_BY_SKIN[b.mv]||MOVE_BY_SKIN.classic;
           return `<button class="skin-card${active?' on':''}" data-a="pickBeast" data-v="${b.id}" ${ok?'':'disabled'}>
-            <div class="skin-orb" style="background:${b.css}">${ok?b.badge:'🔒'}</div>
+            <div class="skin-orb" style="background:${b.css}">${ok?`<img src="${getBeastSrc(b.id)}" alt="">`:'🔒'}</div>
             <div class="skin-meta">
               <b>${b.name}</b>
               <small>${active?`出战中 · ${mv.name.replace('！','')}`:ok?mv.name.replace('！',''):`需 ${b.need} 分`}</small>
@@ -3949,7 +4177,7 @@ function showSkins(){
         }).join('')}
       </div>
       <div class="min-lbl" style="text-align:left;margin-top:4px">🛡 2.5D 升级盔甲（当前：${getActiveArmor(lvInfo.lv).name}）</div>
-      <div class="skin-grid" style="max-height:24vh">
+      <div class="skin-grid" style="max-height:22vh">
         ${ARMOR_TIERS.map(a=>{
           const ok=lvInfo.lv>=a.needLv;
           const active=getActiveArmor(lvInfo.lv).id===a.id;
@@ -3965,6 +4193,8 @@ function showSkins(){
       <button class="go" data-a="menu">返回主菜单</button>
     </div>
   `;
+  $('beastPreview')?.addEventListener('click',triggerPreviewAttack);
+  startBeastPreview();
 }
 
 function showSettings(){
@@ -4082,8 +4312,8 @@ const A={
   tab:v=>{sfx.tap();menuTab=v;menu(false,true)},
   settings:()=>{sfx.tap();showSettings()},
   skins:()=>{sfx.tap();showSkins()},
-  pickBeast:v=>{const b=getBeast(v);if((sv.totalScore||0)<b.need)return;sfx.gold();sv.beast=b.id;save();toast(`已召唤「Lv.${b.lv} ${b.name}」`);showSkins()},
-  pickArmor:v=>{const a=getArmorById(v);const lv=calcLevel(sv.xp||0).lv;if(lv<a.needLv)return;sfx.gold();sv.armor=a.id;save();toast(`已穿上「${a.name}」`);showSkins()},
+  pickBeast:v=>{const b=getBeast(v);if((sv.totalScore||0)<b.need)return;sv.beast=b.id;save();const mv=MOVE_BY_SKIN[b.mv]||MOVE_BY_SKIN.classic;sfx.move(mv.kind);_pvAtk=.36;toast(`已召唤「${b.name}」`);showSkins()},
+  pickArmor:v=>{const a=getArmorById(v);const lv=calcLevel(sv.xp||0).lv;if(lv<a.needLv)return;sfx.gold();sv.armor=a.id;save();_pvAtk=.3;toast(`已穿上「${a.name}」`);showSkins()},
   equipBeast:v=>{const b=getBeast(v);if((sv.totalScore||0)>=b.need){sv.beast=b.id;save();sfx.gold();toast(`已召唤「Lv.${b.lv} ${b.name}」`);showSkins()}},
   pickSkin:v=>{const sk=getSkin(v);if((sv.wins||0)<sk.need)return;sfx.gold();sv.skin=sk.id;save();toast('已换上「'+sk.name+'」');showSkins()},
   equipSkin:v=>{const sk=getSkin(v);if((sv.wins||0)>=sk.need){sv.skin=sk.id;save();sfx.gold();toast('已换上「'+sk.name+'」');showSkins()}},
@@ -4199,7 +4429,7 @@ function syncIntroCard(){
   const av=$('inAvatar'),pl=$('inPlayerLabel'),rk=$('inRankLabel'),ws=$('inWinStat'),sc=$('inScoreStat'),gs=$('inGradeStat'),inp=$('playerName');
   const bst=getBeast(sv.beast||'droplet');
   const lvInfo=calcLevel(sv.xp||0);
-  if(av){av.style.background=bst.css;av.textContent=bst.badge}
+  if(av){av.style.background=bst.css;av.innerHTML=`<img src="${getBeastSrc(bst.id)}" alt="">`}
   const name=sv.nick?sv.nick:tr('热血挑战者');
   if(pl)pl.textContent=name;
   if(rk)rk.textContent=`Lv.${lvInfo.lv} · ${tr(bst.name)} · ${tr(bst.title)}`;
@@ -4221,7 +4451,7 @@ let introDone=false;
 function enterGame(){
   if(introDone)return;
   const inp=$('playerName');
-  if(inp){sv.nick=inp.value.trim().slice(0,10);save()}
+  if(inp){const nv=inp.value.trim().slice(0,10);if(nv||document.activeElement===inp)sv.nick=nv;save()}
   introDone=true;
   unlock();
   sfx.count(true);

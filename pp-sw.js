@@ -1,5 +1,5 @@
-// 單詞乒乓 + 親友分享版離線 Service Worker
-const CACHE_NAME = "wordpp-plus-share-v15";
+// Scrabble Fight 親友分享版離線 Service Worker
+const CACHE_NAME = "wordpp-plus-share-v18";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,19 @@ const ASSETS = [
   "./art/emblem.webp",
   "./art/hero-arena.webp",
   "./art/vs-flash.webp",
-  "./art/victory.webp"
+  "./art/victory.webp",
+  "./art/beasts/beast-droplet.webp",
+  "./art/beasts/beast-sparkbunny.webp",
+  "./art/beasts/beast-sakurafox.webp",
+  "./art/beasts/beast-auroradrake.webp",
+  "./art/beasts/beast-pyrophoenix.webp",
+  "./art/beasts/beast-starsovereign.webp",
+  "./art/beasts/foe-leafy.webp",
+  "./art/beasts/foe-crabby.webp",
+  "./art/beasts/foe-cosmo.webp",
+  "./art/beasts/foe-ghosty.webp",
+  "./art/beasts/foe-frostfox.webp",
+  "./art/beasts/foe-lavadrake.webp"
 ];
 
 self.addEventListener("install", (event) => {
